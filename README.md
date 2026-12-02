@@ -6,9 +6,9 @@
 > 一套彻底终结“AI 拼装页面毫无设计感、组件乱堆、弹窗抽屉滥用、色彩失控”的可执行 AI 设计系统资产。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![AI-Ready](https://img.shields.io/badge/AI--Ready-Cursor%20%7C%20Claude%20%7C%20Windsurf%20%7C%20AGY-emerald.svg)]()
-[![Design System](https://img.shields.io/badge/Design%20System-B--End%20Enterprise-purple.svg)]()
-[![Tokens: 0.5px & Concentric](https://img.shields.io/badge/Tokens-0.5px%20%7C%20Concentric%20Radius-orange.svg)]()
+![AI-Ready](https://img.shields.io/badge/AI--Ready-Cursor%20%7C%20Claude%20%7C%20Windsurf%20%7C%20AGY-emerald.svg)
+![Design System](https://img.shields.io/badge/Design%20System-B--End%20Enterprise-purple.svg)
+![Tokens: 0.5px & Concentric](https://img.shields.io/badge/Tokens-0.5px%20%7C%20Concentric%20Radius-orange.svg)
 
 > **Jielv（界律）** 是 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill) 的独立 fork，按 B 端业务场景重新组织品牌与使用说明。上游设计规范、模板与审计工具的版权归原作者所有，本项目依 MIT 许可继续分发。
 
@@ -120,15 +120,15 @@ TSX 模板需要已有 React + TypeScript 应用，并安装 `lucide-react`、�
 
 请按 [Windsurf 安装指南](docs/install-windsurf.md)安装完整资源包，保留已有规则。指南区分 Windsurf 与后续客户端的工作区路径，并说明如何发现 Skill、调用与执行已安装脚本。
 
-### 方式 2：Claude Code / Antigravity (AGY) / Codex 用户
+### Claude Code / Antigravity (AGY) / Codex 安装
 
-请在[中文安装指南目录](docs/)中选择对应客户端的指南，先部署完整资源包，再将以下提示词输入客户端对话框；它不是 Shell 安装命令：
+请按 [Claude Code 安装指南](docs/install-claude-code.md)、[Antigravity 安装指南](docs/install-antigravity.md)或 [Codex 安装指南](docs/install-codex.md)部署完整资源包，并按对应指南调用已安装的 Skill。以下提示词可输入客户端对话框：
 
 ```text
-请严格遵循 Jielv 规范，为我生成一个客户合同管理列表页。
+请使用已安装的 b-end-design-system Skill，按 Jielv（界律）规范生成一个客户合同管理列表页。
 ```
 
-### 方式 3：直接复制提示词给任意大模型 (通用 Prompt)
+### 直接复制提示词给任意大模型 (通用 Prompt)
 在任意 AI 工具（ChatGPT、Claude、DeepSeek、Kimi 等）中直接粘贴以下引导词：
 
 ```markdown
@@ -144,14 +144,12 @@ TSX 模板需要已有 React + TypeScript 应用，并安装 `lucide-react`、�
 
 ## 贡献与交流 (Contributing)
 
-欢迎提交 Issue 和 Pull Request！如果你在实际业务项目中发现了新的 B 端反模式或更好的组件配方，非常欢迎为本项目贡献你的智慧！
-
-提交前请阅读[贡献指南](CONTRIBUTING.md)，了解本地检查、规范联动和 Issue / PR 提交流程。
+欢迎贡献实际项目中的 B 端反模式、组件配方和改进。请阅读[贡献指南](CONTRIBUTING.md)，了解本地检查、向本 fork 提交 PR 的流程，以及哪些共性问题适合反馈给上游。
 
 ## 来源与许可 (Credits & License)
 
 - 原始项目：[Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill)
-- 本 fork：[DavidHLP/jielv](https://github.com/DavidHLP/jielv)
+- 本 fork：[DavidHLP/b-end-design-system-skill](https://github.com/DavidHLP/b-end-design-system-skill)
 - 本项目保留上游的 MIT 版权声明；新增的 Jielv 品牌与文档改动同样以 MIT 许可发布。
 
 ## 开源协议 (License)

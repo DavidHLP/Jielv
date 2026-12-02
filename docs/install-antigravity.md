@@ -9,16 +9,15 @@
 
 ## 1. 获取源资源包
 
-在存放源码的目录中执行，不要在消费项目内克隆。
-如果 `jielv` 已存在，请另选一个新的克隆目录：
+在消费项目之外、未包含 `jielv` 的目录中执行：
 
 ```sh
-git clone https://github.com/DavidHLP/jielv.git jielv
+git clone https://github.com/DavidHLP/b-end-design-system-skill.git jielv
 cd jielv
 pwd
 ```
 
-记下 `pwd` 输出的绝对路径。此仓库是**源目录**；
+已有克隆时，直接进入仓库根目录并运行 `pwd`。记下输出的绝对路径。此仓库是**源目录**；
 你的应用仓库是**消费项目**。
 
 ## 2. 安装到消费项目工作区
@@ -84,7 +83,7 @@ CLI 也会将已发现的 Skill 暴露为斜杠命令。IDE 可在智能体侧�
 | 客户端 | 全局 Skill 目录 |
 | --- | --- |
 | Antigravity App | `~/.gemini/config/skills/` |
-| Antigravity CLI | `~/.gemini/antigravity-cli/skills/` |
+| Antigravity CLI | `~/.gemini/config/skills/`（与 App 共用；也读取 `~/.gemini/antigravity-cli/skills/` 和 `~/.gemini/skills/`） |
 | Antigravity IDE | `~/.gemini/config/skills/`（也支持旧路径 `~/.gemini/antigravity/skills/`） |
 
 ## 可选：从项目中运行审计

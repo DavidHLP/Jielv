@@ -14,7 +14,7 @@ TSX 模板要求项目已配置 React/TypeScript、`lucide-react` 和 Tailwind C
 在存放源码的目录中克隆本仓库：
 
 ```sh
-git clone https://github.com/DavidHLP/jielv.git
+git clone https://github.com/DavidHLP/b-end-design-system-skill.git jielv
 cd jielv
 ```
 

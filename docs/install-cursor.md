@@ -4,18 +4,20 @@
 
 ## 安装项目级 Skill
 
-需要 Git 和 POSIX Shell，例如 `sh`、Bash 或 Zsh；Windows 可使用 WSL 或 Git Bash。在目标项目之外选择一个尚不存在的源码目录：
+需要 Git 和 POSIX Shell，例如 `sh`、Bash 或 Zsh；Windows 可使用 WSL 或 Git Bash。在目标项目之外、未包含 `jielv` 的目录中执行：
 
 ```sh
-git clone https://github.com/DavidHLP/jielv.git "/absolute/path/to/jielv-source"
+git clone https://github.com/DavidHLP/b-end-design-system-skill.git jielv
+cd jielv
+pwd
 ```
 
-**源码目录**是上一步克隆的仓库；**目标项目**是在 Cursor 中打开的已有应用项目。替换下方两个绝对路径。子 Shell 遇到错误立即退出；`mkdir` 会拒绝已有 Skill 目录，避免合并或覆盖安装。
+已有克隆时，直接进入仓库根目录并运行 `pwd`。将下方的源码路径替换为 `pwd` 的输出，目标项目路径替换为在 Cursor 中打开的已有应用项目。子 Shell 遇到错误立即退出；`mkdir` 会拒绝已有 Skill 目录，避免合并或覆盖安装。
 
 ```sh
 (
   set -eu
-  source_dir=$(cd "/absolute/path/to/jielv-source" && pwd)
+  source_dir=$(cd "/absolute/path/to/jielv" && pwd)
   project_dir=$(cd "/absolute/path/to/your-project" && pwd)
   skill_dir="$project_dir/.cursor/skills/b-end-design-system"
   mkdir -p "$(dirname "$skill_dir")"
@@ -32,7 +34,7 @@ git clone https://github.com/DavidHLP/jielv.git "/absolute/path/to/jielv-source"
 
 如需用户级安装，将复制命令中的路径赋值替换为 `skill_dir="$HOME/.cursor/skills/b-end-design-system"`。选择一个安装范围即可，避免重复加载。下面的可选规则面向项目级安装，不能原样用于用户级路径。
 
-项目级和用户级 Skill 的发现机制见 Cursor 官方 [Agent Skills 文档](https://cursor.com/docs/skills)。
+原 Cursor 文档入口现在跳转至 Grok 的 [Agent Skills 文档](https://docs.grok.com/build/agents-window/skills#skill-directories)，其中仍列出这些项目级和用户级路径。
 
 ## 可选：添加项目规则
 
@@ -41,7 +43,7 @@ Cursor 可按任务相关性选用 Skill，也支持手动调用。如需持续�
 ```sh
 (
   set -eu
-  source_dir=$(cd "/absolute/path/to/jielv-source" && pwd)
+  source_dir=$(cd "/absolute/path/to/jielv" && pwd)
   project_dir=$(cd "/absolute/path/to/your-project" && pwd)
   test -f "$project_dir/.cursor/skills/b-end-design-system/SKILL.md"
   mkdir -p "$project_dir/.cursor/rules"
@@ -51,7 +53,7 @@ Cursor 可按任务相关性选用 Skill，也支持手动调用。如需持续�
 )
 ```
 
-`set -C` 会拒绝已有规则文件；如有同名规则，请先检查其内容。规则使用 `alwaysApply: true`，正文将设计工作流限定于 B 端界面任务。Cursor 官方 [Rules 文档](https://prod.cursor.com/docs/rules) 说明了 `.mdc` 的 frontmatter 和文件引用：引用告知 Agent 应读取哪个文件，并不会自动内嵌文件内容。
+`set -C` 会拒绝已有规则文件；如有同名规则，请先检查其内容。规则使用 `alwaysApply: true`，正文将设计工作流限定于 B 端界面任务。现行 [Rules 文档](https://docs.grok.com/build/agents-window/rules#rule-file-structure)说明了 `.cursor/rules/` 中 `.mdc` 文件的 frontmatter。规则中的文件引用由 Agent 按需读取。
 
 ## 在目标项目中验证
 
