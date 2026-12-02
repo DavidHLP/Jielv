@@ -1,14 +1,21 @@
+<div align="center">
+
 # Jielv · 界律
 
 **B 端设计系统的可执行规范。for AI agents.**
 
-> **让 AI 生成的代码，第一次拥有资深高级 UI/UX 设计师的灵魂与品味。**  
-> 一套彻底终结“AI 拼装页面毫无设计感、组件乱堆、弹窗抽屉滥用、色彩失控”的可执行 AI 设计系统资产。
+让 AI 生成的企业级后台界面，拥有资深 UI/UX 设计师的克制、秩序与工程严谨度。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![AI-Ready](https://img.shields.io/badge/AI--Ready-Cursor%20%7C%20Claude%20%7C%20Windsurf%20%7C%20AGY-emerald.svg)
-![Design System](https://img.shields.io/badge/Design%20System-B--End%20Enterprise-purple.svg)
-![Tokens: 0.5px & Concentric](https://img.shields.io/badge/Tokens-0.5px%20%7C%20Concentric%20Radius-orange.svg)
+**简体中文** · [English](./README.en.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](./LICENSE)
+[![AI Clients](https://img.shields.io/badge/Clients-Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Antigravity%20%7C%20Codex-059669?style=flat-square)](#快速开始与客户端安装)
+[![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-b-端六大经典页面骨架)
+[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-25%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#自动化设计规则校验)
+
+[为什么需要](#为什么需要这个-skill) · [执行闭环](#执行闭环) · [核心能力](#核心能力) · [快速安装](#快速开始与客户端安装) · [自动化校验](#自动化设计规则校验) · [仓库结构](#仓库结构与使用前提)
+
+</div>
 
 > **Jielv（界律）** 是 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill) 的独立 fork，按 B 端业务场景重新组织品牌与使用说明。上游设计规范、模板与审计工具的版权归原作者所有，本项目依 MIT 许可继续分发。
 
@@ -18,140 +25,234 @@
 
 ## 为什么需要这个 Skill？
 
-你是否也经历过这样的问题？
-- 让 AI 生成一个后台页面，它只会粗暴地把 `Button + Input + Table` 随机堆砌，缺乏合理的业务组织；
-- 列表里明明应该用**右侧侧边抽屉 (Drawer)** 快速查看详情，AI 偏偏弹出一个巨大的模态弹窗把整个屏幕遮死；
-- 稍微填完一段表单，鼠标不小心在遮罩空白处点了一下，弹窗直接静默关闭，辛苦录入的数据瞬间蒸发；
-- 状态标签（Badge）红、绿、黄、紫全靠 AI 随缘上色，刺眼的深底色破坏表格扫读体验；
-- 粗黑的 `1px solid #000`、机械死板的数学居中、带阴影的卡片被父级直接裁切成半截……
+AI 从来不缺写代码的能力，它真正缺少的是成体系的 **「设计决策约束」** 与 **「组件选型否定判据 (`avoidWhen` / `doNot`)」**。
 
-**根本原因：AI 从来不缺写代码的能力，它缺少的是成体系的「设计决策约束」与「组件选型否定判据」！**
+| 典型 AI 生成痛点 | 接入本 Skill 后的确定性约束 |
+| :--- | :--- |
+| 粗暴堆砌 `Button + Input + Table`，缺乏业务骨架 | 从 **6 大 B 端经典页面骨架** 中唯一选型，按 `PageHeader → FilterPanel → DataSection → BulkActionBar` 组装 |
+| 查看列表详情直接弹出巨大模态框，遮死上下文 | 贯彻 **模态 ≠ 阻断**：查看与轻编辑首选侧边抽屉 (`Drawer`)，高危操作才使用 `ConfirmDialog` |
+| 表单填了一半，误点遮罩空白处静默关闭丢数据 | 录入与确认弹窗强制 `maskClosable={false}`，长表单内置脏检查离开拦截 |
+| 状态标签 (`Badge`) 红绿黄紫随机“彩虹配色”，刺眼难扫读 | 坚守 **Badge 80% 浅底深字法则** 与 6 大业务语义映射，严禁无语义乱配色 |
+| `1px solid #000` 粗黑线、卡片套卡片、大阴影滥用与裁切 | **页面默认平** + **0.5px 微边框** + **同心圆角** ($R_{outer} = R_{inner} + Padding$)，阴影仅留给真实浮层 |
+| 按钮写死 `w-20` 出海翻译撑爆布局，表格数字跳动不齐 | **短词膨胀防护** + 行高 $\ge 1.5$ 防音标削顶 + RTL 逻辑属性 + `tabular-nums` 等宽数字右对齐 |
 
-本 Skill 将十余年 B 端企业级设计系统与交互法则，转化为 Agent、Claude Code、Cursor、Windsurf、Codex 可以直接理解并 100% 严格执行的 **“AI 可执行设计规则层”**。
+本仓库将企业级 B 端设计系统与交互法则转化为 **AI 可直接读取并执行的规则层、机器可读契约、TSX 参考模板与自动化审计脚本**，适用于 Cursor、Windsurf、Claude Code、Google Antigravity、Codex 及任意主流大模型。
 
 ---
 
-## 核心能力与特色亮点
+## 执行闭环
 
-### 1. B端六大经典页面模板骨架 (Page Archetypes)
-补齐了“组件库说有什么零件、页面模板说怎么组装”之间缺的那一层。内置：
-- **查询列表页**（单列/双列、筛选栏三态、批量浮动条、独立表格横滚容器）
-- **分步/分组表单页**（Top-aligned 标签置顶、失焦即时校验、离开防丢脏检查）
-- **单据/高级详情页**（DetailHeader、DescriptionGrid 四层亲密度区隔、Tabs 协同页签）
-- **指标工作台与看板**（3-4 个核心 KPI 控制、统一时间口径、轻量原生趋势图）
-- **设置页**（自服务即时生效 vs 规则配置显式提交判据）
-- **异常与结果页**（五态覆盖、403/404/500 四要素配齐）
+每次接收 B 端页面设计、实现或代码审查任务时，AI 按 `SKILL.md` 定义的 6 步工作流推进，确保从骨架选型到交付验收全程可控：
 
-### 2. 组件选型七大否定判据 (The Seven AvoidWhen Rules)
-> **“缺的从来不是能用什么，而是不该用什么。”**
-- **量级不匹配**：选项 < 5 个强制单选框平铺；选项过多强制下拉带搜索；
-- **模态 ≠ 阻断**：查看详情首选侧边抽屉 (Drawer) 保留背景上下文；高危删除才上 ConfirmDialog；
-- **时长阈值**：< 1 秒禁止展示骨架屏（防止强闪烁）；1-3 秒按钮 Spin；> 10 秒强制百分比与取消出口；
-- **重要性错配**：严禁把关键报错藏在气泡 (Tooltip) 内部；
-- **语义错位**：原地改状态用 Button，跨路由跳文档用 Link；改动即生效用 Switch，随整表提交用 Checkbox。
+```mermaid
+flowchart LR
+    S1["1. 需求解构<br/>实体 / 角色 / 频次"] --> S2["2. 骨架匹配<br/>6 大页面原型"]
+    S2 --> S3["3. 布局组装<br/>Header / Filter / Data"]
+    S3 --> S4["4. 否定判据<br/>7 大 avoidWhen"]
+    S4 --> S5["5. 原子门禁<br/>6 态 / 微边框 / i18n"]
+    S5 --> S6["6. 闭环验收<br/>25 项走查 + 脚本审计"]
+```
 
-### 3. 视觉微调与美学硬门禁 (Aesthetic Rules)
-- **0.5px 精细微边框**：告别粗笨大黑线，赋予界面通透轻盈的高级质感；
-- **光学同心圆角法则**：$R_{outer} = R_{inner} + Padding$，彻底消灭内角挤压畸变；
-- **光学视觉重心**：拒绝机械居中；弹窗垂直固定于视口 38.2% 黄金分割位；
-- **Badge 80% 浅底深字法则**：柔和微色调背景搭配高对比深色文字，告别刺眼配色；
-- **主操作唯一性**：一个独立操作区严禁并列两个 Primary 按钮；审批页中立无诱导。
+---
 
-### 4. 出海国际化与高级排版微细节 (i18n & Typographic Craftsmanship)
-- **短词膨胀定律防护**：基于 IBM 本地化实证，欧系语言短词暴涨 2–3 倍，严禁写死按钮固定像素（如 `w-20`），确保自适应弹性伸缩，出海表单首选 Top-Label 上下结构；
-- **多语言音标防削顶与 RTL 逻辑属性**：多语言行高 $\ge 1.5$ 且禁止滥用 `overflow: hidden` 削掉泰语/越南语/阿语音标；阿语界面统一采用 CSS 逻辑属性，但进度条、电话号码与数字强制保持 LTR；
-- **等宽数字强制锁死 (`tabular-nums`)**：数据看板、监控指标与表格数值列全量等宽，消灭动态跳动时的左右乱颤；
-- **文字防孤字成行 (`text-wrap: balance`)** 与 **暗色模式字重补偿**（Dark mode 下字重自动降细一档以抵消人眼光晕效应）。
+## 核心能力
 
-### 5. 去 AI Slop 极简哲学与原子完整态 (Anti-AI Slop & UX/DX/AX)
-- **Linear / Apple Notes 极简基准**：简单目的、简单架构、简单设计、简单实现；删除多余标语与辅助标签，让布局本身发挥解释作用；
-- **UX × DX × AX 三效协同**：外置 Design Token、4px 对称间距体系、连续圆角（Squircle）与业界 Do/Don't 语义范例；低频说明用 `Tooltip` / `Alert` 按需折叠；
-- **按钮 6 态硬标准**：完整覆盖 Default / Hover / Active / Disabled / **Loading（转圈+防重锁）** / **Focus-visible（Tab 聚焦环）**，配合 AI 协作防注意力稀释协议。
+### 1. B 端六大经典页面骨架
+
+补齐「组件库只讲零件」与「业务页面如何组织」之间的断层，覆盖常见后台高频场景（详见 [`references/05-page-templates-and-archetypes.md`](./references/05-page-templates-and-archetypes.md)）：
+
+| 页面骨架 (`pageArchetypes`) | 核心交互与布局约束 | 参考模板 |
+| :--- | :--- | :--- |
+| **查询列表页** (`QueryTableListPage`) | 独立 `PageHeader`、筛选栏三态与慢查询防卡死、独立表格横滚容器、勾选浮出 `BulkActionBar`、抽屉轻编辑 | [`list-page-template.tsx`](./templates/list-page-template.tsx) |
+| **分步 / 分组表单页** (`SectionedFormPage`) | Top-aligned 置顶标签、语义分组卡片、失焦即时校验、离开防丢脏检查 | [`form-page-template.tsx`](./templates/form-page-template.tsx) |
+| **单据 / 高级详情页** (`StandardDetailPage`) | `DetailHeader`、`DescriptionGrid` 四层亲密度区隔、协同 `Tabs` 与审计时间线 | [`detail-page-template.tsx`](./templates/detail-page-template.tsx) |
+| **指标工作台与看板** (`MetricDashboardWorkbench`) | 3–4 个核心 KPI 控制、统一时间口径与快捷时间胶囊、轻量趋势图、等宽数值 | [`dashboard-page-template.tsx`](./templates/dashboard-page-template.tsx) |
+| **系统设置页** (`SystemSettingsPage`) | 区分自服务即时生效（`Switch`）与规则配置显式提交（`Checkbox` + 保存） | 规范见 `references/05` |
+| **异常与结果页** (`ExceptionResultPage`) | 五态全覆盖（理想 / 空 / 加载 / 错误 / 受限），403 / 404 / 500 四要素配齐 | 规范见 `references/05` |
+
+### 2. 组件选型七大否定判据 (`avoidWhen`)
+
+> **“缺的从来不是‘能用什么’，而是‘不该用什么’。”**
+
+在 [`references/06-component-priority-and-anti-patterns.md`](./references/06-component-priority-and-anti-patterns.md) 与 [`components.manifest.json`](./components.manifest.json) 中，每类组件都绑定了严格的退出条件与替代方案：
+
+| 否定维度 | 典型误用（严禁） | 正确替代方案 |
+| :--- | :--- | :--- |
+| **① 量级不匹配** | 2–4 个选项塞进 `Select`；超 1.5 屏长表单塞进 `Modal` | `< 5` 项用 `Radio` 平铺；超长录入改用 `Drawer` 或独立表单页 |
+| **② 频次不匹配** | 高频行内轻操作反复弹出全屏 `Modal` 阻断动线 | 高频单项确认改用 `Popconfirm` 气泡确认 |
+| **③ 时长阈值** | `< 1s` 闪现骨架屏；`> 10s` 任务只给无尽转圈 | `< 1s` 直接呈现；`1–3s` 按钮内 Spin；`> 10s` 给进度百分比与取消出口 |
+| **④ 重要性错配** | 关键报错藏在 `Tooltip`；普通表单校验弹全局大弹窗 | 关键信息直接外露；字段错误紧贴输入框下方；高危删除必须上 `ConfirmDialog` |
+| **⑤ 语义错位** | 原地触发动作写成 `<a>`；需整表提交的开关用 `Switch` | 原地改状态用 `Button`，跨路由跳转用链接；即时生效用 `Switch`，随表提交用 `Checkbox` |
+| **⑥ 结构前提不成立** | 需频繁横向比对的数据强拆进 `Tabs`；不定高瀑布流套骨架屏 | 需比对改为垂直平铺；动态高度区块改用局部 Spin |
+| **⑦ 输入负担过重** | 身份证号、税号等强记忆字段强迫逐字手填 | 优先提供 OCR 识别或智能粘贴解析 |
+
+### 3. 视觉微调与美学硬门禁
+
+- **0.5px 精细微边框与页面默认平**：常规卡片默认纯平，使用半透明微边框（如 `border-slate-200/70`）切分层次；阴影仅留给真实离屏浮层（`Modal` / `Popover` / `Drawer`），严禁卡片套卡片与多重发光。
+- **光学同心圆角与视觉重心**：严格满足 $R_{outer} = R_{inner} + Padding$ 消除挤角；模态弹窗垂直锚定在视口 **38.2% 黄金分割位**，拒绝机械死板居中。
+- **主操作唯一性与审批中立**：同一独立操作区最多 **1 个 Primary 按钮**；审批“通过 / 驳回”等责任二选一采用同等次级样式，禁止色差诱导。
+- **Badge 80% 浅底深字法则**：柔和浅色调底色配高对比深色文字，严格遵循 6 大语义映射且必须携带可读业务文案。
+- **按钮 6 态完整实现**：完整覆盖 `Default` / `Hover` / `Active` / `Disabled` / **`Loading`（转圈 + 防重锁）** / **`Focus-visible`（键盘 Tab 聚焦环，禁止裸写 `outline-none`）**。
+
+### 4. 出海国际化与排版微细节 (`i18n` & Typography)
+
+- **短词膨胀定律防护**：欧系语言短词翻译后长度常膨胀 2–3 倍，严禁按钮写死 `w-20` 等固定像素宽度；出海表单首选 **Top-Label 上下结构**。
+- **变音符号防削顶**：泰语、越南语、阿拉伯语等含上下变音符号，多语言行高保持 $\ge 1.5$，杜绝单行文本滥用 `overflow: hidden` 削顶削底。
+- **RTL 逻辑属性与五大 LTR 特例**：阿语等 RTL 界面统一使用 CSS 逻辑属性（`ms-` / `me-` / `ps-` / `pe-`），同时强制保持 **音视频进度条、音量滑块、电话号码、代码块、纯数字与公式** 为 LTR。
+- **等宽数字与防孤字**：看板指标与表格数值强制启用 `tabular-nums` 防跳动；关键标题启用 `text-wrap: balance` 防单字掉行；暗色模式适度降细字重抵消光晕效应。
+
+### 5. 去 AI Slop 极简哲学与 UX × DX × AX 协同
+
+- **Linear / Apple Notes 极简基准**：简单目的、简单架构、简单设计、简单实现；清除“这里展示了所有……”类占位废话与无意义眉标，低频说明按需折叠进 `Tooltip` / `Alert`。
+- **全局收敛与 4px 栅格**：全页单一强调色、字号 $\le 4$ 档；圆角与色彩收敛为全局 Token；间距严格遵循 4px 倍数与对称内边距。
+- **AI 协作防注意力稀释协议 (AX)**：用外置 `components.manifest.json`、规范手册与模板替代口头重复约定；同一问题反复修改超过 5 轮未果时，果断开新会话并仅投喂最小充分切片上下文。
 
 ### 6. 表单语义、视觉精微与语义区块契约 (EP25/27/28/29/30/32)
-- **Switch / Checkbox / Radio 严格三分（EP25）**：拨即生效用 Switch（禁入需点保存的长表单、标签正向陈述禁问句）；多选与单项协议用 Checkbox（默认不勾、点文字同步勾选、支持半选 `indeterminate`）；2+ 互斥项用 Radio（必设默认项，允许不选显式加“不需要”）；
-- **光学居中三处修正（EP27）**：播放三角按重心居中（右移约 $w/6$）、圆/方混排视觉过冲、按钮文字用 CSS `text-box: trim-both cap alphabetic` 裁切上下余白；
-- **深色模式四铁律与阴影四参数（EP28/29）**：深灰底代纯黑、越靠前越亮、语义色单独配暗版（对比度 $\ge 4.5:1$）、白底图压暗；浮层阴影统一顶部单光源（X=0, Y>0）、Blur > Y、Spread $\le 0$、单层黑不透明度 $\le 20\%$ 或底色降明度；
-- **标准区块术语与加载/空态边界（EP30/32）**：对齐网页/产品页 10 大标准区块与 HTML 语义标签以消灭人机指代歧义；整页用骨架屏、局部用转圈、`< 1s` 不显示、`> 10s` 用进度条；空状态严禁纯白留空。
+
+- **Switch / Checkbox / Radio 严格三分（EP25）**：拨即生效用 `Switch`，禁入需点保存的长表单，标签保持正向陈述；多选与单项协议用 `Checkbox`，默认不勾并支持半选 `indeterminate`；两个以上互斥项用 `Radio`，必设默认项，否定选择使用明确的“不需要”选项。
+- **光学居中三处修正（EP27）**：播放三角按视觉重心居中，圆/方混排避免机械对齐，按钮文字用 CSS `text-box: trim-both cap alphabetic` 裁切上下余白。
+- **深色模式四铁律与阴影四参数（EP28/29）**：使用深灰而不是纯黑，越靠前的层级越亮，语义色单独配置暗色版本且对比度 $\ge 4.5:1$，白底图片在暗色模式下降亮度；浮层阴影统一采用顶部单光源（X=0, Y>0）、Blur > Y、Spread $\le 0$、单层纯黑不透明度 $\le 20\%$ 或用底色降明度。
+- **标准区块术语与加载/空态边界（EP30/32）**：对齐网页与产品页的 10 大标准区块和 HTML 语义标签，整页加载用骨架屏、局部加载用转圈，`< 1s` 不显示加载态，`> 10s` 使用进度条和取消出口，空状态禁止纯白留空。
 
 ---
 
-## 仓库结构 (Repository Structure)
+## 快速开始与客户端安装
+
+> [!IMPORTANT]
+> **仅在对话框中输入提示词不会安装 Skill 文件或配套规范。** 请先按下方对应客户端指南将完整资源包部署到本地发现目录或业务项目，再在对话中触发规范。
+
+### 支持的 AI 客户端
+
+| 客户端 | 安装指南 | 说明 |
+| :--- | :--- | :--- |
+| **Cursor** | [`docs/install-cursor.md`](./docs/install-cursor.md) | 安装完整 Skill 至 `.cursor/skills/`，提供可选现代 `.mdc` 规则；仅复制 `.cursorrules` 只能获得精简规则 |
+| **Windsurf (Cascade)** | [`docs/install-windsurf.md`](./docs/install-windsurf.md) | 部署完整资源包并保留已有规则，说明 Skill 发现、调用与脚本执行路径 |
+| **Claude Code** | [`docs/install-claude-code.md`](./docs/install-claude-code.md) | 复制完整 Skill 资产到本机 Claude Code 发现目录，保留目录结构不覆盖已有配置 |
+| **Google Antigravity** | [`docs/install-antigravity.md`](./docs/install-antigravity.md) | 适用于 Antigravity App、CLI 与 IDE 的工作区完整安装流程 |
+| **Codex** | [`docs/install-codex.md`](./docs/install-codex.md) | 复制完整 Skill 资产到本机 Codex 发现目录 |
+
+部署完成后，在客户端对话框中触发 Skill（示例为对话提示词，非 Shell 命令）：
 
 ```text
-jielv/
-├── SKILL.md                          # 核心执行引擎与大模型调度规范
-├── README.md                         # 项目介绍、规范概览与使用指南
-├── LICENSE                           # MIT 开源协议
-├── components.manifest.json          # 机器可读组件清单与否定判据契约
-├── .cursorrules                      # Cursor 一键开箱即用规则
-├── .windsurfrules                    # Windsurf 一键开箱即用规则
-│
-├── references/                       # 模块化深度规范库 (随时检索)
-│   ├── 01-design-tokens-and-foundations.md     # 色彩、排版、0.5px微边框、同心圆角、阴影防裁切
-│   ├── 02-primitive-components.md              # Button层级、Badge业务映射、输入控件否定判据
-│   ├── 03-overlays-dialog-drawer.md            # 模态与阻断解耦、弹窗vs抽屉决策树、三档推荐尺寸
-│   ├── 04-composite-components.md              # 表格对齐与冻结列、FilterPanel三态、DescriptionGrid
-│   ├── 05-page-templates-and-archetypes.md     # 六大页面模板骨架与业务配方
-│   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据、40+ 条高频避坑红线
-│   └── 07-design-system-audit-checklist.md     # 30 项视觉与交互交付硬门禁
-│
-├── templates/                        # 工业级开箱即用代码实战模板
-│   ├── list-page-template.tsx        # 标准查询表格 + 批量浮条 + 抽屉编辑 + 确认删除
-│   ├── form-page-template.tsx        # Top-aligned 标签 + 卡片分组 + 脏检查防丢失
-│   ├── detail-page-template.tsx      # DetailHeader + DescriptionGrid + Tabs + 时间线
-│   └── dashboard-page-template.tsx   # 工作台问候 + 4个核心指标卡 + 原生柱状图
-│
-└── scripts/                          # 自动化合规检查工具
-    └── audit-design-rules.py         # Python 自动化设计系统规则检查脚本
+请严格遵循 b-end-design-system 规范，为我生成一个客户合同管理列表页。
 ```
 
-TSX 模板需要已有 React + TypeScript 应用，并安装 `lucide-react`、配置 Tailwind CSS；它们是参考组件，不是独立应用，详见[模板使用前提](templates/README.md)。可选审计脚本需要 Python 3，无需 pip 依赖；请按 [SKILL.md](SKILL.md#自动化校验脚本-lint-script) 使用安装位置的绝对路径执行。
+### 通用大模型快速引导词（无需安装客户端）
 
----
+如果你在 ChatGPT、Claude 网页版、DeepSeek、Kimi 等通用对话工具中使用，可直接复制下方精简规则作为 System Prompt 或对话前置指令：
 
-## 如何在你的 AI 工具中使用？
-
-### Cursor 安装
-
-请按 [Cursor 安装指南](docs/install-cursor.md)将完整资源包复制到业务项目。指南提供可选的现代 `.mdc` 规则，引用正确的安装路径，并保留已有 Skill 与规则。仅复制 `.cursorrules` 只能获得精简规则。
-
-### Windsurf / Cascade 安装
-
-请按 [Windsurf 安装指南](docs/install-windsurf.md)安装完整资源包，保留已有规则。指南区分 Windsurf 与后续客户端的工作区路径，并说明如何发现 Skill、调用与执行已安装脚本。
-
-### Claude Code / Antigravity (AGY) / Codex 安装
-
-请按 [Claude Code 安装指南](docs/install-claude-code.md)、[Antigravity 安装指南](docs/install-antigravity.md)或 [Codex 安装指南](docs/install-codex.md)部署完整资源包，并按对应指南调用已安装的 Skill。以下提示词可输入客户端对话框：
-
-```text
-请使用已安装的 b-end-design-system Skill，按 Jielv（界律）规范生成一个客户合同管理列表页。
-```
-
-### 直接复制提示词给任意大模型 (通用 Prompt)
-在任意 AI 工具（ChatGPT、Claude、DeepSeek、Kimi 等）中直接粘贴以下引导词：
+<details>
+<summary>点击展开通用 Prompt</summary>
 
 ```markdown
 请你扮演一名资深高级 UI/UX 设计专家与前端工程架构师。
-在接下来的页面设计与前端代码生成中，你必须 100% 遵守以下设计系统硬门禁：
-1. 页面骨架：从查询列表、分组表单、高级详情、指标看板六大骨架中精准选型，杜绝组件乱堆；
-2. 浮层选型：查看详情与轻编辑首选侧边抽屉(Drawer)以保留背景上下文；高危删除才使用确认弹窗，且严禁开启点击遮罩静默关闭；
-3. 原子规范：一个操作区最多 1 个 Primary 按钮；Badge 严格坚守 80% 浅底深字黄金法则；数值金额列绝对右对齐；
-4. 视觉质感：使用 0.5px 精细微边框，内外容器遵循同心圆角公式 R_outer = R_inner + Padding，去除所有占位说明废话。
+在接下来的 B 端页面设计与前端代码生成中，你必须 100% 遵守以下设计系统硬门禁：
+1. 页面骨架：从查询列表、分组表单、高级详情、指标看板、系统设置、异常结果六大骨架中精准选型，杜绝组件乱堆；
+2. 浮层选型：查看详情与轻编辑首选侧边抽屉 (Drawer) 以保留背景上下文；高危删除才使用 ConfirmDialog，且含表单/确认弹窗必须设置 maskClosable={false}；
+3. 原子规范：一个独立操作区最多 1 个 Primary 按钮；审批通过/驳回保持中性样式；Badge 坚守 80% 浅底深字法则；数值金额列右对齐并启用 tabular-nums；按钮覆盖含 Loading 与 Focus-visible 在内的 6 种状态；
+4. 视觉与出海：页面默认纯平，使用 0.5px 精细微边框，内外容器遵循同心圆角 R_outer = R_inner + Padding；按钮禁止写死固定像素宽度，行高 >= 1.5；去除所有无意义占位废话。
 ```
+
+</details>
 
 ---
 
-## 贡献与交流 (Contributing)
+## 自动化设计规则校验
 
-欢迎贡献实际项目中的 B 端反模式、组件配方和改进。请阅读[贡献指南](CONTRIBUTING.md)，了解本地检查、向本 fork 提交 PR 的流程，以及哪些共性问题适合反馈给上游。
+仓库内置零第三方依赖的 Python 3 静态审计脚本 [`scripts/audit-design-rules.py`](./scripts/audit-design-rules.py)，可对 `.tsx`、`.jsx`、`.vue`、`.html` 源码进行快速合规扫描。
 
-## 来源与许可 (Credits & License)
+按 [`SKILL.md`](./SKILL.md#自动化校验脚本-lint-script) 约定，使用 Skill 安装目录与目标源码的绝对路径执行：
 
-- 原始项目：[Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill)
-- 本 fork：[DavidHLP/jielv](https://github.com/DavidHLP/jielv)
-- 本项目保留上游的 MIT 版权声明；新增的 Jielv 品牌与文档改动同样以 MIT 许可发布。
+```bash
+python3 "/absolute/path/to/b-end-design-system/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
+```
 
-## 开源协议 (License)
+> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./references/07-design-system-audit-checklist.md) 的 25 项完整人工走查。
 
-本项目采用 [MIT License](LICENSE) 开源协议。无论是个人学习、团队规范制定还是商业化项目落地，均可自由使用与二开。
+**退出码语义**：
+
+| 退出码 | 含义 |
+| :---: | :--- |
+| `0` | 找到并扫描了受支持源码，未命中已实现规则中的违规项 |
+| `1` | 命中至少一条违规（含 `WARNING`），或发生文件读取 / 目录扫描失败 |
+| `2` | 目标路径不存在、文件类型不受支持，或目录中未找到受支持的源码文件 |
+
+<details>
+<summary>查看内置的 11 条自动化校验规则（DS-001 ~ DS-011）</summary>
+
+| 规则 ID | 级别 | 检查项 |
+| :---: | :---: | :--- |
+| `DS-001` | `WARNING` | 粗黑边框与硬编码纯黑（如 `border-black`、`1px solid #000000`） |
+| `DS-002` | `ERROR` | 危险操作通过 `primary` 按钮涂红替代标准 `danger` 变体 |
+| `DS-003` | `ERROR` | `Dialog` / `Modal` / `ConfirmDialog` 开启 `maskClosable={true}` 导致误触丢数据 |
+| `DS-004` | `WARNING` | 界面中残留“这里展示了所有……”等冗余占位废话 |
+| `DS-005` | `WARNING` | 表格金额 / 数值列缺失 `text-right` 右对齐 |
+| `DS-006` | `WARNING` | 操作按钮写死固定像素宽度（如 `w-16` / `w-20` / `w-24`），存在出海短词膨胀风险 |
+| `DS-007` | `WARNING` | 紧缩行高（如 `leading-none` / `leading-tight`），存在多语言变音符号削顶风险 |
+| `DS-008` | `WARNING` | 常规内容卡片滥用 `shadow-lg` / `shadow-xl` / `shadow-2xl`，违背页面默认平原则 |
+| `DS-009` | `WARNING` | 裸写 `outline-none` 且缺失 `focus-visible:ring` 键盘聚焦环 |
+| `DS-010` | `WARNING` | 四周高浓度纯黑“脏手印”阴影，违反单光源与低不透明度要求 |
+| `DS-011` | `WARNING` | 深色模式裸用纯黑背景，破坏层级与阴影可见度 |
+
+</details>
+
+---
+
+## 仓库结构与使用前提
+
+```text
+jielv/
+├── SKILL.md                                  # 核心执行引擎、6 步工作流与底层红线
+├── README.md                                 # 简体中文文档（当前文件）
+├── README.en.md                              # English Documentation
+├── CONTRIBUTING.md                           # 贡献指南、本地检查与规范联动说明
+├── LICENSE                                   # MIT 开源协议
+├── components.manifest.json                  # 机器可读组件清单、否定判据与页面原型契约
+├── .cursorrules                              # Cursor 精简规则入口
+├── .windsurfrules                            # Windsurf 精简规则入口
+│
+├── docs/                                     # 各 AI 客户端安装指南
+│   ├── install-cursor.md
+│   ├── install-windsurf.md
+│   ├── install-claude-code.md
+│   ├── install-antigravity.md
+│   └── install-codex.md
+│
+├── integrations/
+│   └── cursor/
+│       └── b-end-design-system.mdc           # Cursor 可选现代规则文件
+│
+├── references/                               # 模块化深度规范库（按需检索）
+│   ├── 01-design-tokens-and-foundations.md   # 色彩、排版、0.5px 微边框、同心圆角、去 AI 味铁律
+│   ├── 02-primitive-components.md            # Button 6 态与层级、Badge 映射、输入控件否定判据
+│   ├── 03-overlays-dialog-drawer.md          # 模态与阻断解耦、Modal vs Drawer 决策树与尺寸规范
+│   ├── 04-composite-components.md            # DataGrid 对齐与冻结列、FilterPanel 三态、DescriptionGrid
+│   ├── 05-page-templates-and-archetypes.md   # 六大页面骨架、数据查询架构与跨端断点
+│   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据与 40+ 条高频反模式红线
+│   └── 07-design-system-audit-checklist.md   # 25 项视觉、交互、i18n 与无障碍交付硬门禁
+│
+├── templates/                                # 工业级 TSX 参考组件（非独立应用）
+│   ├── README.md                             # 模板消费端依赖与接入前提
+│   ├── list-page-template.tsx                # 查询列表 + 批量浮条 + 抽屉轻编辑 + 确认删除
+│   ├── form-page-template.tsx                # Top-aligned 标签 + 语义分组 + 脏检查防丢失
+│   ├── detail-page-template.tsx              # DetailHeader + DescriptionGrid + Tabs + 时间线
+│   └── dashboard-page-template.tsx           # 工作台问候 + 4 核心 KPI 卡 + 原生柱状图
+│
+└── scripts/                                  # 自动化合规校验工具与测试
+    ├── audit-design-rules.py                 # Python 3 零依赖设计规则审计脚本
+    └── test_audit_design_rules.py            # 审计脚本回归测试
+```
+
+### 使用前提
+
+- **TSX 参考模板（`templates/`）**：这些文件是参考组件，而非独立前端应用或可安装的 npm 包。复制到业务项目前，需要已有 React + TypeScript 应用、安装 `lucide-react` 并配置 Tailwind CSS，详见 [`templates/README.md`](./templates/README.md)。
+- **审计脚本（`scripts/`）**：仅需 Python 3，完全使用标准库，无需安装任何 `pip` 依赖。
+
+---
+
+## 贡献与开源协议
+
+欢迎提交 Issue 和 Pull Request，分享你在真实 B 端业务中总结的反模式、组件配方或审计规则！
+
+- 提交改动前请先阅读 [贡献指南 (`CONTRIBUTING.md`)](./CONTRIBUTING.md)，了解本地校验命令、跨文档规范同步与提交流程。
+- 本项目基于 [MIT License](./LICENSE) 开源，个人学习、团队规范建设与商业项目落地均可自由使用与二次定制。
