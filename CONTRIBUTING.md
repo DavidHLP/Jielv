@@ -18,7 +18,7 @@
 | `docs/` | 各客户端的中文安装指南 |
 | `.cursorrules`、`.windsurfrules` | 对应客户端的精简规则入口 |
 
-Issues 与 PR 的目标都是上游 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill)。个人 fork 用于保存分支；本地 `origin` 不一定指向上游，不能据此选择提交目标。
+Issues 与 PR 的目标是本仓库 [DavidHLP/jielv](https://github.com/DavidHLP/jielv)。原始上游为 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill)；本 fork 独立维护品牌与文档，同时保留上游的 MIT 版权声明。
 
 ## 准备本地环境
 
@@ -27,8 +27,8 @@ Issues 与 PR 的目标都是上游 [Ludi-Herry/b-end-design-system-skill](https
 先在 GitHub 创建自己的 fork，再将下面的 `YOUR_GITHUB_USER` 替换为你的用户名：
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USER/b-end-design-system-skill.git
-cd b-end-design-system-skill
+git clone https://github.com/YOUR_GITHUB_USER/jielv.git
+cd jielv
 git remote -v
 git status --short
 ```
@@ -42,10 +42,10 @@ git remote get-url upstream
 仅当它不存在时添加；若已存在但指向其他仓库，先核实用途，不要直接改写：
 
 ```bash
-git remote add upstream https://github.com/Ludi-Herry/b-end-design-system-skill.git
+git remote add upstream https://github.com/DavidHLP/jielv.git
 ```
 
-确认 `upstream` 指向上游、工作区没有需要保留的未提交改动后，从上游 `main` 创建任务分支。分支名按贡献内容调整：
+确认 `upstream` 指向本仓库、工作区没有需要保留的未提交改动后，从 `main` 创建任务分支。分支名按贡献内容调整：
 
 ```bash
 git fetch upstream
@@ -56,7 +56,7 @@ git switch -c docs/contributing-guide upstream/main
 
 ## 控制贡献范围与同步影响
 
-修正文案、补充反例、修复模板或增加测试都欢迎直接提交。涉及全局规则、组件契约、安装路径或破坏兼容性的较大调整，建议先在上游 Issue 中说明问题、备选方案和迁移影响，避免重复投入。
+修正文案、补充反例、修复模板或增加测试都欢迎直接提交。涉及全局规则、组件契约、安装路径或破坏兼容性的较大调整，建议先在本仓库 Issue 中说明问题、备选方案和迁移影响，避免重复投入。
 
 每个 PR 聚焦一个目标，避免混入无关格式化、重构或依赖变更。修改一处规则时，检查下表中的关联资产；只同步实际受影响的内容。
 
@@ -109,16 +109,16 @@ TSX 模板需要已有 React + TypeScript 应用、`lucide-react` 与 Tailwind C
 
 ## 提交 Issue
 
-先搜索上游已有的开放与关闭 Issue，避免重复。问题报告请提供最小复现，规范建议请给出具体业务场景。不要把 PR 当作需求收集入口。
+先搜索本仓库已有的开放与关闭 Issue，避免重复。问题报告请提供最小复现，规范建议请给出具体业务场景。不要把 PR 当作需求收集入口。
 
-- [查看上游 Issues](https://github.com/Ludi-Herry/b-end-design-system-skill/issues)
-- [新建上游 Issue](https://github.com/Ludi-Herry/b-end-design-system-skill/issues/new)
+- [查看 Issues](https://github.com/DavidHLP/jielv/issues)
+- [新建 Issue](https://github.com/DavidHLP/jielv/issues/new)
 
 使用 GitHub CLI 时显式指定仓库；正文放入本地文件以保留换行：
 
 ```bash
-gh issue list --repo Ludi-Herry/b-end-design-system-skill --state all
-gh issue create --repo Ludi-Herry/b-end-design-system-skill --title "简述问题或建议" --body-file issue.md
+gh issue list --repo DavidHLP/jielv --state all
+gh issue create --repo DavidHLP/jielv --title "简述问题或建议" --body-file issue.md
 ```
 
 可复制以下清单作为 Issue 正文：
@@ -144,15 +144,15 @@ gh issue create --repo Ludi-Herry/b-end-design-system-skill --title "简述问�
 
 提交信息和 PR 标题建议采用 `type(scope): 描述`，例如 `docs(install): 修正客户端资源安装路径`、`fix(audit): 报告源码读取失败`。常用类型：`feat`、`fix`、`docs`、`test`、`refactor`、`chore`。
 
-确认 `origin` 是自己的 fork 后，将任务分支推送到 fork，再向上游 `main` 创建 PR。下面的分支名应与实际分支一致，`YOUR_GITHUB_USER` 应替换为本人用户名：
+确认 `origin` 是自己的 fork 后，将任务分支推送到 fork，再向本仓库 `main` 创建 PR。下面的分支名应与实际分支一致，`YOUR_GITHUB_USER` 应替换为本人用户名：
 
 ```bash
 git diff --check
 git push -u origin docs/contributing-guide
-gh pr create --repo Ludi-Herry/b-end-design-system-skill --base main --head YOUR_GITHUB_USER:docs/contributing-guide --title "docs(contributing): 补充贡献流程" --body-file pr.md
+gh pr create --repo DavidHLP/jielv --base main --head YOUR_GITHUB_USER:docs/contributing-guide --title "docs(contributing): 补充贡献流程" --body-file pr.md
 ```
 
-也可以使用[上游 PR 页面](https://github.com/Ludi-Herry/b-end-design-system-skill/pulls)。无写入权限或提交失败时，报告具体问题，不要把 Issue 或 PR 改投到个人 fork。
+也可以使用[本仓库 PR 页面](https://github.com/DavidHLP/jielv/pulls)。无写入权限或提交失败时，报告具体问题，不要把 Issue 或 PR 改投到个人 fork。
 
 可复制以下 PR 正文，按适用范围填写；有相关 Issue 时引用，只有确实完成并希望关闭它时才使用 `Fixes #编号`：
 
@@ -179,6 +179,6 @@ gh pr create --repo Ludi-Herry/b-end-design-system-skill --base main --head YOUR
 
 ## 安全与许可
 
-提交前移除密钥、令牌、真实业务数据和未脱敏日志；示例使用虚构数据。安装步骤与脚本变更应说明文件写入、网络访问及对已有配置的影响。不要在公开 Issue 或 PR 中披露可被利用的漏洞细节；先检查上游是否提供私密漏洞报告入口，若没有，先请求维护者提供私密联系办法，不公开敏感材料。本仓库没有专门的安全政策或自动安全审计承诺。
+提交前移除密钥、令牌、真实业务数据和未脱敏日志；示例使用虚构数据。安装步骤与脚本变更应说明文件写入、网络访问及对已有配置的影响。不要在公开 Issue 或 PR 中披露可被利用的漏洞细节；先检查本仓库是否提供私密漏洞报告入口，若没有，先请求维护者提供私密联系办法，不公开敏感材料。本仓库没有专门的安全政策或自动安全审计承诺。
 
 本项目采用 [MIT License](LICENSE)。贡献时应确保你有权提交代码、文案、截图与其他素材，并保留适用的许可与版权声明；不要引入来源不明或许可不兼容的内容。

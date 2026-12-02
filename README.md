@@ -1,4 +1,6 @@
-# B端设计系统与组件规范 AI Skill (Ludi Design System Skill)
+# Jielv · 界律
+
+**B 端设计系统的可执行规范。for AI agents.**
 
 > **让 AI 生成的代码，第一次拥有资深高级 UI/UX 设计师的灵魂与品味。**  
 > 一套彻底终结“AI 拼装页面毫无设计感、组件乱堆、弹窗抽屉滥用、色彩失控”的可执行 AI 设计系统资产。
@@ -7,6 +9,10 @@
 [![AI-Ready](https://img.shields.io/badge/AI--Ready-Cursor%20%7C%20Claude%20%7C%20Windsurf%20%7C%20AGY-emerald.svg)]()
 [![Design System](https://img.shields.io/badge/Design%20System-B--End%20Enterprise-purple.svg)]()
 [![Tokens: 0.5px & Concentric](https://img.shields.io/badge/Tokens-0.5px%20%7C%20Concentric%20Radius-orange.svg)]()
+
+> **Jielv（界律）** 是 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill) 的独立 fork，按 B 端业务场景重新组织品牌与使用说明。上游设计规范、模板与审计工具的版权归原作者所有，本项目依 MIT 许可继续分发。
+
+安装后的 Skill 标识仍为 `b-end-design-system`，因此客户端调用方式不变；Jielv 是项目品牌名。
 
 ---
 
@@ -67,7 +73,7 @@
 ## 仓库结构 (Repository Structure)
 
 ```text
-b-end-design-system-skill/
+jielv/
 ├── SKILL.md                          # 核心执行引擎与大模型调度规范
 ├── README.md                         # 项目介绍、规范概览与使用指南
 ├── LICENSE                           # MIT 开源协议
@@ -113,7 +119,7 @@ TSX 模板需要已有 React + TypeScript 应用，并安装 `lucide-react`、�
 请在[中文安装指南目录](docs/)中选择对应客户端的指南，先部署完整资源包，再将以下提示词输入客户端对话框；它不是 Shell 安装命令：
 
 ```text
-请严格遵循 b-end-design-system 规范，为我生成一个客户合同管理列表页。
+请严格遵循 Jielv 规范，为我生成一个客户合同管理列表页。
 ```
 
 ### 方式 3：直接复制提示词给任意大模型 (通用 Prompt)
@@ -135,6 +141,12 @@ TSX 模板需要已有 React + TypeScript 应用，并安装 `lucide-react`、�
 欢迎提交 Issue 和 Pull Request！如果你在实际业务项目中发现了新的 B 端反模式或更好的组件配方，非常欢迎为本项目贡献你的智慧！
 
 提交前请阅读[贡献指南](CONTRIBUTING.md)，了解本地检查、规范联动和 Issue / PR 提交流程。
+
+## 来源与许可 (Credits & License)
+
+- 原始项目：[Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill)
+- 本 fork：[DavidHLP/jielv](https://github.com/DavidHLP/jielv)
+- 本项目保留上游的 MIT 版权声明；新增的 Jielv 品牌与文档改动同样以 MIT 许可发布。
 
 ## 开源协议 (License)
 

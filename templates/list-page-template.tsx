@@ -14,7 +14,7 @@ import {
 
 /**
  * 工业级 B 端标准列表页代码模板 (List Page Template)
- * 严格遵循 Ludi Design System 规范：
+ * 严格遵循 Jielv（界律）规范：
  * - 0.5px 精细微边框体系
  * - 80% 浅底深字状态 Badge
  * - 表格三向对齐（文本居左、金额居右、操作/状态居左中）

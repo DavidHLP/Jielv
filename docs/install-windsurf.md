@@ -10,11 +10,11 @@
 ## 1. 获取源资源包
 
 在存放源码的目录中执行，不要在消费项目内克隆。
-如果 `b-end-design-system-skill` 已存在，请另选一个新的克隆目录：
+如果 `jielv` 已存在，请另选一个新的克隆目录：
 
 ```sh
-git clone https://github.com/Ludi-Herry/b-end-design-system-skill.git b-end-design-system-skill
-cd b-end-design-system-skill
+git clone https://github.com/DavidHLP/jielv.git jielv
+cd jielv
 pwd
 ```
 
@@ -30,7 +30,7 @@ pwd
 ```sh
 (
   set -eu
-  source_dir='/absolute/path/to/b-end-design-system-skill'
+  source_dir='/absolute/path/to/jielv'
   project_dir='/absolute/path/to/your-project'
   cd "$project_dir"
   mkdir -p .windsurf/skills

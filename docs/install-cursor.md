@@ -7,7 +7,7 @@
 需要 Git 和 POSIX Shell，例如 `sh`、Bash 或 Zsh；Windows 可使用 WSL 或 Git Bash。在目标项目之外选择一个尚不存在的源码目录：
 
 ```sh
-git clone https://github.com/Ludi-Herry/b-end-design-system-skill.git "/absolute/path/to/b-end-design-system-source"
+git clone https://github.com/DavidHLP/jielv.git "/absolute/path/to/jielv-source"
 ```
 
 **源码目录**是上一步克隆的仓库；**目标项目**是在 Cursor 中打开的已有应用项目。替换下方两个绝对路径。子 Shell 遇到错误立即退出；`mkdir` 会拒绝已有 Skill 目录，避免合并或覆盖安装。
@@ -15,7 +15,7 @@ git clone https://github.com/Ludi-Herry/b-end-design-system-skill.git "/absolute
 ```sh
 (
   set -eu
-  source_dir=$(cd "/absolute/path/to/b-end-design-system-source" && pwd)
+  source_dir=$(cd "/absolute/path/to/jielv-source" && pwd)
   project_dir=$(cd "/absolute/path/to/your-project" && pwd)
   skill_dir="$project_dir/.cursor/skills/b-end-design-system"
   mkdir -p "$(dirname "$skill_dir")"
@@ -41,7 +41,7 @@ Cursor 可按任务相关性选用 Skill，也支持手动调用。如需持续�
 ```sh
 (
   set -eu
-  source_dir=$(cd "/absolute/path/to/b-end-design-system-source" && pwd)
+  source_dir=$(cd "/absolute/path/to/jielv-source" && pwd)
   project_dir=$(cd "/absolute/path/to/your-project" && pwd)
   test -f "$project_dir/.cursor/skills/b-end-design-system/SKILL.md"
   mkdir -p "$project_dir/.cursor/rules"

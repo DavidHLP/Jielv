@@ -13,7 +13,7 @@ import {
 
 /**
  * 工业级 B 端工作台与数据看板代码模板 (Dashboard & Workbench Template)
- * 严格遵循 Ludi Design System 规范：
+ * 严格遵循 Jielv（界律）规范：
  * - 0.5px 精细微边框体系
  * - KPI 指标卡严格控制在 3-4 个，统一时间口径
  * - 图表采用可复用轻量 DOM/SVG 结构，杜绝冗余沉重依赖
@@ -63,7 +63,7 @@ export const DashboardPageTemplate: React.FC = () => {
         <div className="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold tracking-tight text-slate-900">早安，Ludi</h1>
+              <h1 className="text-xl font-bold tracking-tight text-slate-900">早安，Jielv</h1>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200/60">
                 <Sparkles className="w-3 h-3 text-blue-500" />
                 业务系统已运行 99.98%
