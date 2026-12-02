@@ -41,6 +41,10 @@ class SkillInstallTests(unittest.TestCase):
         self.assertEqual(result.returncode, expected_exit, result.stdout + result.stderr)
         return result.stdout
 
+    def assert_nonempty_file(self, path):
+        self.assertTrue(path.is_file(), path)
+        self.assertGreater(path.stat().st_size, 0, path)
+
     def assert_usable_skill(self, installed):
         self.assertFalse(installed.is_symlink(), installed)
         self.assertEqual(
@@ -53,10 +57,10 @@ class SkillInstallTests(unittest.TestCase):
         self.assertIn(f"name: {SKILL}", skill_text)
         for reference in REFERENCES:
             self.assertIn(f"(./references/{reference})", skill_text)
-            self.assertTrue((installed / "references" / reference).stat().st_size)
-        self.assertTrue((installed / "templates/README.md").stat().st_size)
+            self.assert_nonempty_file(installed / "references" / reference)
+        self.assert_nonempty_file(installed / "templates/README.md")
         for template in TEMPLATES:
-            self.assertTrue((installed / "templates" / f"{template}-page-template.tsx").stat().st_size)
+            self.assert_nonempty_file(installed / "templates" / f"{template}-page-template.tsx")
         manifest = json.loads((installed / "components.manifest.json").read_text(encoding="utf-8"))
         self.assertTrue(manifest["components"])
         self.assertEqual((installed / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
@@ -100,7 +104,7 @@ class SkillInstallTests(unittest.TestCase):
         source = (
             (str(ROOT), SKILL, "--from-local")
             if INSTALL_REF == "local"
-            else (REPOSITORY, f"{SKILL}@{INSTALL_REF}")
+            else (REPOSITORY, SKILL, "--pin", INSTALL_REF)
         )
         for agent, directory in AGENT_DIRS.items():
             with self.subTest(agent=agent):
@@ -108,6 +112,14 @@ class SkillInstallTests(unittest.TestCase):
                     "gh", "skill", "install", *source, "--agent", agent, "--scope", "project",
                     env=env,
                 )
+                if INSTALL_REF != "local":
+                    installed = json.loads(self.run_command(
+                        "gh", "skill", "list", "--agent", agent, "--scope", "project",
+                        "--json", "skillName,version,pinned", env=env,
+                    ))
+                    self.assertEqual(installed, [
+                        {"skillName": SKILL, "version": INSTALL_REF, "pinned": True},
+                    ])
                 self.assert_usable_skill(self.project / directory / "skills" / SKILL)
 
     @unittest.skipUnless(INSTALL_REF, "set JIELV_INSTALL_REF=local or a public commit SHA")

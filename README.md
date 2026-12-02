@@ -125,11 +125,20 @@ flowchart LR
 
 在消费项目的 Git 根目录运行。任选一种安装工具，先检查目标目录是否已有同名 Skill。
 
-- **`npx skills`** 需要 Node.js 22.20 或更新版本。下面的命令为两个客户端分别复制完整资源。只用一个客户端时，`--agent` 后只保留对应名称。
+- **`npx skills`** 需要 Node.js 22.20 或更新版本。它可用 `--copy --yes` 为两个客户端分别复制完整资源，但会替换同名目录，包括自己添加的文件。请整块运行以下首次安装命令。只装一个客户端时，检查路径和 `--agent` 都只保留对应项。
 
   ```sh
-  npx --yes skills@1.10.0 add DavidHLP/jielv --skill b-end-design-system \
-    --agent codex claude-code --copy --yes
+  (
+    set -eu
+    for skill_dir in .agents/skills/b-end-design-system .claude/skills/b-end-design-system; do
+      if [ -e "$skill_dir" ] || [ -L "$skill_dir" ]; then
+        printf '技能路径 %s 已存在。请参阅“更新与移除”。\n' "$skill_dir" >&2
+        exit 1
+      fi
+    done
+    npx --yes skills@1.10.0 add DavidHLP/jielv --skill b-end-design-system \
+      --agent codex claude-code --copy --yes
+  )
   ```
 
 - **`gh skill`** 是 GitHub CLI 的预览功能。使用支持该命令的版本（如 2.106.0），先通过 `gh auth status` 确认已登录。每次选择一个客户端。
@@ -141,20 +150,22 @@ flowchart LR
 
 | 客户端 | 项目级路径 | 用户级默认路径 |
 | :--- | :--- | :--- |
-| Codex | `.agents/skills/b-end-design-system/` | `~/.agents/skills/b-end-design-system/` |
-| Claude Code | `.claude/skills/b-end-design-system/` | `~/.claude/skills/b-end-design-system/` |
+| Codex | `.agents/skills/b-end-design-system` | `~/.agents/skills/b-end-design-system` |
+| Claude Code | `.claude/skills/b-end-design-system` | `~/.claude/skills/b-end-design-system` |
 
-项目级安装随项目使用。需要跨项目使用时，给 `npx skills add` 加 `--global`，或给 `gh skill install` 改用 `--scope user`。Claude Code 自定义配置目录时，用户级路径随之变化。
+项目级安装随项目使用。需要跨项目使用时，将上方 `npx skills` 的检查路径改为表中的用户级路径，并给安装命令加 `--global`。若设置了 `CLAUDE_CONFIG_DIR`，检查其中的 `skills/b-end-design-system`。使用 `gh skill install` 时改用 `--scope user`。
 
 #### 固定版本
 
 将 `YOUR_COMMIT_SHA` 替换为包含 [`skills/b-end-design-system/`](./skills/b-end-design-system) 的公开提交 SHA。省略版本时，`npx skills` 使用默认分支，`gh skill` 优先使用最新 GitHub Release 的标签，无 Release 才使用默认分支。候选提交尚未进入这些位置时，请显式固定版本。
 
+使用 `npx skills` 时，将上方首次安装命令中的 `DavidHLP/jielv` 换成 `'DavidHLP/jielv#YOUR_COMMIT_SHA'`，并保留路径检查。使用 `gh skill` 时，请运行下面的命令。
+
 ```sh
-npx --yes skills@1.10.0 add 'DavidHLP/jielv#YOUR_COMMIT_SHA' --skill b-end-design-system \
-  --agent codex claude-code --copy --yes
-gh skill install DavidHLP/jielv b-end-design-system@YOUR_COMMIT_SHA --agent codex --scope project
+gh skill install DavidHLP/jielv b-end-design-system --pin YOUR_COMMIT_SHA --agent codex --scope project
 ```
+
+在 GitHub CLI 2.106.0 中，`--pin` 会持久记录固定版本。只在技能名后加 `@SHA` 可以选择本次安装的版本，后续更新仍会跟随上游。可运行 `gh skill list --agent codex --scope project --json skillName,version,pinned`，确认 `version` 为所选 SHA 且 `pinned` 为 `true`。
 
 #### 验证安装与加载
 
@@ -185,8 +196,14 @@ gh skill install DavidHLP/jielv b-end-design-system@YOUR_COMMIT_SHA --agent code
 
 #### 更新与移除
 
-- **`npx skills`** 在消费项目根目录运行 `npx --yes skills@1.10.0 update b-end-design-system --project --yes` 更新，或运行 `npx --yes skills@1.10.0 remove b-end-design-system --yes` 移除该项目中的安装。管理用户级安装时，两个命令都加 `--global`（更新时替换 `--project`）。若使用固定 SHA，改用新 SHA 重跑安装。
-- **`gh skill`** 用 `gh skill update b-end-design-system --dir .agents/skills --dry-run` 查看更新，去掉 `--dry-run` 在交互终端确认。Claude Code 改用 `.claude/skills`，用户级使用上表所示目录的父路径。更新时默认跳过固定版本，可加 `--unpin` 取消固定。要换一个固定 SHA，用新 SHA 重跑安装并确认覆盖。2.106.0 的移除方式是先运行 `gh skill list --scope project`（用户级改用 `--scope user`），再删除列表中要卸载的 `b-end-design-system` 文件夹。
+- **`npx skills`** 更新时可能替换整个同名目录，包括 Codex 和 Claude Code 各自的本地文件。升级前先备份，再执行更新。
+
+  1. 将对应范围内现有的两个 Skill 目录分别复制到客户端搜索路径之外的新目录，例如 `~/jielv-backup/codex/` 和 `~/jielv-backup/claude-code/`。若其他客户端也有该 Skill，一并备份。对于符号链接，复制它指向的实际目录，并核对备份中含有本地改动和额外文件。
+  2. 跟踪默认分支时，在消费项目根目录运行 `npx --yes skills@1.10.0 update b-end-design-system --project --yes`。要更换固定 SHA，先把旧安装移出客户端搜索路径，再用新 SHA 运行上方带路径检查的安装命令。
+  3. 核对更新后的资源，对照备份逐项恢复自定义文件或合并本地改动。
+
+  移除项目级安装请运行 `npx --yes skills@1.10.0 remove b-end-design-system --yes`。管理用户级安装时，更新命令用 `--global` 替换 `--project`，移除命令加 `--global`。
+- **`gh skill`** 用 `gh skill update b-end-design-system --dir .agents/skills --dry-run` 查看更新，去掉 `--dry-run` 在交互终端确认。Claude Code 改用 `.claude/skills`，用户级使用上表所示目录的父路径。更新时默认跳过固定版本，可加 `--unpin` 取消固定。要换一个固定 SHA，用 `--pin` 指定新 SHA 重跑安装并确认覆盖。2.106.0 的移除方式是先运行 `gh skill list --scope project`（用户级改用 `--scope user`），再删除列表中要卸载的 `b-end-design-system` 文件夹。
 
 ### 支持的 AI 客户端
 

@@ -125,11 +125,20 @@ Encoded in [`references/06-component-priority-and-anti-patterns.md`](./skills/b-
 
 Run these commands from the consuming project's Git root. Pick one installer and check the destination for an existing skill of the same name.
 
-- **`npx skills`** requires Node.js 22.20 or newer. This command installs a complete copy for each client. For a single client, pass only its name to `--agent`.
+- **`npx skills`** requires Node.js 22.20 or newer. It can install complete copies for both clients with `--copy --yes`, which replaces any same-name directory and its local files. Run this whole block for a first install. For a single client, keep only its path in the check and its name in `--agent`.
 
   ```sh
-  npx --yes skills@1.10.0 add DavidHLP/jielv --skill b-end-design-system \
-    --agent codex claude-code --copy --yes
+  (
+    set -eu
+    for skill_dir in .agents/skills/b-end-design-system .claude/skills/b-end-design-system; do
+      if [ -e "$skill_dir" ] || [ -L "$skill_dir" ]; then
+        printf 'Skill path already exists at %s. See Update and remove.\n' "$skill_dir" >&2
+        exit 1
+      fi
+    done
+    npx --yes skills@1.10.0 add DavidHLP/jielv --skill b-end-design-system \
+      --agent codex claude-code --copy --yes
+  )
   ```
 
 - **`gh skill`** is a GitHub CLI preview feature. Use a version that includes it, such as 2.106.0, and check your login with `gh auth status`. Select one client per command.
@@ -141,20 +150,22 @@ Run these commands from the consuming project's Git root. Pick one installer and
 
 | Client | Project path | Default user path |
 | :--- | :--- | :--- |
-| Codex | `.agents/skills/b-end-design-system/` | `~/.agents/skills/b-end-design-system/` |
-| Claude Code | `.claude/skills/b-end-design-system/` | `~/.claude/skills/b-end-design-system/` |
+| Codex | `.agents/skills/b-end-design-system` | `~/.agents/skills/b-end-design-system` |
+| Claude Code | `.claude/skills/b-end-design-system` | `~/.claude/skills/b-end-design-system` |
 
-Project installs are scoped to the project. To use the skill across projects, add `--global` to `npx skills add` or pass `--scope user` to `gh skill install`. A custom Claude Code configuration directory also changes its user-level skill location.
+Project installs are scoped to the project. To use the skill across projects with `npx skills`, use the user paths from the table in the check above and add `--global` to the install command. If `CLAUDE_CONFIG_DIR` is set, check for `skills/b-end-design-system` under that directory. With `gh skill install`, pass `--scope user`.
 
 #### Pin a revision
 
 Replace `YOUR_COMMIT_SHA` with a public commit SHA that contains [`skills/b-end-design-system/`](./skills/b-end-design-system). Without a pin, `npx skills` uses the default branch. `gh skill` prefers the latest GitHub Release tag and falls back to the default branch when there is no release. Pin a candidate revision while it is outside those default sources.
 
+With `npx skills`, replace `DavidHLP/jielv` in the first-install block with `'DavidHLP/jielv#YOUR_COMMIT_SHA'` and keep the path check. With `gh skill`, use this command.
+
 ```sh
-npx --yes skills@1.10.0 add 'DavidHLP/jielv#YOUR_COMMIT_SHA' --skill b-end-design-system \
-  --agent codex claude-code --copy --yes
-gh skill install DavidHLP/jielv b-end-design-system@YOUR_COMMIT_SHA --agent codex --scope project
+gh skill install DavidHLP/jielv b-end-design-system --pin YOUR_COMMIT_SHA --agent codex --scope project
 ```
+
+In GitHub CLI 2.106.0, `--pin` persists the pin. Appending `@SHA` to the skill name selects the version for that install and still allows later updates. Run `gh skill list --agent codex --scope project --json skillName,version,pinned` to confirm that `version` is the selected SHA and `pinned` is `true`.
 
 #### Verify the files and load the skill
 
@@ -185,8 +196,14 @@ The clean sample should exit `0`. The violation should report `DS-001` and exit 
 
 #### Update and remove
 
-- **`npx skills`** From the consuming project root, run `npx --yes skills@1.10.0 update b-end-design-system --project --yes` to update or `npx --yes skills@1.10.0 remove b-end-design-system --yes` to remove the project install. For user scope, pass `--global` to either command, replacing `--project` when updating. To change a SHA pin, rerun the install with a new SHA.
-- **`gh skill`** Run `gh skill update b-end-design-system --dir .agents/skills --dry-run` to check for updates, then drop `--dry-run` and confirm in an interactive terminal. Use `.claude/skills` for Claude Code or the corresponding user-level parent directory above. Updates skip pins by default. Pass `--unpin` to drop the pin. To switch pins, rerun the install with a new SHA and confirm the overwrite. With 2.106.0, run `gh skill list --scope project` (or `--scope user`), then delete the listed `b-end-design-system` directory you want to remove.
+- **`npx skills`** An update can replace an entire same-name directory, including local files in both the Codex and Claude Code copies. Back up your files before upgrading.
+
+  1. Copy each existing skill directory in the chosen scope to a separate new folder outside client search paths, for example `~/jielv-backup/codex/` and `~/jielv-backup/claude-code/`. Back up any other client copies too. If a skill directory is a symlink, copy the directory it points to. Verify that the backups include your edits and extra files.
+  2. For an install tracking the default branch, run `npx --yes skills@1.10.0 update b-end-design-system --project --yes` from the consuming project root. To switch a SHA pin, move the old installs out of the client search paths and run the guarded install above with the new SHA.
+  3. Check the updated files, then restore your custom files or merge your local edits individually from the backups.
+
+  Remove a project install with `npx --yes skills@1.10.0 remove b-end-design-system --yes`. For user scope, replace `--project` with `--global` when updating and add `--global` when removing.
+- **`gh skill`** Run `gh skill update b-end-design-system --dir .agents/skills --dry-run` to check for updates, then drop `--dry-run` and confirm in an interactive terminal. Use `.claude/skills` for Claude Code or the corresponding user-level parent directory above. Updates skip pins by default. Pass `--unpin` to drop the pin. To switch pins, rerun the install with `--pin` and the new SHA, then confirm the overwrite. With 2.106.0, run `gh skill list --scope project` (or `--scope user`), then delete the listed `b-end-design-system` directory you want to remove.
 
 ### Supported AI Clients
 

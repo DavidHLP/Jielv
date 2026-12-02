@@ -12,23 +12,29 @@ cd jielv
 pwd
 ```
 
-已有克隆时，直接进入仓库根目录并运行 `pwd`。将下方的源码路径替换为 `pwd` 的输出，目标项目路径替换为在 Cursor 中打开的已有应用项目。子 Shell 遇到错误立即退出；`mkdir` 会拒绝已有 Skill 目录，避免合并或覆盖安装。
+已有克隆时，先确认其中包含 `skills/b-end-design-system/SKILL.md`。如果缺少该文件，请检出包含资源包的版本，或使用旧版本随附的安装指南。
+在仓库根目录运行 `pwd`，用输出替换下方的 `/absolute/path/to/jielv`。将 `/absolute/path/to/your-project` 换成在 Cursor 中打开的已有应用项目的绝对路径。子 Shell 遇到错误立即退出，`mkdir` 会拒绝已有 Skill 目录，避免合并或覆盖安装。
 
 ```sh
 (
   set -eu
-  source_dir=$(cd "/absolute/path/to/jielv" && pwd)
+  package_dir="/absolute/path/to/jielv/skills/b-end-design-system"
+  if [ ! -f "$package_dir/SKILL.md" ]; then
+    printf '%s\n' "找不到技能包中的 $package_dir/SKILL.md。" \
+      '请检出包含此文件的版本，或按旧版本随附的安装指南操作。' >&2
+    exit 1
+  fi
   project_dir=$(cd "/absolute/path/to/your-project" && pwd)
   skill_dir="$project_dir/.cursor/skills/b-end-design-system"
   mkdir -p "$(dirname "$skill_dir")"
   mkdir "$skill_dir"
-  cp -R "$source_dir/skills/b-end-design-system/." "$skill_dir/"
+  cp -R "$package_dir/." "$skill_dir/"
 )
 ```
 
 复制失败时，先检查新建目录再重试；命令同样拒绝覆盖不完整的安装。项目原有 `.cursorrules` 不会被修改。
 
-也可用文件管理器在目标项目中新建 `.cursor/skills/b-end-design-system` 目录，从 `skills/b-end-design-system/` 将 `SKILL.md`、`LICENSE`、`components.manifest.json` 和完整的 `references`、`templates`、`scripts` 目录复制进去。不要只复制 `SKILL.md`。
+确认完整资源包可用后，也可用文件管理器在目标项目中新建 `.cursor/skills/b-end-design-system` 目录，从 `skills/b-end-design-system/` 将 `SKILL.md`、`LICENSE`、`components.manifest.json` 和完整的 `references`、`templates`、`scripts` 目录复制进去。目标已存在时停止。
 
 如需用户级安装，将复制命令中的路径赋值替换为 `skill_dir="$HOME/.cursor/skills/b-end-design-system"`。选择一个安装范围即可，避免重复加载。下面的可选规则面向项目级安装，不能原样用于用户级路径。
 
@@ -43,11 +49,13 @@ Cursor 可按任务相关性选用 Skill，也支持手动调用。如需持续�
   set -eu
   source_dir=$(cd "/absolute/path/to/jielv" && pwd)
   project_dir=$(cd "/absolute/path/to/your-project" && pwd)
+  rule_source="$source_dir/integrations/cursor/b-end-design-system.mdc"
+  test -f "$rule_source"
+  test -r "$rule_source"
   test -f "$project_dir/.cursor/skills/b-end-design-system/SKILL.md"
   mkdir -p "$project_dir/.cursor/rules"
   set -C
-  cat "$source_dir/integrations/cursor/b-end-design-system.mdc" \
-    > "$project_dir/.cursor/rules/b-end-design-system.mdc"
+  cat "$rule_source" > "$project_dir/.cursor/rules/b-end-design-system.mdc"
 )
 ```
 

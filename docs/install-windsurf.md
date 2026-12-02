@@ -4,7 +4,7 @@
 仅输入设计提示词，不会安装 Skill 或其配套资源。
 
 以下命令适用于 POSIX shell（macOS、Linux 或兼容的 Windows shell）。
-使用原生 PowerShell 时，请改用等效的建目录和复制操作，并保留“目标已存在则拒绝”的保护，
+使用原生 PowerShell 时，请改用等效的操作，先检查源资源包，再建目录和复制，目标已存在时停止。
 不要直接粘贴 shell 语法。克隆需要 Git；只有可选审计需要 Python 3。
 
 ## 1. 获取源资源包
@@ -17,25 +17,30 @@ cd jielv
 pwd
 ```
 
-已有克隆时，直接进入仓库根目录并运行 `pwd`。记下输出的绝对路径。此仓库是**源目录**；
-你的应用仓库是**消费项目**。
+已有克隆时，先确认其中包含 `skills/b-end-design-system/SKILL.md`。如果缺少该文件，请检出包含资源包的版本，或使用旧版本随附的安装指南。
+在仓库根目录运行 `pwd` 并记下**源目录**的绝对路径。你的应用仓库是**消费项目**。
 
 ## 2. 复制到消费项目
 
-替换下面两个绝对路径，消费项目必须已存在。请整块执行：
+将 `/absolute/path/to/jielv` 和 `/absolute/path/to/your-project` 分别换成源码仓库和已有消费项目的绝对路径，再整块运行命令。
 子 shell 遇错即停，`mkdir` 会在复制前拒绝已存在的 Skill 目录，
 不会合并或更新旧安装。
 
 ```sh
 (
   set -eu
-  source_dir='/absolute/path/to/jielv'
+  package_dir='/absolute/path/to/jielv/skills/b-end-design-system'
   project_dir='/absolute/path/to/your-project'
+  if [ ! -f "$package_dir/SKILL.md" ]; then
+    printf '%s\n' "找不到技能包中的 $package_dir/SKILL.md。" \
+      '请检出包含此文件的版本，或按旧版本随附的安装指南操作。' >&2
+    exit 1
+  fi
   cd "$project_dir"
   mkdir -p .windsurf/skills
   target_dir="$PWD/.windsurf/skills/b-end-design-system"
   mkdir "$target_dir"
-  cp -R "$source_dir/skills/b-end-design-system/." "$target_dir/"
+  cp -R "$package_dir/." "$target_dir/"
 )
 ```
 
