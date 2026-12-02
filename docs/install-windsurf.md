@@ -12,7 +12,7 @@
 在消费项目之外、未包含 `jielv` 的目录中执行：
 
 ```sh
-git clone https://github.com/DavidHLP/b-end-design-system-skill.git jielv
+git clone https://github.com/DavidHLP/jielv.git jielv
 cd jielv
 pwd
 ```

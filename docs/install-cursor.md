@@ -7,7 +7,7 @@
 需要 Git 和 POSIX Shell，例如 `sh`、Bash 或 Zsh；Windows 可使用 WSL 或 Git Bash。在目标项目之外、未包含 `jielv` 的目录中执行：
 
 ```sh
-git clone https://github.com/DavidHLP/b-end-design-system-skill.git jielv
+git clone https://github.com/DavidHLP/jielv.git jielv
 cd jielv
 pwd
 ```
