@@ -18,7 +18,7 @@
 | `docs/` | 各客户端的中文安装指南 |
 | `.cursorrules`、`.windsurfrules` | 对应客户端的精简规则入口 |
 
-Jielv（界律）由 [DavidHLP/b-end-design-system-skill](https://github.com/DavidHLP/b-end-design-system-skill) 维护，改动通过本 fork 的 PR 提交。本 fork 保留原始上游 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill) 的 MIT 版权声明。
+Jielv（界律）由 [DavidHLP/jielv](https://github.com/DavidHLP/jielv) 维护，改动通过本 fork 的 PR 提交。本 fork 保留原始上游 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill) 的 MIT 版权声明。
 
 ## 准备本地环境
 
@@ -27,7 +27,7 @@ Jielv（界律）由 [DavidHLP/b-end-design-system-skill](https://github.com/Dav
 在存放源码的目录中克隆本 fork：
 
 ```bash
-git clone https://github.com/DavidHLP/b-end-design-system-skill.git jielv
+git clone https://github.com/DavidHLP/jielv.git jielv
 cd jielv
 git remote -v
 git status --short
@@ -136,10 +136,10 @@ gh issue create --repo Ludi-Herry/b-end-design-system-skill --title "简述上�
 ```bash
 git diff --check
 git push -u contributor docs/contributing-guide
-gh pr create --repo DavidHLP/b-end-design-system-skill --base main --head "${GITHUB_USER}:docs/contributing-guide" --title "docs(contributing): 补充贡献流程" --body-file pr.md
+gh pr create --repo DavidHLP/jielv --base main --head "${GITHUB_USER}:docs/contributing-guide" --title "docs(contributing): 补充贡献流程" --body-file pr.md
 ```
 
-也可以使用[本仓库 PR 页面](https://github.com/DavidHLP/b-end-design-system-skill/pulls)，确认目标仓库为 `DavidHLP/b-end-design-system-skill`、目标分支为 `main`。
+也可以使用[本仓库 PR 页面](https://github.com/DavidHLP/jielv/pulls)，确认目标仓库为 `DavidHLP/jielv`、目标分支为 `main`。
 
 可复制以下 PR 正文，按适用范围填写；有相关 Issue 时引用，只有确实完成并希望关闭它时才使用 `Fixes #编号`：
 

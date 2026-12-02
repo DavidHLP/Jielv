@@ -149,7 +149,7 @@ TSX 模板需要已有 React + TypeScript 应用，并安装 `lucide-react`、�
 ## 来源与许可 (Credits & License)
 
 - 原始项目：[Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill)
-- 本 fork：[DavidHLP/b-end-design-system-skill](https://github.com/DavidHLP/b-end-design-system-skill)
+- 本 fork：[DavidHLP/jielv](https://github.com/DavidHLP/jielv)
 - 本项目保留上游的 MIT 版权声明；新增的 Jielv 品牌与文档改动同样以 MIT 许可发布。
 
 ## 开源协议 (License)
