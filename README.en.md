@@ -1,0 +1,247 @@
+<div align="center">
+
+# B-End Design System & Component Rules AI Skill
+
+**Ludi Design System Skill**
+
+Bring senior UI/UX restraint, structural clarity, and engineering discipline to AI-generated enterprise dashboards and admin interfaces.
+
+[简体中文](./README.md) · **English**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](./LICENSE)
+[![AI Clients](https://img.shields.io/badge/Clients-Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Antigravity%20%7C%20Codex-059669?style=flat-square)](#quick-start--client-installation)
+[![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-six-enterprise-page-archetypes)
+[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-25%20Checklist%20%2B%209%20Lint%20Rules-d97706?style=flat-square)](#automated-design-rules-linter)
+
+[Why This Skill](#why-this-skill) · [Execution Loop](#execution-loop) · [Core Capabilities](#core-capabilities) · [Quick Start](#quick-start--client-installation) · [Automated Linter](#automated-design-rules-linter) · [Repository Structure](#repository-structure--prerequisites)
+
+</div>
+
+---
+
+## Why This Skill?
+
+AI coding assistants rarely lack the ability to write UI code—what they lack is a systematic layer of **design decision constraints** and **negative selection criteria (`avoidWhen` / `doNot`)**.
+
+| Typical AI-Generated UI Failure | Deterministic Guardrail with This Skill |
+| :--- | :--- |
+| Arbitrary `Button + Input + Table` dumps without business hierarchy | Uniquely selects from **6 Enterprise Page Archetypes**, structured as `PageHeader → FilterPanel → DataSection → BulkActionBar` |
+| Giant blocking modals just to inspect a table row's details | **Modality ≠ Blocking**: prefers side `Drawer` to preserve list context; reserves `ConfirmDialog` for destructive actions |
+| Accidental backdrop clicks silently close half-filled form modals | Enforces `maskClosable={false}` on input/confirmation modals plus dirty-form exit protection |
+| Uncoordinated rainbow `Badge` colors with harsh saturated fills | Enforces the **80% Tinted-Background / Dark-Text Badge Rule** across 6 semantic status mappings |
+| Heavy `1px solid #000` borders, nested card boxes, clipped drop shadows | **Flat-by-default cards** + **0.5px hairline borders** + **Concentric Radius** ($R_{outer} = R_{inner} + Padding$); shadows reserved for true overlays |
+| Hardcoded `w-20` buttons break under localization; jittery numeric columns | **Short-word expansion protection**, diacritic-safe `line-height >= 1.5`, RTL logical properties, and right-aligned `tabular-nums` |
+
+This repository turns enterprise B-end design system principles into an **AI-executable rules layer, machine-readable component contract, TSX reference templates, and a zero-dependency Python linter** for Cursor, Windsurf, Claude Code, Google Antigravity, Codex, and general LLMs.
+
+---
+
+## Execution Loop
+
+Whenever an AI agent designs, builds, or reviews an enterprise UI, it follows the 6-step workflow defined in [`SKILL.md`](./SKILL.md) *(ZH)*:
+
+```mermaid
+flowchart LR
+    S1["1. Deconstruct<br/>Entities / Roles / Frequency"] --> S2["2. Match Archetype<br/>6 Page Templates"]
+    S2 --> S3["3. Build Skeleton<br/>Header / Filter / Data"]
+    S3 --> S4["4. Apply AvoidWhen<br/>7 Negative Criteria"]
+    S4 --> S5["5. Enforce Craft<br/>6 States / Borders / i18n"]
+    S5 --> S6["6. Verify & Audit<br/>25 Gates + Python Linter"]
+```
+
+---
+
+## Core Capabilities
+
+### 1. Six Enterprise Page Archetypes
+
+Bridges the gap between isolated component documentation and full-page enterprise composition (see [`references/05-page-templates-and-archetypes.md`](./references/05-page-templates-and-archetypes.md) *(ZH)*):
+
+| Page Archetype (`pageArchetypes`) | Key Layout & Interaction Rules | Reference Template |
+| :--- | :--- | :--- |
+| **Query List Page** (`QueryTableListPage`) | Standalone `PageHeader`, 3-state `FilterPanel` with anti-stall query triggers, isolated horizontal table scroll, floating `BulkActionBar`, side-drawer quick edit | [`list-page-template.tsx`](./templates/list-page-template.tsx) |
+| **Sectioned Form Page** (`SectionedFormPage`) | Top-aligned labels, semantic card grouping, on-blur validation, unsaved dirty-state exit guard | [`form-page-template.tsx`](./templates/form-page-template.tsx) |
+| **Standard Detail Page** (`StandardDetailPage`) | `DetailHeader`, 4-tier proximity `DescriptionGrid`, collaborative `Tabs`, and audit timeline | [`detail-page-template.tsx`](./templates/detail-page-template.tsx) |
+| **Metric Dashboard Workbench** (`MetricDashboardWorkbench`) | 3–4 core KPI cards, aligned time scopes with quick range pills, lightweight native charts, `tabular-nums` | [`dashboard-page-template.tsx`](./templates/dashboard-page-template.tsx) |
+| **System Settings Page** (`SystemSettingsPage`) | Clear split between instant self-service toggles (`Switch`) and explicit form submission (`Checkbox` + Save) | Spec in `references/05` |
+| **Exception & Result Page** (`ExceptionResultPage`) | Complete 5-state coverage (Ideal / Empty / Loading / Error / Restricted) and structured 403 / 404 / 500 pages | Spec in `references/05` |
+
+### 2. Seven Negative Component Criteria (`avoidWhen`)
+
+> **"Professional UI isn't defined by knowing what you can use—it's defined by knowing what you must not use."**
+
+Encoded in [`references/06-component-priority-and-anti-patterns.md`](./references/06-component-priority-and-anti-patterns.md) *(ZH)* and [`components.manifest.json`](./components.manifest.json):
+
+| Criterion | Anti-Pattern (Avoid) | Recommended Alternative |
+| :--- | :--- | :--- |
+| **1. Volume Mismatch** | 2–4 options stuffed into a `Select`; multi-screen forms jammed into a `Modal` | Use inline `Radio` for `< 5` options; move long forms to a `Drawer` or dedicated Form Page |
+| **2. Frequency Mismatch** | Full-screen blocking `Modal` for high-frequency inline row actions | Use lightweight `Popconfirm` to preserve pointer flow |
+| **3. Duration Thresholds** | Skeleton flash for `< 1s` loads; endless spinner for `> 10s` jobs | Render directly `< 1s`; button spinner for `1–3s`; percentage progress + cancel/background exit for `> 10s` |
+| **4. Importance Mismatch** | Hiding critical errors inside a `Tooltip`; popping a modal for inline field errors | Keep critical states visible; place field errors directly beneath inputs; require `ConfirmDialog` for destructive actions |
+| **5. Semantic Mismatch** | In-place state mutations built as `<a>`; deferred form flags built as `Switch` | Use `Button` for actions and links for navigation; `Switch` for immediate toggles, `Checkbox` for form submission |
+| **6. Broken Structure Assumptions** | Splitting side-by-side comparison data into `Tabs`; putting skeletons on dynamic-height feeds | Lay comparable data out vertically; use localized spinners for variable-height blocks |
+| **7. Heavy Input Burden** | Forcing manual typing for high-friction identifiers (IDs, tax numbers, invoices) | Prefer OCR extraction or smart clipboard parsing whenever available |
+
+### 3. Visual Craft & Non-Negotiable Hard Gates
+
+- **0.5px Hairline Borders & Flat-by-Default Cards**: Standard content cards stay flat and separated by subtle translucent borders (e.g., `border-slate-200/70`). Drop shadows are reserved for true elevated overlays (`Modal` / `Popover` / `Drawer`)—no nested cards-in-cards or decorative glows.
+- **Concentric Corner Radius & Optical Balance**: Enforce $R_{outer} = R_{inner} + Padding$ to prevent pinched inner corners. Anchor modal dialogs at the **38.2% vertical golden ratio** rather than rigid geometric centering.
+- **Single Primary Action & Neutral Approvals**: Never place more than **1 Primary button** in any independent action zone. Serious binary decisions (e.g., Approve / Reject) use equal-weight secondary styles with zero visual nudging.
+- **80% Tinted-Background / Dark-Text Badges**: Soft tinted backgrounds paired with high-contrast text across 6 semantic business states—always accompanied by clear labels.
+- **Complete 6-State Buttons**: Every interactive button covers `Default`, `Hover`, `Active`, `Disabled`, **`Loading` (spinner + double-submit lock)**, and **`Focus-visible` (accessible keyboard focus ring; never bare `outline-none`)**.
+
+### 4. Global i18n & Typographic Craftsmanship
+
+- **Short-Word Expansion Guard**: Short UI strings often expand 2–3x in European languages (DE/NL/FR). Never hardcode fixed button widths like `w-20`; use elastic padding (`min-w` + `px-4` or `flex-1`) and prefer **Top-Label forms** for internationalized apps.
+- **Diacritic-Safe Line Height**: Languages like Thai, Vietnamese, and Arabic stack tall diacritics above and below baselines. Maintain `line-height >= 1.5` and avoid careless `overflow: hidden` clipping on single-line text.
+- **RTL Logical Properties & 5 Mandatory LTR Exceptions**: Use CSS logical properties (`ms-` / `me-` / `ps-` / `pe-`) for RTL mirroring, while keeping **media progress bars, volume sliders, phone numbers, code blocks, and pure numbers/formulas** strictly LTR.
+- **Tabular Numerals & Balanced Wrapping**: Enforce `font-variant-numeric: tabular-nums` on KPIs and table figures to eliminate horizontal jitter; apply `text-wrap: balance` on key headings; lighten font weight one step in dark mode to counter halation.
+
+### 5. Anti-AI Slop Minimalism & UX × DX × AX Synergy
+
+- **Linear / Apple Notes Benchmark**: Simple purpose, simple architecture, simple design, simple implementation. Strip redundant filler subtitles and decorative eyebrows so layout hierarchy speaks for itself; tuck low-frequency help into `Tooltip` or `Alert`.
+- **Single Accent & 4px Symmetrical Grid**: Limit each page to one brand accent and $\le 4$ type sizes; centralize colors and radii as global Design Tokens; keep all spacing on a 4px grid with symmetrical nested padding.
+- **AI Collaboration Anti-Drift Protocol (AX)**: Ground generation in externalized contracts (`components.manifest.json`, reference specs, and templates) rather than conversational repetition. If an issue stalls past 5 repair rounds, start a fresh session with only the minimal relevant context slice.
+
+---
+
+## Quick Start & Client Installation
+
+> [!IMPORTANT]
+> **Pasting a prompt into chat does not install the Skill package or its reference files.** Deploy the complete skill bundle first using your client's guide below, then invoke it in chat.
+
+### Supported AI Clients
+
+*(Installation guides in `docs/` are currently authored in Chinese.)*
+
+| Client | Installation Guide | Notes |
+| :--- | :--- | :--- |
+| **Cursor** | [`docs/install-cursor.md`](./docs/install-cursor.md) *(ZH)* | Installs full bundle to `.cursor/skills/` with an optional modern `.mdc` rule; `.cursorrules` alone only provides slim rules |
+| **Windsurf (Cascade)** | [`docs/install-windsurf.md`](./docs/install-windsurf.md) *(ZH)* | Installs the full workspace bundle while preserving existing rules |
+| **Claude Code** | [`docs/install-claude-code.md`](./docs/install-claude-code.md) *(ZH)* | Copies the full Skill bundle into Claude Code's local discovery directory without overwriting existing configs |
+| **Google Antigravity** | [`docs/install-antigravity.md`](./docs/install-antigravity.md) *(ZH)* | Workspace installation workflow for Antigravity App, CLI, and IDE |
+| **Codex** | [`docs/install-codex.md`](./docs/install-codex.md) *(ZH)* | Copies the full Skill bundle into Codex's local discovery directory |
+
+Once installed, invoke the Skill in your client's chat window (this is a chat prompt, not a shell command):
+
+```text
+Follow the b-end-design-system skill strictly and build a Customer Contract Management list page.
+```
+
+### Universal System Prompt (Any LLM)
+
+For general web chat tools (ChatGPT, Claude, DeepSeek, Kimi, etc.) without local skill installation, paste the condensed guardrail prompt below:
+
+<details>
+<summary>Expand Universal Prompt</summary>
+
+```markdown
+Act as a Principal UI/UX Designer and Frontend Architect.
+For all enterprise (B-end) interface design and code generation, strictly enforce these design system hard gates:
+1. Page Archetype: Choose cleanly from the 6 B-end archetypes (Query List, Sectioned Form, Standard Detail, Metric Dashboard, System Settings, Exception/Result). Never dump arbitrary components.
+2. Overlays & Safety: Prefer a side Drawer for viewing details and light edits to preserve list context. Reserve ConfirmDialog for destructive actions, and always set maskClosable={false} on forms and confirmation modals.
+3. Atomic & Semantic Rules: Maximum 1 Primary button per action zone; keep Approve/Reject decisions visually neutral; use 80% tinted-background / dark-text semantic Badges; right-align numeric/currency table columns with tabular-nums; implement all 6 button states including Loading (double-submit lock) and accessible Focus-visible rings.
+4. Visual Craft & i18n: Keep standard cards flat with 0.5px hairline borders (shadows only for true overlays); follow concentric radius (R_outer = R_inner + Padding); never hardcode fixed pixel widths on buttons; maintain line-height >= 1.5; remove all filler placeholder copy.
+```
+
+</details>
+
+---
+
+## Automated Design Rules Linter
+
+This repository includes a zero-dependency Python 3 linter ([`scripts/audit-design-rules.py`](./scripts/audit-design-rules.py)) that scans `.tsx`, `.jsx`, `.vue`, and `.html` files for common violations.
+
+Following [`SKILL.md`](./SKILL.md#自动化校验脚本-lint-script), run the script using absolute paths to both the installed Skill directory and your target source code:
+
+```bash
+python3 "/absolute/path/to/b-end-design-system/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
+```
+
+> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 25-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./references/07-design-system-audit-checklist.md).
+
+**Exit Codes**:
+
+| Exit Code | Meaning |
+| :---: | :--- |
+| `0` | Supported source files were scanned with zero violations across implemented rules |
+| `1` | One or more violations detected (including `WARNING`), or a file read / directory scan error occurred |
+| `2` | Target path does not exist, file type is unsupported, or no supported source files were found |
+
+<details>
+<summary>View all 9 built-in lint rules (DS-001 to DS-009)</summary>
+
+| Rule ID | Severity | What It Catches |
+| :---: | :---: | :--- |
+| `DS-001` | `WARNING` | Heavy black borders & hardcoded pure black (`border-black`, `1px solid #000000`, etc.) |
+| `DS-002` | `ERROR` | Destructive actions faked by styling a `primary` button red instead of `variant="danger"` |
+| `DS-003` | `ERROR` | `Dialog` / `Modal` / `ConfirmDialog` configured with `maskClosable={true}` (data-loss risk) |
+| `DS-004` | `WARNING` | Redundant filler/placeholder copy in cards and forms |
+| `DS-005` | `WARNING` | Currency / numeric table columns missing `text-right` alignment |
+| `DS-006` | `WARNING` | Fixed pixel widths on buttons (`w-16`, `w-20`, `w-24`, etc.) vulnerable to i18n text expansion |
+| `DS-007` | `WARNING` | Tight line-heights (`leading-none`, `leading-tight`, `line-height: 1`) that clip diacritics |
+| `DS-008` | `WARNING` | Heavy drop shadows (`shadow-lg`, `shadow-xl`, `shadow-2xl`) on standard flat content cards |
+| `DS-009` | `WARNING` | Bare `outline-none` on interactive controls without a replacement `focus-visible:ring` |
+
+</details>
+
+---
+
+## Repository Structure & Prerequisites
+
+```text
+b-end-design-system-skill/
+├── SKILL.md                                  # Core execution engine, 6-step workflow & redlines (ZH)
+├── README.md                                 # Simplified Chinese README
+├── README.en.md                              # English README (this file)
+├── CONTRIBUTING.md                           # Contribution workflow, local checks & rule syncing (ZH)
+├── LICENSE                                   # MIT License
+├── components.manifest.json                  # Machine-readable component contract & avoidWhen rules
+├── .cursorrules                              # Slim rules entry for Cursor
+├── .windsurfrules                            # Slim rules entry for Windsurf
+│
+├── docs/                                     # Client installation guides (ZH)
+│   ├── install-cursor.md
+│   ├── install-windsurf.md
+│   ├── install-claude-code.md
+│   ├── install-antigravity.md
+│   └── install-codex.md
+│
+├── integrations/
+│   └── cursor/
+│       └── b-end-design-system.mdc           # Optional modern Cursor .mdc rule
+│
+├── references/                               # Modular deep-dive design specifications (ZH)
+│   ├── 01-design-tokens-and-foundations.md   # Color, typography, 0.5px borders, concentric radius, flat UI
+│   ├── 02-primitive-components.md            # Button 6 states & hierarchy, Badge mapping, input rules
+│   ├── 03-overlays-dialog-drawer.md          # Modality decoupling, Modal vs Drawer decision tree & sizes
+│   ├── 04-composite-components.md            # DataGrid alignment & sticky columns, FilterPanel, DescriptionGrid
+│   ├── 05-page-templates-and-archetypes.md   # 6 page archetypes, query architecture & responsive breakpoints
+│   ├── 06-component-priority-and-anti-patterns.md # 7 negative criteria & 40+ enterprise anti-patterns
+│   └── 07-design-system-audit-checklist.md   # 25-item visual, interaction, i18n & a11y delivery checklist
+│
+├── templates/                                # Production-grade TSX reference components (not a standalone app)
+│   ├── README.md                             # Host app prerequisites & integration notes (ZH)
+│   ├── list-page-template.tsx                # Query table + bulk action bar + edit drawer + delete confirm
+│   ├── form-page-template.tsx                # Top-aligned labels + semantic groups + dirty-state guard
+│   ├── detail-page-template.tsx              # DetailHeader + DescriptionGrid + Tabs + audit timeline
+│   └── dashboard-page-template.tsx           # Workbench greeting + 4 KPI cards + native bar chart
+│
+└── scripts/                                  # Automated linter & regression tests
+    ├── audit-design-rules.py                 # Zero-dependency Python 3 design-rules linter
+    └── test_audit_design_rules.py            # Regression test suite for the linter
+```
+
+### Prerequisites
+
+- **TSX Reference Templates (`templates/`)**: These files are reference components, not a standalone frontend app or installable npm package. Using them requires an existing React + TypeScript application with `lucide-react` and Tailwind CSS configured—see [`templates/README.md`](./templates/README.md) *(ZH)*.
+- **Automated Linter (`scripts/`)**: Requires Python 3 only (standard library, zero `pip` packages).
+
+---
+
+## Contributing & License
+
+Issues and Pull Requests are welcome—especially new real-world B-end anti-patterns, component recipes, template improvements, and linter rules.
+
+- Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) *(ZH)* before submitting changes for local verification commands, cross-asset synchronization rules, and Issue/PR guidelines.
+- Released under the [MIT License](./LICENSE). Free for personal study, internal team standards, and commercial projects.
