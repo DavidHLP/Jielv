@@ -35,9 +35,7 @@ pwd
   mkdir -p .windsurf/skills
   target_dir="$PWD/.windsurf/skills/b-end-design-system"
   mkdir "$target_dir"
-  cp -R "$source_dir/SKILL.md" "$source_dir/LICENSE" \
-    "$source_dir/components.manifest.json" "$source_dir/references" \
-    "$source_dir/templates" "$source_dir/scripts" "$target_dir/"
+  cp -R "$source_dir/skills/b-end-design-system/." "$target_dir/"
 )
 ```
 

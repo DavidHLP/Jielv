@@ -2,21 +2,22 @@
 
 欢迎贡献 B 端设计规范、组件选型判据、页面模板、审计规则与安装文档。请围绕一个明确的问题提交改动，并提供可核查的验证结果。
 
-本项目是 AI Skill 与设计系统参考资产，不是独立前端应用或可安装的组件库。贡献前先阅读 [README.md](README.md) 和 [SKILL.md](SKILL.md)，了解规则如何被客户端读取、如何影响生成结果。
+本项目是 AI Skill 与设计系统参考资产，不是独立前端应用或可安装的组件库。贡献前先阅读 [README.md](README.md) 和 [SKILL.md](skills/b-end-design-system/SKILL.md)，了解规则如何被客户端读取、如何影响生成结果。
 
 ## 从哪里开始
 
 | 路径 | 内容与用途 |
 | --- | --- |
-| `SKILL.md` | Skill 元信息、执行流程与规范导航 |
-| `references/` | 设计基础、组件、浮层、页面骨架、反模式与人工走查清单 |
-| `components.manifest.json` | 机器可读的组件用途、否定判据与页面类型 |
-| `templates/` | 列表、表单、详情、看板的 TSX 参考组件 |
-| `templates/README.md` | 模板消费端的依赖与构建前提 |
-| `scripts/audit-design-rules.py` | 基于正则的设计规则检查脚本 |
-| `scripts/test_audit_design_rules.py` | 审计命令的回归测试 |
+| `skills/b-end-design-system/SKILL.md` | Skill 元信息、执行流程与规范导航 |
+| `skills/b-end-design-system/references/` | 设计基础、组件、浮层、页面骨架、反模式与人工走查清单 |
+| `skills/b-end-design-system/components.manifest.json` | 机器可读的组件用途、否定判据与页面类型 |
+| `skills/b-end-design-system/templates/` | 列表、表单、详情、看板的 TSX 参考组件，含消费端依赖说明 |
+| `skills/b-end-design-system/scripts/audit-design-rules.py` | 基于正则的设计规则检查脚本 |
+| `scripts/` | 原审计入口、审计回归和 Skill 安装检查 |
 | `docs/` | 各客户端的中文安装指南 |
 | `.cursorrules`、`.windsurfrules` | 对应客户端的精简规则入口 |
+
+技能资源在 `skills/b-end-design-system/` 内维护和打包。根目录的旧清单、参考资料和模板路径作为本地符号链接保留。GitHub 直接下载和未启用符号链接的检出请使用包内路径。仓库与安装包各带一份相同的 MIT 许可，安装检查会核对两份文件。
 
 Jielv（界律）由 [DavidHLP/jielv](https://github.com/DavidHLP/jielv) 维护，改动通过本 fork 的 PR 提交。本 fork 保留原始上游 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill) 的 MIT 版权声明。
 
@@ -50,7 +51,7 @@ git switch -c docs/contributing-guide origin/main
 
 | 贡献类型 | 同时检查与同步 | 应提供的证据 |
 | --- | --- | --- |
-| 设计规范与反模式 | `references/`、`SKILL.md` 的流程或导航、受影响的清单与模板 | 适用场景、边界、Do/Don't 示例与人工走查结果 |
+| 设计规范与反模式 | 包内 `references/`、`SKILL.md` 的流程或导航、受影响的清单与模板 | 适用场景、边界、Do/Don't 示例与人工走查结果 |
 | 组件或页面契约 | `components.manifest.json`、对应规范与模板 | 组件名称、字段及用途一致，解释调用方兼容性 |
 | TSX 模板 | 对应规范、组件清单、`templates/README.md` 中受影响的前提 | 消费端构建结果、交互步骤与必要截图 |
 | 审计脚本 | 规则说明、现有测试、`SKILL.md` 中的命令与退出码 | 最小违规及正常样例、回归测试、误报与漏报边界 |
@@ -66,7 +67,7 @@ git switch -c docs/contributing-guide origin/main
 
 ```bash
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
-python3 -m json.tool components.manifest.json >/dev/null
+python3 -m json.tool skills/b-end-design-system/components.manifest.json >/dev/null
 ```
 
 单元测试覆盖审计命令的输入、退出码、违规与读文件等边界。JSON 命令只检查语法，不验证组件契约、字段语义或清单与正文的一致性。纯文档改动通常只需核对事实、链接、示例命令与 diff；不必为文案新增测试。
@@ -77,7 +78,7 @@ python3 -m json.tool components.manifest.json >/dev/null
 python3 scripts/audit-design-rules.py templates
 ```
 
-也可传入实际业务源码文件或目录。脚本支持 `.tsx`、`.jsx`、`.vue`、`.html`；递归扫描不会进入符号链接目录，需要时单独指定其实际目录。安装到其他项目后，使用 [SKILL.md 的绝对路径调用方式](SKILL.md#自动化校验脚本-lint-script)。
+如果检出未启用符号链接，将 `templates` 替换为 `skills/b-end-design-system/templates`。也可传入实际业务源码文件或目录。脚本支持 `.tsx`、`.jsx`、`.vue`、`.html`，递归扫描不会进入符号链接目录。安装到其他项目后，使用绝对路径调用脚本。[SKILL.md 的调用方式](skills/b-end-design-system/SKILL.md#自动化校验脚本-lint-script)
 
 | 退出码 | 含义 |
 | --- | --- |
@@ -87,11 +88,22 @@ python3 scripts/audit-design-rules.py templates
 
 模板也可能命中规则，不能把上面的命令视为必然通过。脚本逐行匹配正则，不解析组件树、业务语义或跨行结构，可能误报或漏报；退出码 `0` 不能证明全部设计规范、交互或无障碍要求合格。不要通过忽略退出码或删减规则来掩盖问题，应解释具体发现并检查真实界面。
 
+### CLI 安装回归
+
+安装检查在临时 Git 项目中运行。默认回归覆盖手动复制与审计，CLI 检查需要显式启用，并使用 README 中的工具版本。先用本地源码验证两个分发器，再从与公开候选 SHA 对应的检出运行远端验收，将 `YOUR_COMMIT_SHA` 替换为实际值。
+
+```sh
+JIELV_INSTALL_REF=local python3 -B -m unittest discover -s scripts -p 'test_skill_install.py' -v
+JIELV_INSTALL_REF=YOUR_COMMIT_SHA python3 -B -m unittest discover -s scripts -p 'test_skill_install.py' -v
+```
+
+远端检查需要 GitHub 访问权限和已登录的 `gh`。两种工具均在 Codex 与 Claude Code 的项目级目录检查资源，并用各自的已安装脚本审计正常和违规样例。
+
 ### 模板与客户端验收
 
-TSX 模板需要已有 React + TypeScript 应用、`lucide-react` 与 Tailwind CSS，详见[模板使用前提](templates/README.md)。在消费端沿用现有包管理器和构建命令，确认样式扫描包含模板位置，并验证图标、类型、示例数据替换和操作处理。
+TSX 模板需要已有 React + TypeScript 应用、`lucide-react` 与 Tailwind CSS，详见[模板使用前提](skills/b-end-design-system/templates/README.md)。在消费端沿用现有包管理器和构建命令，确认样式扫描包含模板位置，并验证图标、类型、示例数据替换和操作处理。
 
-按改动检查键盘焦点、加载防重、表单校验与离开防丢、危险操作确认，以及加载、空、错误等页面状态。结合 [人工走查清单](references/07-design-system-audit-checklist.md) 验证视觉与交互；涉及界面变化时附必要截图或操作记录。
+按改动检查键盘焦点、加载防重、表单校验与离开防丢、危险操作确认，以及加载、空、错误等页面状态。结合 [人工走查清单](skills/b-end-design-system/references/07-design-system-audit-checklist.md) 验证视觉与交互；涉及界面变化时附必要截图或操作记录。
 
 安装文档或客户端规则变更应在对应客户端实际验收：资源是否完整、路径是否正确、Skill 是否被发现、引用是否被读取。仅把文件复制成功或让审计脚本通过，不能证明客户端已加载规则。记录客户端与版本；未实测的平台不要写成已支持或已通过。
 

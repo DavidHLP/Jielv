@@ -6,7 +6,7 @@
 ## 环境与源码
 
 需要 Git 和 POSIX shell，例如 Linux/macOS 的 Bash 或 Windows 的 Git Bash。
-使用系统文件管理器时，先创建全新的目标文件夹，再复制下方列出的全部六项，
+使用系统文件管理器时，先创建全新的目标文件夹，再复制完整资源包中的全部内容，
 保留目录结构；目标已存在时应停止，避免覆盖。只有可选审计脚本需要 Python 3。
 TSX 模板要求项目已配置 React/TypeScript、`lucide-react` 和 Tailwind CSS；
 安装 Skill 不会安装这些应用依赖。
@@ -18,8 +18,8 @@ git clone https://github.com/DavidHLP/jielv.git jielv
 cd jielv
 ```
 
-已有克隆时，直接进入该仓库根目录。下方复制命令必须在这里执行，
-确保当前目录包含 `SKILL.md`、`LICENSE` 和三个资源目录。
+已有克隆时，直接进入该仓库根目录。完整资源包位于
+[`skills/b-end-design-system/`](../skills/b-end-design-system)，下方复制命令从这里取文件。
 
 ## 选择范围并复制完整文件
 
@@ -38,7 +38,7 @@ cd jielv
   # 用户级安装请改用： skill_dir="$HOME/.claude/skills/b-end-design-system"
   mkdir -p "$(dirname "$skill_dir")"
   mkdir "$skill_dir"
-  cp -R SKILL.md components.manifest.json LICENSE references templates scripts "$skill_dir/"
+  cp -R skills/b-end-design-system/. "$skill_dir/"
 )
 ```
 
