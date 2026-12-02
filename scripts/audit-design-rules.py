@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Ludi Design System 规则自动化审计脚本 (Design Rules Linter)
+Jielv（界律）规则自动化审计脚本 (Design Rules Linter)
 用于对 React / Vue / TSX 页面代码进行设计系统合规性检查。
 
 检查项覆盖：
@@ -148,7 +148,7 @@ def main():
             sys.exit(1)
 
     total_violations = 0
-    print(f"[Ludi Design Linter] 正在走查设计系统规则: {target_path}")
+    print(f"[Jielv Linter] 正在走查设计系统规则: {target_path}")
     print(f"发现目标待测代码文件: {len(files_to_check)} 个\n")
 
     if not files_to_check:

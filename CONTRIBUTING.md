@@ -18,45 +18,33 @@
 | `docs/` | 各客户端的中文安装指南 |
 | `.cursorrules`、`.windsurfrules` | 对应客户端的精简规则入口 |
 
-Issues 与 PR 的目标都是上游 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill)。个人 fork 用于保存分支；本地 `origin` 不一定指向上游，不能据此选择提交目标。
+Jielv（界律）由 [DavidHLP/b-end-design-system-skill](https://github.com/DavidHLP/b-end-design-system-skill) 维护，改动通过本 fork 的 PR 提交。本 fork 保留原始上游 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill) 的 MIT 版权声明。
 
 ## 准备本地环境
 
 需要 Git；运行审计脚本和测试还需要 Python 3，脚本仅使用标准库，无需安装 pip 包。仓库没有 `package.json`、前端开发服务器或统一的前端构建命令。
 
-先在 GitHub 创建自己的 fork，再将下面的 `YOUR_GITHUB_USER` 替换为你的用户名：
+在存放源码的目录中克隆本 fork：
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USER/b-end-design-system-skill.git
-cd b-end-design-system-skill
+git clone https://github.com/DavidHLP/b-end-design-system-skill.git jielv
+cd jielv
 git remote -v
 git status --short
 ```
 
-已有本地仓库时，直接进入仓库检查远端与工作区，不要重复克隆或覆盖个人配置。检查已有 `upstream`：
+已有克隆时，直接进入仓库并检查工作区。以下示例中的 `origin` 指向本 fork；如果现有克隆使用其他远端名，请用实际指向本 fork 的远端名。保持已有的个人配置。确认工作区干净后，从本 fork 的 `main` 创建任务分支，分支名按贡献内容调整：
 
 ```bash
-git remote get-url upstream
-```
-
-仅当它不存在时添加；若已存在但指向其他仓库，先核实用途，不要直接改写：
-
-```bash
-git remote add upstream https://github.com/Ludi-Herry/b-end-design-system-skill.git
-```
-
-确认 `upstream` 指向上游、工作区没有需要保留的未提交改动后，从上游 `main` 创建任务分支。分支名按贡献内容调整：
-
-```bash
-git fetch upstream
-git switch -c docs/contributing-guide upstream/main
+git fetch origin
+git switch -c docs/contributing-guide origin/main
 ```
 
 不要通过重置、清理、自动 stash 或覆盖文件来处理他人的本地修改。测试安装时也应保留已有 Skill、个人规则与配置，按对应客户端的安装指南合并或引用。
 
 ## 控制贡献范围与同步影响
 
-修正文案、补充反例、修复模板或增加测试都欢迎直接提交。涉及全局规则、组件契约、安装路径或破坏兼容性的较大调整，建议先在上游 Issue 中说明问题、备选方案和迁移影响，避免重复投入。
+修正文案、补充反例、修复模板或增加测试都欢迎直接提交。涉及全局规则、组件契约、安装路径或破坏兼容性的较大调整，请在 PR 中说明问题、备选方案和迁移影响。上游也存在的问题可先按下文的 Issue 流程讨论。
 
 每个 PR 聚焦一个目标，避免混入无关格式化、重构或依赖变更。修改一处规则时，检查下表中的关联资产；只同步实际受影响的内容。
 
@@ -107,18 +95,15 @@ TSX 模板需要已有 React + TypeScript 应用、`lucide-react` 与 Tailwind C
 
 安装文档或客户端规则变更应在对应客户端实际验收：资源是否完整、路径是否正确、Skill 是否被发现、引用是否被读取。仅把文件复制成功或让审计脚本通过，不能证明客户端已加载规则。记录客户端与版本；未实测的平台不要写成已支持或已通过。
 
-## 提交 Issue
+## 向上游反馈共性问题
 
-先搜索上游已有的开放与关闭 Issue，避免重复。问题报告请提供最小复现，规范建议请给出具体业务场景。不要把 PR 当作需求收集入口。
-
-- [查看上游 Issues](https://github.com/Ludi-Herry/b-end-design-system-skill/issues)
-- [新建上游 Issue](https://github.com/Ludi-Herry/b-end-design-system-skill/issues/new)
+本 fork 未启用 Issues。设计规范、模板或审计规则的问题若也存在于原始上游，可到[上游 Issues](https://github.com/Ludi-Herry/b-end-design-system-skill/issues)搜索开放与关闭的记录，确认没有重复后再报告。仅涉及 Jielv 品牌、fork 文档或发布流程的问题留在本 fork 的维护范围内。有可供评审的改动时，可按下一节提交 PR。
 
 使用 GitHub CLI 时显式指定仓库；正文放入本地文件以保留换行：
 
 ```bash
 gh issue list --repo Ludi-Herry/b-end-design-system-skill --state all
-gh issue create --repo Ludi-Herry/b-end-design-system-skill --title "简述问题或建议" --body-file issue.md
+gh issue create --repo Ludi-Herry/b-end-design-system-skill --title "简述上游共性问题" --body-file issue.md
 ```
 
 可复制以下清单作为 Issue 正文：
@@ -144,15 +129,17 @@ gh issue create --repo Ludi-Herry/b-end-design-system-skill --title "简述问�
 
 提交信息和 PR 标题建议采用 `type(scope): 描述`，例如 `docs(install): 修正客户端资源安装路径`、`fix(audit): 报告源码读取失败`。常用类型：`feat`、`fix`、`docs`、`test`、`refactor`、`chore`。
 
-确认 `origin` 是自己的 fork 后，将任务分支推送到 fork，再向上游 `main` 创建 PR。下面的分支名应与实际分支一致，`YOUR_GITHUB_USER` 应替换为本人用户名：
+有写入权限时，可将任务分支推到指向本仓库的 `origin`。如果没有写入权限，请在 GitHub 创建个人 fork，并将其 Git 克隆地址设为 shell 变量 `FORK_URL`。仅在 `contributor` 远端尚不存在时执行 `git remote add contributor "$FORK_URL"`；已有该远端时先确认它指向你的 fork。
+
+以下示例从个人 fork 提交 PR。分支名应与实际分支一致，并将 `GITHUB_USER` 设为个人 fork 的所有者用户名。有本仓库写入权限并直接推送时，将推送远端改为 `origin`，并用 `--head docs/contributing-guide` 指定本仓库的分支：
 
 ```bash
 git diff --check
-git push -u origin docs/contributing-guide
-gh pr create --repo Ludi-Herry/b-end-design-system-skill --base main --head YOUR_GITHUB_USER:docs/contributing-guide --title "docs(contributing): 补充贡献流程" --body-file pr.md
+git push -u contributor docs/contributing-guide
+gh pr create --repo DavidHLP/b-end-design-system-skill --base main --head "${GITHUB_USER}:docs/contributing-guide" --title "docs(contributing): 补充贡献流程" --body-file pr.md
 ```
 
-也可以使用[上游 PR 页面](https://github.com/Ludi-Herry/b-end-design-system-skill/pulls)。无写入权限或提交失败时，报告具体问题，不要把 Issue 或 PR 改投到个人 fork。
+也可以使用[本仓库 PR 页面](https://github.com/DavidHLP/b-end-design-system-skill/pulls)，确认目标仓库为 `DavidHLP/b-end-design-system-skill`、目标分支为 `main`。
 
 可复制以下 PR 正文，按适用范围填写；有相关 Issue 时引用，只有确实完成并希望关闭它时才使用 `Fixes #编号`：
 
@@ -179,6 +166,6 @@ gh pr create --repo Ludi-Herry/b-end-design-system-skill --base main --head YOUR
 
 ## 安全与许可
 
-提交前移除密钥、令牌、真实业务数据和未脱敏日志；示例使用虚构数据。安装步骤与脚本变更应说明文件写入、网络访问及对已有配置的影响。不要在公开 Issue 或 PR 中披露可被利用的漏洞细节；先检查上游是否提供私密漏洞报告入口，若没有，先请求维护者提供私密联系办法，不公开敏感材料。本仓库没有专门的安全政策或自动安全审计承诺。
+提交前移除密钥、令牌、真实业务数据和未脱敏日志；示例使用虚构数据。安装步骤与脚本变更应说明文件写入、网络访问及对已有配置的影响。不要在公开 Issue 或 PR 中披露可被利用的漏洞细节；先检查本仓库是否提供私密漏洞报告入口，若没有，先请求维护者提供私密联系办法，不公开敏感材料。本仓库没有专门的安全政策或自动安全审计承诺。
 
 本项目采用 [MIT License](LICENSE)。贡献时应确保你有权提交代码、文案、截图与其他素材，并保留适用的许可与版权声明；不要引入来源不明或许可不兼容的内容。

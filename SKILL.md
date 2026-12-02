@@ -5,7 +5,7 @@ version: 1.0.0
 tags: [design-system, ui-ux, b-end, components, rules, archetypes]
 ---
 
-# B端设计系统与组件规范 AI 执行引擎 (Ludi Design System Skill)
+# Jielv（界律）· B 端设计系统 AI 执行引擎
 
 本 Skill 是面向 AI 编程助手（Agent、Claude Code、Cursor、Windsurf、Codex 等）的可执行设计系统指令层。一切向 **Linear 官网与 Apple Notes 的极致简洁**看齐：简单目的、简单架构、简单设计、简单实现；每个决策必须同时提升 **UX（用户体验）、DX（开发者体验）与 AX（智能体体验）**。
 

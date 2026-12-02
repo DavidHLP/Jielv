@@ -11,11 +11,11 @@
 TSX 模板要求项目已配置 React/TypeScript、`lucide-react` 和 Tailwind CSS；
 安装 Skill 不会安装这些应用依赖。
 
-在存放源码的目录中克隆上游仓库：
+在存放源码的目录中克隆本仓库：
 
 ```sh
-git clone https://github.com/Ludi-Herry/b-end-design-system-skill.git
-cd b-end-design-system-skill
+git clone https://github.com/DavidHLP/b-end-design-system-skill.git jielv
+cd jielv
 ```
 
 已有克隆时，直接进入该仓库根目录。下方复制命令必须在这里执行，

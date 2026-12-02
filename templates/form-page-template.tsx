@@ -3,7 +3,7 @@ import { ArrowLeft, Save, AlertCircle, Check, Info } from "lucide-react";
 
 /**
  * 工业级 B 端标准表单页代码模板 (Form Page Template)
- * 严格遵循 Ludi Design System 规范：
+ * 严格遵循 Jielv（界律）规范：
  * - 0.5px 精细微边框体系
  * - 中文 B 端首选 Top-aligned 标签置顶排布
  * - 区域内语义分组 (Sectioned Card)

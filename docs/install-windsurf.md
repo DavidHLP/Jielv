@@ -9,16 +9,15 @@
 
 ## 1. 获取源资源包
 
-在存放源码的目录中执行，不要在消费项目内克隆。
-如果 `b-end-design-system-skill` 已存在，请另选一个新的克隆目录：
+在消费项目之外、未包含 `jielv` 的目录中执行：
 
 ```sh
-git clone https://github.com/Ludi-Herry/b-end-design-system-skill.git b-end-design-system-skill
-cd b-end-design-system-skill
+git clone https://github.com/DavidHLP/b-end-design-system-skill.git jielv
+cd jielv
 pwd
 ```
 
-记下 `pwd` 输出的绝对路径。此仓库是**源目录**；
+已有克隆时，直接进入仓库根目录并运行 `pwd`。记下输出的绝对路径。此仓库是**源目录**；
 你的应用仓库是**消费项目**。
 
 ## 2. 复制到消费项目
@@ -30,7 +29,7 @@ pwd
 ```sh
 (
   set -eu
-  source_dir='/absolute/path/to/b-end-design-system-skill'
+  source_dir='/absolute/path/to/jielv'
   project_dir='/absolute/path/to/your-project'
   cd "$project_dir"
   mkdir -p .windsurf/skills
@@ -75,14 +74,10 @@ Cascade 也会自动选择相关 Skill。请确认它读取了安装目录中的
 
 ## 当前官方文档与路径选择
 
-[Windsurf 的 Skill 文档地址](https://docs.windsurf.com/windsurf/cascade/skills)
-目前重定向到 [Devin Desktop 的 Cascade 文档](https://docs.devin.ai/desktop/cascade/skills)。
-该文档仍支持旧工作区路径 `.windsurf/skills/`；
-后继客户端 Devin Desktop 的首选路径则是 `.devin/skills/`。
-本指南使用 Windsurf 路径；若为 Devin Desktop 安装，请同时替换安装和审计命令中的
-`.windsurf/skills/` 为 `.devin/skills/`。当前后继客户端文档还列出
-跨工具发现路径 `.agents/skills/`，以及全局目录
-`~/.codeium/windsurf/skills/` 和 `~/.config/devin/skills/`。
+原 Windsurf Skill 文档入口现在跳转至 [Devin Local 的 Skill 文档](https://docs.devin.ai/desktop/devin-local/customizations#skill-scopes)。
+文档仍列出旧工作区路径 `.windsurf/skills/` 和跨工具路径 `.agents/skills/`。
+若为 Devin Local 安装，可把安装和审计命令中的 `.windsurf/skills/` 改为
+其首选工作区路径 `.devin/skills/`，或按官方文档安装至全局目录 `~/.config/devin/skills/`。
 同一次安装请选择一个位置，避免重复副本。
 
 ## 可选：从项目中运行审计

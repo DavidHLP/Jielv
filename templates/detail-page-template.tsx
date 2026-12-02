@@ -3,7 +3,7 @@ import { ArrowLeft, Edit3, ShieldAlert, CheckCircle2, Clock, FileText, Send, Bui
 
 /**
  * 工业级 B 端标准详情页代码模板 (Detail Page Template)
- * 严格遵循 Ludi Design System 规范：
+ * 严格遵循 Jielv（界律）规范：
  * - 0.5px 精细微边框体系
  * - DetailHeader 规范（返回链路、实体名称、状态徽标、主次操作区）
  * - DescriptionGrid 四层信息亲密度区隔规范
