@@ -317,7 +317,7 @@ jielv/
 │   └── cursor/
 │       └── jielv.mdc                         # Cursor 可选现代规则文件
 │
-├── scripts/                                  # 审计兼容入口与回归测试
+├── scripts/                                  # 回归测试与测试样例
 │
 └── skills/jielv/                             # 可独立安装的完整资源包
     ├── SKILL.md                                  # 核心执行引擎、6 步工作流与底层红线
@@ -347,7 +347,7 @@ jielv/
 ### 使用前提
 
 - **多框架页面模板（`templates/`）**：从现有 TypeScript 应用选择相应框架的组件，配置 Tailwind CSS 并安装该框架的 Lucide 图标包。各框架的文件路径与导入示例见 [`templates/README.md`](./skills/jielv/templates/README.md)。
-- **审计脚本（`scripts/`）**：仅需 Python 3，完全使用标准库，无需安装任何 `pip` 依赖。
+- **审计脚本（`skills/jielv/scripts/`）**：仅需 Python 3，完全使用标准库，无需安装任何 `pip` 依赖。
 
 ---
 

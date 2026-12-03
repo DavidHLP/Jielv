@@ -1,1 +1,0 @@
-../skills/jielv/references/07-design-system-audit-checklist.md

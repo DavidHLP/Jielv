@@ -319,7 +319,7 @@ jielv/
 │   └── cursor/
 │       └── jielv.mdc                         # Optional modern Cursor .mdc rule
 │
-├── scripts/                                  # Legacy audit entry point and regression tests
+├── scripts/                                  # Regression tests and fixtures
 │
 └── skills/jielv/                             # Self-contained installable bundle
     ├── SKILL.md                                  # Core execution engine, 6-step workflow & redlines (ZH)
@@ -349,7 +349,7 @@ jielv/
 ### Prerequisites
 
 - **Native page templates**. Configure Tailwind CSS to scan the copied TypeScript component. Install `lucide-react` for React, `@lucide/vue` for Vue 3, `@lucide/angular` for Angular, or `@lucide/svelte` for Svelte 5. React and Angular expose named components. Vue and Svelte use default imports. [Template guide](./skills/jielv/templates/README.md) *(ZH)*.
-- **Automated Linter (`scripts/`)**: Requires Python 3 only (standard library, zero `pip` packages).
+- **Automated Linter (`skills/jielv/scripts/`)**: Requires Python 3 only (standard library, zero `pip` packages).
 
 ---
 

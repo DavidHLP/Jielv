@@ -1,1 +1,0 @@
-../skills/jielv/references/05-page-templates-and-archetypes.md

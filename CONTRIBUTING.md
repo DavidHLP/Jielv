@@ -13,11 +13,11 @@
 | `skills/jielv/components.manifest.json` | 机器可读的组件用途、否定判据与页面类型 |
 | `skills/jielv/templates/` | React、Vue、Angular、Svelte 的列表、表单、详情与看板参考组件 |
 | `skills/jielv/scripts/audit-design-rules.py` | 基于正则的设计规则检查脚本 |
-| `scripts/` | 原审计入口、审计回归和 Skill 安装检查 |
+| `scripts/` | 审计回归、Skill 安装检查与测试样例 |
 | `docs/` | 各客户端的中文安装指南 |
 | `.cursorrules`、`.windsurfrules` | 两个客户端可单独复制的精简规则。编辑 `.cursorrules` 后运行 `cp .cursorrules .windsurfrules` 同步正文 |
 
-技能资源在 `skills/jielv/` 内维护和打包，Skill ID 与安装目录均为 `jielv`。根目录的旧清单、参考资料和模板路径作为本地符号链接保留。GitHub 直接下载和未启用符号链接的检出请使用包内路径。仓库与安装包各带一份相同的 MIT 许可，安装检查会核对两份文件。
+技能资源在 `skills/jielv/` 内维护和打包，Skill ID 与安装目录均为 `jielv`。使用过旧根目录路径的脚本和书签请改用上表中的包内路径。仓库与安装包各带一份相同的 MIT 许可，安装检查会核对两份文件。
 
 Jielv（界律）由 [DavidHLP/Jielv](https://github.com/DavidHLP/Jielv) 维护，改动通过本 fork 的 PR 提交。来源、原始上游链接与 MIT 版权声明见 [README 的来源与归属](README.md#来源与归属)。
 
@@ -75,10 +75,10 @@ python3 -m json.tool skills/jielv/components.manifest.json >/dev/null
 ### 设计规则审计
 
 ```bash
-python3 scripts/audit-design-rules.py templates
+python3 skills/jielv/scripts/audit-design-rules.py skills/jielv/templates
 ```
 
-如果检出未启用符号链接，将 `templates` 替换为 `skills/jielv/templates`。也可传入实际业务源码文件或目录。脚本支持 `.tsx`、`.jsx`、`.vue`、`.html`，递归扫描不会进入符号链接目录。安装到其他项目后，使用绝对路径调用脚本。[SKILL.md 的调用方式](skills/jielv/SKILL.md#自动化校验脚本-lint-script)
+也可传入实际业务源码文件或目录。脚本支持 `.tsx`、`.jsx`、`.vue`、`.html`，递归扫描不会进入符号链接目录。安装到其他项目后，使用绝对路径调用脚本。[SKILL.md 的调用方式](skills/jielv/SKILL.md#自动化校验脚本-lint-script)
 
 | 退出码 | 含义 |
 | --- | --- |
