@@ -1,0 +1,46 @@
+{
+  "name": "jielv-template-consumer",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.15.0 || ^26.0.0"
+  },
+  "scripts": {
+    "check:react": "tsc -p tsconfig.react.json",
+    "check:vue": "vue-tsc -p tsconfig.vue.json",
+    "check:angular": "ngc -p tsconfig.angular.json",
+    "check:svelte": "svelte-check --tsconfig tsconfig.svelte.json",
+    "build:tailwind": "tailwindcss -i input.css -o styles.css",
+    "build:bundle": "vite build"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.0",
+    "@angular/compiler": "22.3.0",
+    "@angular/core": "22.3.0",
+    "@angular/platform-browser": "22.3.0",
+    "@lucide/angular": "1.86.0",
+    "@lucide/svelte": "1.86.0",
+    "@lucide/vue": "1.86.0",
+    "lucide-react": "1.86.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rxjs": "7.8.2",
+    "svelte": "5.60.0",
+    "tslib": "2.9.1",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": "22.3.0",
+    "@sveltejs/vite-plugin-svelte": "6.2.4",
+    "@types/node": "24.12.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-vue": "6.0.7",
+    "playwright": "1.65.2",
+    "svelte-check": "4.7.9",
+    "tailwindcss": "3.4.19",
+    "typescript": "6.0.3",
+    "vite": "7.3.6",
+    "vue-tsc": "3.3.14"
+  }
+}

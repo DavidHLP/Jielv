@@ -38,3 +38,43 @@ jobs:
         run: |
           python3 -m json.tool skills/jielv/components.manifest.json > /dev/null
           python3 scripts/audit-design-rules.py skills/jielv/templates
+  consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out acceptance fixtures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: harness
+          persist-credentials: false
+      - name: Check out the PR revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '26.14.0'
+      - name: Compile the four consumers and bundle the static applications
+        shell: bash
+        run: harness/verification/consumer/build.sh "$GITHUB_WORKSPACE/candidate" "$TARGET_SHA" 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - name: Install Chromium and CJK fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          harness/verification/consumer/node_modules/.bin/playwright install --with-deps chromium
+      - name: Exercise the consumer pages with Chromium
+        run: node harness/verification/browser/acceptance.mjs "$RUNNER_TEMP/observations"
+      - name: Retain test inputs, output and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: native-template-evidence-${{ env.TARGET_SHA }}
+          path: |
+            ${{ runner.temp }}/observations
+            ${{ runner.temp }}/build.log
+            harness/verification/consumer/input-commit.txt
+            harness/verification/consumer/template-inputs.sha256
+            harness/verification/consumer/package-lock.json
+          retention-days: 14
