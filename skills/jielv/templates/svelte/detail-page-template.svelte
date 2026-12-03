@@ -25,6 +25,12 @@
     { title: "企业主体通过首次资质准入认证", time: "2024-05-10 14:00", user: "系统自动" },
   ];
 
+  const contracts = [
+    "2026 年度服务续约框架协议",
+    "智能装备采购合同",
+    "工业互联网平台运维合同",
+  ];
+
   let activeTab = $state<"overview" | "logs" | "contracts">("overview");
 </script>
 
@@ -120,7 +126,7 @@
             : "border-transparent text-slate-500 hover:text-slate-700"
         }`}
       >
-        关联签约合同 (3)
+        关联签约合同 ({contracts.length})
       </button>
     </div>
 
@@ -202,6 +208,17 @@
             </div>
           {/each}
         </div>
+      </div>
+    {/if}
+
+    {#if activeTab === "contracts"}
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+        <h2 class="text-sm font-semibold text-slate-900">关联签约合同</h2>
+        <ul class="list-disc space-y-2 pl-5 text-xs text-slate-700">
+          {#each contracts as contract (contract)}
+            <li>{contract}</li>
+          {/each}
+        </ul>
       </div>
     {/if}
   </div>

@@ -84,7 +84,9 @@
     const query = searchQuery.toLowerCase();
     return data.filter((item) => item.name.toLowerCase().includes(query) || item.code.toLowerCase().includes(query));
   });
-  let isAllSelected = $derived(filteredData.length > 0 && selectedIds.length === filteredData.length);
+  let isAllSelected = $derived(
+    filteredData.length > 0 && filteredData.every((item) => selectedIds.includes(item.id))
+  );
 
   function toggleSelectAll(event: Event & { currentTarget: HTMLInputElement }) {
     selectedIds = isAllSelected ? [] : filteredData.map((item) => item.id);

@@ -36,27 +36,29 @@
     delete errors[key];
   }
 
-  function handleBlurValidate(key: "contractTitle" | "totalAmount") {
+  function validateField(key: "contractTitle" | "totalAmount") {
     if (key === "contractTitle" && !formData.contractTitle.trim()) {
       errors.contractTitle = "合同名称不能为空";
+      return false;
     }
-    if (key === "totalAmount" && (!formData.totalAmount || Number(formData.totalAmount) <= 0)) {
+    const amount = Number(formData.totalAmount);
+    if (key === "totalAmount" && (!Number.isFinite(amount) || amount <= 0)) {
       errors.totalAmount = "请输入大于 0 的有效合同金额";
+      return false;
     }
+    return true;
   }
 
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
-    if (!formData.contractTitle.trim() || !formData.totalAmount) {
-      handleBlurValidate("contractTitle");
-      handleBlurValidate("totalAmount");
-      return;
-    }
+    const titleValid = validateField("contractTitle");
+    const amountValid = validateField("totalAmount");
+    if (!titleValid || !amountValid) return;
     window.alert("合同协议已成功提交并进入法务初审流！");
     isDirty = false;
   }
 
-  function leave(message: string) {
+  function leave(message = "确定放弃修改？") {
     if (isDirty && !window.confirm(message)) return;
     window.history.back();
   }
@@ -88,7 +90,7 @@
       <div class="flex items-center gap-3">
         <button
           type="button"
-          onclick={() => leave("确定放弃修改？")}
+          onclick={() => leave()}
           class="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-sm"
         >
           取消
@@ -122,7 +124,7 @@
             id={formId + "-title"}
             value={formData.contractTitle}
             oninput={(event) => handleFieldChange("contractTitle", event.currentTarget.value)}
-            onblur={() => handleBlurValidate("contractTitle")}
+            onblur={() => validateField("contractTitle")}
             aria-invalid={Boolean(errors.contractTitle)}
             aria-describedby={errors.contractTitle ? formId + "-title-error" : undefined}
             class={`w-full px-3 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 transition ${
@@ -190,11 +192,12 @@
             </span>
             <input
               type="number"
+              step="any"
               placeholder="0.00"
               id={formId + "-amount"}
               value={formData.totalAmount}
               oninput={(event) => handleFieldChange("totalAmount", event.currentTarget.value)}
-              onblur={() => handleBlurValidate("totalAmount")}
+              onblur={() => validateField("totalAmount")}
               aria-invalid={Boolean(errors.totalAmount)}
               aria-describedby={errors.totalAmount ? formId + "-amount-error" : undefined}
               class={`w-full pl-7 pr-3 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 transition ${
@@ -263,7 +266,7 @@
       <div class="flex items-center gap-3">
         <button
           type="button"
-          onclick={() => window.history.back()}
+          onclick={() => leave()}
           class="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition"
         >
           取消

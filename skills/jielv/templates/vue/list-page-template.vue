@@ -76,7 +76,9 @@ const filteredData = computed(() => {
 });
 
 const isAllSelected = computed(
-  () => filteredData.value.length > 0 && selectedIds.value.length === filteredData.value.length
+  () =>
+    filteredData.value.length > 0 &&
+    filteredData.value.every((item) => selectedIds.value.includes(item.id))
 );
 
 function toggleSelectAll() {

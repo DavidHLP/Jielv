@@ -37,24 +37,31 @@ export const FormPageTemplate: React.FC = () => {
     }
   };
 
-  const handleBlurValidate = (key: string) => {
+  const validateField = (key: "contractTitle" | "totalAmount") => {
     if (key === "contractTitle" && !formData.contractTitle.trim()) {
       setErrors((prev) => ({ ...prev, contractTitle: "合同名称不能为空" }));
+      return false;
     }
-    if (key === "totalAmount" && (!formData.totalAmount || Number(formData.totalAmount) <= 0)) {
+    const amount = Number(formData.totalAmount);
+    if (key === "totalAmount" && (!Number.isFinite(amount) || amount <= 0)) {
       setErrors((prev) => ({ ...prev, totalAmount: "请输入大于 0 的有效合同金额" }));
+      return false;
     }
+    return true;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.contractTitle.trim() || !formData.totalAmount) {
-      handleBlurValidate("contractTitle");
-      handleBlurValidate("totalAmount");
-      return;
-    }
+    const titleValid = validateField("contractTitle");
+    const amountValid = validateField("totalAmount");
+    if (!titleValid || !amountValid) return;
     alert("合同协议已成功提交并进入法务初审流！");
     setIsDirty(false);
+  };
+
+  const leave = (confirmation = "确定放弃修改？") => {
+    if (isDirty && !window.confirm(confirmation)) return;
+    window.history.back();
   };
 
   return (
@@ -66,10 +73,7 @@ export const FormPageTemplate: React.FC = () => {
             <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
               <button
                 type="button"
-                onClick={() => {
-                  if (isDirty && !window.confirm("当前表单已有编辑内容，确定放弃保存离开吗？")) return;
-                  window.history.back();
-                }}
+                onClick={() => leave("当前表单已有编辑内容，确定放弃保存离开吗？")}
                 className="inline-flex items-center gap-1 hover:text-slate-800 transition"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -87,10 +91,7 @@ export const FormPageTemplate: React.FC = () => {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => {
-                if (isDirty && !window.confirm("确定放弃修改？")) return;
-                window.history.back();
-              }}
+              onClick={() => leave()}
               className="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-sm"
             >
               取消
@@ -123,7 +124,7 @@ export const FormPageTemplate: React.FC = () => {
                 placeholder="如：2026年度智能工业设备云边协同定制研发框架协议"
                 value={formData.contractTitle}
                 onChange={(e) => handleFieldChange("contractTitle", e.target.value)}
-                onBlur={() => handleBlurValidate("contractTitle")}
+                onBlur={() => validateField("contractTitle")}
                 className={`w-full px-3 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 transition ${
                   errors.contractTitle
                     ? "border-rose-400 focus:ring-rose-200"
@@ -153,7 +154,6 @@ export const FormPageTemplate: React.FC = () => {
                   return (
                     <label
                       key={type.id}
-                      onClick={() => handleFieldChange("contractType", type.id)}
                       className={`cursor-pointer p-3.5 rounded-xl border transition flex flex-col gap-1 ${
                         isChecked
                           ? "border-blue-500 bg-blue-50/20 ring-1 ring-blue-500"
@@ -166,7 +166,7 @@ export const FormPageTemplate: React.FC = () => {
                           type="radio"
                           name="contractType"
                           checked={isChecked}
-                          onChange={() => {}}
+                          onChange={() => handleFieldChange("contractType", type.id)}
                           className="text-blue-600 focus:ring-blue-500"
                         />
                       </div>
@@ -197,10 +197,11 @@ export const FormPageTemplate: React.FC = () => {
                 </span>
                 <input
                   type="number"
+                  step="any"
                   placeholder="0.00"
                   value={formData.totalAmount}
                   onChange={(e) => handleFieldChange("totalAmount", e.target.value)}
-                  onBlur={() => handleBlurValidate("totalAmount")}
+                  onBlur={() => validateField("totalAmount")}
                   className={`w-full pl-7 pr-3 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 transition ${
                     errors.totalAmount
                       ? "border-rose-400 focus:ring-rose-200"
@@ -266,7 +267,7 @@ export const FormPageTemplate: React.FC = () => {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => window.history.back()}
+              onClick={() => leave()}
               className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition"
             >
               取消

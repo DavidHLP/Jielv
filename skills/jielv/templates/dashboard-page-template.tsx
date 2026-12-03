@@ -132,24 +132,26 @@ export const DashboardPageTemplate: React.FC = () => {
             </div>
 
             {/* 模拟轻量柱状图 */}
-            <div className="pt-6 pb-2">
-              <div className="h-48 flex items-end justify-between gap-3 px-2 border-b border-slate-100">
+            <div className="pt-6 pb-6">
+              <div className="h-48 flex justify-between gap-3 px-2 border-b border-slate-100">
                 {[
-                  { month: "5月", val: 65, height: "h-[65%]" },
-                  { month: "6月", val: 82, height: "h-[82%]" },
-                  { month: "7月", val: 54, height: "h-[54%]" },
-                  { month: "8月", val: 95, height: "h-[95%]" },
-                  { month: "9月", val: 78, height: "h-[78%]" },
-                  { month: "10月", val: 88, height: "h-[88%]" },
-                ].map((item, idx) => (
-                  <div key={idx} className="flex-1 flex flex-col items-center gap-2 group">
-                    <span className="text-[10px] font-semibold text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity">
-                      {item.val}w
-                    </span>
+                  { month: "5月", val: 65 },
+                  { month: "6月", val: 82 },
+                  { month: "7月", val: 54 },
+                  { month: "8月", val: 95 },
+                  { month: "9月", val: 78 },
+                  { month: "10月", val: 88 },
+                ].map((item) => (
+                  <div key={item.month} className="relative flex h-full flex-1 items-end justify-center group">
                     <div
-                      className={`w-full max-w-[42px] ${item.height} bg-blue-500 rounded-t-lg group-hover:bg-blue-600 transition-colors`}
-                    />
-                    <span className="text-xs text-slate-500 mt-1">{item.month}</span>
+                      className="relative w-full max-w-[42px] bg-blue-500 rounded-t-lg group-hover:bg-blue-600 transition-colors"
+                      style={{ height: `${item.val}%` }}
+                    >
+                      <span className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 text-[10px] font-semibold text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                        {item.val}w
+                      </span>
+                    </div>
+                    <span className="absolute top-full mt-1 whitespace-nowrap text-xs text-slate-500">{item.month}</span>
                   </div>
                 ))}
               </div>

@@ -4,6 +4,12 @@ import { ArrowLeft, PenLine, Clock, FileText, Send, BuildingComplex } from "@luc
 
 const activeTab = ref<"overview" | "logs" | "contracts">("overview");
 
+const contracts = [
+  "2026 年度服务续约框架协议",
+  "智能装备采购合同",
+  "工业互联网平台运维合同",
+];
+
 const metrics = [
   { label: "累计签约金额", value: "¥ 4,820,000", sub: "同比增长 18.2%" },
   { label: "有效执行中合同", value: "3 份", sub: "1份即将到期" },
@@ -104,7 +110,7 @@ const logs = [
             ? 'border-blue-600 text-blue-600'
             : 'border-transparent text-slate-500 hover:text-slate-700'"
         >
-          关联签约合同 (3)
+          关联签约合同 ({{ contracts.length }})
         </button>
       </div>
 
@@ -181,6 +187,13 @@ const logs = [
             </div>
           </div>
         </div>
+      </div>
+
+      <div v-if="activeTab === 'contracts'" class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+        <h2 class="text-sm font-semibold text-slate-900">关联签约合同</h2>
+        <ul class="list-disc space-y-2 pl-5 text-xs text-slate-700">
+          <li v-for="contract in contracts" :key="contract">{{ contract }}</li>
+        </ul>
       </div>
     </div>
   </div>

@@ -107,7 +107,8 @@ export const ListPageTemplate: React.FC = () => {
   }, [data, searchQuery]);
 
   // 行选择逻辑
-  const isAllSelected = filteredData.length > 0 && selectedIds.length === filteredData.length;
+  const isAllSelected =
+    filteredData.length > 0 && filteredData.every((item) => selectedIds.includes(item.id));
   const toggleSelectAll = () => {
     if (isAllSelected) setSelectedIds([]);
     else setSelectedIds(filteredData.map((d) => d.id));

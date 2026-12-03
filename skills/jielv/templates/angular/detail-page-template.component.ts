@@ -169,16 +169,32 @@ import {
             </div>
           </div>
         }
+
+        @if (activeTab() === 'contracts') {
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+            <h2 class="text-sm font-semibold text-slate-900">关联签约合同</h2>
+            <ul class="list-disc space-y-2 pl-5 text-xs text-slate-700">
+              @for (contract of contracts; track contract) {
+                <li>{{ contract }}</li>
+              }
+            </ul>
+          </div>
+        }
       </div>
     </div>
   `,
 })
 export class DetailPageTemplate {
   protected readonly activeTab = signal<"overview" | "logs" | "contracts">("overview");
+  protected readonly contracts = [
+    "2026 年度服务续约框架协议",
+    "智能装备采购合同",
+    "工业互联网平台运维合同",
+  ];
   protected readonly tabs = [
     { id: "overview", label: "基础信息与档案" },
     { id: "logs", label: "流转记录与审计日志" },
-    { id: "contracts", label: "关联签约合同 (3)" },
+    { id: "contracts", label: `关联签约合同 (${this.contracts.length})` },
   ] as const;
 
   protected readonly metrics = [

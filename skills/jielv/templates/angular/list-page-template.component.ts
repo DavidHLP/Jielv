@@ -429,8 +429,9 @@ export class ListPageTemplate {
     return this.data().filter(item => item.name.toLowerCase().includes(query) || item.code.toLowerCase().includes(query));
   });
   protected readonly isAllSelected = computed(() => {
-    const count = this.filteredData().length;
-    return count > 0 && this.selectedIds().length === count;
+    const filteredData = this.filteredData();
+    const selectedIds = this.selectedIds();
+    return filteredData.length > 0 && filteredData.every(item => selectedIds.includes(item.id));
   });
 
   constructor() {

@@ -44,7 +44,7 @@ interface ContractForm {
           <div class="flex items-center gap-3">
             <button
               type="button"
-              (click)="leave('确定放弃修改？')"
+              (click)="leave()"
               class="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-sm"
             >
               取消
@@ -98,7 +98,6 @@ interface ContractForm {
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 @for (type of contractTypes; track type.id) {
                   <label
-                    (click)="changeField('contractType', type.id)"
                     class="cursor-pointer p-3.5 rounded-xl border transition flex flex-col gap-1"
                     [class]="formData().contractType === type.id
                       ? 'border-blue-500 bg-blue-50/20 ring-1 ring-blue-500'
@@ -110,6 +109,7 @@ interface ContractForm {
                         type="radio"
                         name="contractType"
                         [checked]="formData().contractType === type.id"
+                        (change)="changeField('contractType', type.id)"
                         class="text-blue-600 focus:ring-blue-500"
                       >
                     </div>
@@ -139,6 +139,7 @@ interface ContractForm {
                 </span>
                 <input
                   type="number"
+                  step="any"
                   placeholder="0.00"
                   #totalAmount
                   [value]="formData().totalAmount"
@@ -249,30 +250,31 @@ export class FormPageTemplate {
     }
   }
 
-  protected validateField(field: ValidatedField): void {
+  protected validateField(field: ValidatedField): boolean {
     const { contractTitle, totalAmount } = this.formData();
     if (field === "contractTitle" && !contractTitle.trim()) {
       this.errors.update(errors => ({ ...errors, contractTitle: "合同名称不能为空" }));
+      return false;
     }
-    if (field === "totalAmount" && (!totalAmount || Number(totalAmount) <= 0)) {
+    const amount = Number(totalAmount);
+    if (field === "totalAmount" && (!Number.isFinite(amount) || amount <= 0)) {
       this.errors.update(errors => ({ ...errors, totalAmount: "请输入大于 0 的有效合同金额" }));
+      return false;
     }
+    return true;
   }
 
   protected submit(event: Event): void {
     event.preventDefault();
-    const { contractTitle, totalAmount } = this.formData();
-    if (!contractTitle.trim() || !totalAmount) {
-      this.validateField("contractTitle");
-      this.validateField("totalAmount");
-      return;
-    }
+    const titleValid = this.validateField("contractTitle");
+    const amountValid = this.validateField("totalAmount");
+    if (!titleValid || !amountValid) return;
     window.alert("合同协议已成功提交并进入法务初审流！");
     this.isDirty.set(false);
   }
 
-  protected leave(confirmation?: string): void {
-    if (confirmation && this.isDirty() && !window.confirm(confirmation)) return;
+  protected leave(confirmation = "确定放弃修改？"): void {
+    if (this.isDirty() && !window.confirm(confirmation)) return;
     window.history.back();
   }
 }

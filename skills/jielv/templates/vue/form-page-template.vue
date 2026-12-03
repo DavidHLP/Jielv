@@ -27,27 +27,29 @@ function handleFieldChange<Key extends FormField>(key: Key, value: (typeof formD
   delete errors[key];
 }
 
-function handleBlurValidate(key: "contractTitle" | "totalAmount") {
+function validateField(key: "contractTitle" | "totalAmount") {
   if (key === "contractTitle" && !formData.contractTitle.trim()) {
     errors.contractTitle = "合同名称不能为空";
+    return false;
   }
-  if (key === "totalAmount" && (!formData.totalAmount || Number(formData.totalAmount) <= 0)) {
+  const amount = Number(formData.totalAmount);
+  if (key === "totalAmount" && (!Number.isFinite(amount) || amount <= 0)) {
     errors.totalAmount = "请输入大于 0 的有效合同金额";
+    return false;
   }
+  return true;
 }
 
 function handleSubmit() {
-  if (!formData.contractTitle.trim() || !formData.totalAmount) {
-    handleBlurValidate("contractTitle");
-    handleBlurValidate("totalAmount");
-    return;
-  }
+  const titleValid = validateField("contractTitle");
+  const amountValid = validateField("totalAmount");
+  if (!titleValid || !amountValid) return;
   window.alert("合同协议已成功提交并进入法务初审流！");
   isDirty.value = false;
 }
 
-function goBack(confirmation?: string) {
-  if (isDirty.value && confirmation && !window.confirm(confirmation)) return;
+function goBack(confirmation = "确定放弃修改？") {
+  if (isDirty.value && !window.confirm(confirmation)) return;
   window.history.back();
 }
 </script>
@@ -79,7 +81,7 @@ function goBack(confirmation?: string) {
         <div class="flex items-center gap-3">
           <button
             type="button"
-            @click="goBack('确定放弃修改？')"
+            @click="goBack()"
             class="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-sm"
           >
             取消
@@ -112,7 +114,7 @@ function goBack(confirmation?: string) {
               placeholder="如：2026年度智能工业设备云边协同定制研发框架协议"
               :value="formData.contractTitle"
               @input="handleFieldChange('contractTitle', ($event.target as HTMLInputElement).value)"
-              @blur="handleBlurValidate('contractTitle')"
+              @blur="validateField('contractTitle')"
               class="w-full px-3 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 transition"
               :class="errors.contractTitle
                 ? 'border-rose-400 focus:ring-rose-200'
@@ -133,7 +135,6 @@ function goBack(confirmation?: string) {
               <label
                 v-for="type in contractTypes"
                 :key="type.id"
-                @click="handleFieldChange('contractType', type.id)"
                 class="cursor-pointer p-3.5 rounded-xl border transition flex flex-col gap-1"
                 :class="formData.contractType === type.id
                   ? 'border-blue-500 bg-blue-50/20 ring-1 ring-blue-500'
@@ -174,10 +175,11 @@ function goBack(confirmation?: string) {
               </span>
               <input
                 type="number"
+                step="any"
                 placeholder="0.00"
                 :value="formData.totalAmount"
                 @input="handleFieldChange('totalAmount', ($event.target as HTMLInputElement).value)"
-                @blur="handleBlurValidate('totalAmount')"
+                @blur="validateField('totalAmount')"
                 class="w-full pl-7 pr-3 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 transition"
                 :class="errors.totalAmount
                   ? 'border-rose-400 focus:ring-rose-200'

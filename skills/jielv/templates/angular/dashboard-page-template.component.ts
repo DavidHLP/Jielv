@@ -94,15 +94,19 @@ import {
                 <option>2025 年度</option>
               </select>
             </div>
-            <div class="pt-6 pb-2">
-              <div class="h-48 flex items-end justify-between gap-3 px-2 border-b border-slate-100">
+            <div class="pt-6 pb-6">
+              <div class="h-48 flex justify-between gap-3 px-2 border-b border-slate-100">
                 @for (item of revenue; track item.month) {
-                  <div class="flex-1 flex flex-col items-center gap-2 group">
-                    <span class="text-[10px] font-semibold text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity">
-                      {{ item.value }}w
-                    </span>
-                    <div class="w-full max-w-[42px] bg-blue-500 rounded-t-lg group-hover:bg-blue-600 transition-colors" [class]="item.height"></div>
-                    <span class="text-xs text-slate-500 mt-1">{{ item.month }}</span>
+                  <div class="relative flex h-full flex-1 items-end justify-center group">
+                    <div
+                      class="relative w-full max-w-[42px] bg-blue-500 rounded-t-lg group-hover:bg-blue-600 transition-colors"
+                      [style.height.%]="item.value"
+                    >
+                      <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 text-[10px] font-semibold text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                        {{ item.value }}w
+                      </span>
+                    </div>
+                    <span class="absolute top-full mt-1 whitespace-nowrap text-xs text-slate-500">{{ item.month }}</span>
                   </div>
                 }
               </div>
@@ -166,12 +170,12 @@ export class DashboardPageTemplate {
   ];
 
   protected readonly revenue = [
-    { month: "5月", value: 65, height: "h-[65%]" },
-    { month: "6月", value: 82, height: "h-[82%]" },
-    { month: "7月", value: 54, height: "h-[54%]" },
-    { month: "8月", value: 95, height: "h-[95%]" },
-    { month: "9月", value: 78, height: "h-[78%]" },
-    { month: "10月", value: 88, height: "h-[88%]" },
+    { month: "5月", value: 65 },
+    { month: "6月", value: 82 },
+    { month: "7月", value: 54 },
+    { month: "8月", value: 95 },
+    { month: "9月", value: 78 },
+    { month: "10月", value: 88 },
   ];
 
   protected readonly shortcuts = [
