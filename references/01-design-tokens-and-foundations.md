@@ -1,1 +1,1 @@
-../skills/b-end-design-system/references/01-design-tokens-and-foundations.md
+../skills/jielv/references/01-design-tokens-and-foundations.md

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "name": "ludi-design-system-skill",
+  "name": "jielv",
   "version": "1.0.0",
   "description": "B端设计系统、组件选型否定判据、页面模板与视觉门禁的机器可读契约",
   "components": [

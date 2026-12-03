@@ -1,1 +1,1 @@
-../skills/b-end-design-system/references/05-page-templates-and-archetypes.md
+../skills/jielv/references/05-page-templates-and-archetypes.md
