@@ -80,5 +80,38 @@ class AuditCommandTests(unittest.TestCase):
         self.assertNotIn("Traceback", result.stderr)
 
 
+FIXTURES = Path(__file__).with_name("fixtures").resolve()
+RULE_IDS = ("DS-001", "DS-002", "DS-003", "DS-006", "DS-007", "DS-009")
+
+
+class RuleFixtureRegressionTests(unittest.TestCase):
+    def run_audit(self, target):
+        return subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), str(target)],
+            cwd=FIXTURES,
+            capture_output=True,
+            text=True,
+        )
+
+    def test_positive_fixtures_report_the_expected_rule(self):
+        for rule_id in RULE_IDS:
+            with self.subTest(rule_id=rule_id):
+                result = self.run_audit(FIXTURES / "positive" / f"{rule_id}.tsx")
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(f"({rule_id} ", result.stdout)
+                for other_id in RULE_IDS:
+                    if other_id != rule_id:
+                        self.assertNotIn(f"({other_id} ", result.stdout)
+
+    def test_clean_fixtures_have_zero_false_positives(self):
+        for rule_id in RULE_IDS:
+            with self.subTest(rule_id=rule_id):
+                result = self.run_audit(FIXTURES / "clean" / f"{rule_id}.tsx")
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("未检测到", result.stdout)
+                for other_id in RULE_IDS:
+                    self.assertNotIn(f"({other_id} ", result.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()
