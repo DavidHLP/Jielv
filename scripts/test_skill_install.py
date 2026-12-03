@@ -59,8 +59,14 @@ class SkillInstallTests(unittest.TestCase):
             self.assertIn(f"(./references/{reference})", skill_text)
             self.assert_nonempty_file(installed / "references" / reference)
         self.assert_nonempty_file(installed / "templates/README.md")
-        for template in TEMPLATES:
-            self.assert_nonempty_file(installed / "templates" / f"{template}-page-template.tsx")
+        for page in TEMPLATES:
+            for relative_path in (
+                f"{page}-page-template.tsx",
+                f"vue/{page}-page-template.vue",
+                f"angular/{page}-page-template.component.ts",
+                f"svelte/{page}-page-template.svelte",
+            ):
+                self.assert_nonempty_file(installed / "templates" / relative_path)
         manifest = json.loads((installed / "components.manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], SKILL)
         self.assertTrue(manifest["components"])

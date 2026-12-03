@@ -11,7 +11,7 @@
 | `skills/jielv/SKILL.md` | Skill 元信息、执行流程与规范导航 |
 | `skills/jielv/references/` | 设计基础、组件、浮层、页面骨架、反模式与人工走查清单 |
 | `skills/jielv/components.manifest.json` | 机器可读的组件用途、否定判据与页面类型 |
-| `skills/jielv/templates/` | 列表、表单、详情、看板的 TSX 参考组件，含消费端依赖说明 |
+| `skills/jielv/templates/` | React、Vue、Angular、Svelte 的列表、表单、详情与看板参考组件 |
 | `skills/jielv/scripts/audit-design-rules.py` | 基于正则的设计规则检查脚本 |
 | `scripts/` | 原审计入口、审计回归和 Skill 安装检查 |
 | `docs/` | 各客户端的中文安装指南 |
@@ -53,7 +53,7 @@ git switch -c docs/contributing-guide origin/main
 | --- | --- | --- |
 | 设计规范与反模式 | 包内 `references/`、`SKILL.md` 的流程或导航、受影响的清单与模板 | 适用场景、边界、Do/Don't 示例与人工走查结果 |
 | 组件或页面契约 | `components.manifest.json`、对应规范与模板 | 组件名称、字段及用途一致，解释调用方兼容性 |
-| TSX 模板 | 对应规范、组件清单、`templates/README.md` 中受影响的前提 | 消费端构建结果、交互步骤与必要截图 |
+| 页面模板 | 对应规范、组件清单、`templates/README.md` 中受影响的前提 | 消费端构建结果、交互步骤与必要截图 |
 | 审计脚本 | 规则说明、现有测试、`SKILL.md` 中的命令与退出码 | 最小违规及正常样例、回归测试、误报与漏报边界 |
 | 安装与客户端规则 | `docs/`、README 使用入口、`.cursorrules`、`.windsurfrules` 中相关引用 | 实际安装位置、资源完整性、客户端发现与加载结果 |
 
@@ -101,7 +101,7 @@ JIELV_INSTALL_REF=YOUR_COMMIT_SHA python3 -B -m unittest discover -s scripts -p 
 
 ### 模板与客户端验收
 
-TSX 模板需要已有 React + TypeScript 应用、`lucide-react` 与 Tailwind CSS，详见[模板使用前提](skills/jielv/templates/README.md)。在消费端沿用现有包管理器和构建命令，确认样式扫描包含模板位置，并验证图标、类型、示例数据替换和操作处理。
+选择与消费端框架匹配的模板，配置 TypeScript、Tailwind CSS 与对应的 Lucide 包，详见[模板使用前提](skills/jielv/templates/README.md)。在消费端沿用现有包管理器和构建命令，确认样式扫描包含模板位置，并验证图标、类型、示例数据替换和操作处理。
 
 按改动检查键盘焦点、加载防重、表单校验与离开防丢、危险操作确认，以及加载、空、错误等页面状态。结合 [人工走查清单](skills/jielv/references/07-design-system-audit-checklist.md) 验证视觉与交互；涉及界面变化时附必要截图或操作记录。
 

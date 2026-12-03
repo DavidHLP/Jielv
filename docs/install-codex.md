@@ -8,8 +8,7 @@
 需要 Git 和 POSIX shell，例如 Linux/macOS 的 Bash 或 Windows 的 Git Bash。
 使用系统文件管理器时，先确认下文的完整资源包可用，再创建全新的目标文件夹并复制包内的全部内容，
 保留目录结构；目标已存在时应停止，避免覆盖。只有可选审计脚本需要 Python 3。
-TSX 模板要求项目已配置 React/TypeScript、`lucide-react` 和 Tailwind CSS；
-安装 Skill 不会安装这些应用依赖。
+复制页面模板时，按项目框架从已安装的 `templates/` 中选取对应文件。各框架所需的 Lucide 包和 Tailwind CSS 配置见[模板接入指南](../skills/jielv/templates/README.md)。
 
 在存放源码的目录中克隆本仓库：
 

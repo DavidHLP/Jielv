@@ -98,7 +98,6 @@ Cascade 也会自动选择相关 Skill。请确认它读取了安装目录中的
 ```
 
 将 `./src` 替换为待检查的代码目录或文件。审计只使用 Python 标准库，
-属于启发式检查，不能代替完整设计评审。TSX 模板假定应用已配置 React、
-`lucide-react` 和 Tailwind 样式；复制 Skill 不会安装应用依赖。
+属于启发式检查，不能代替完整设计评审。复制页面模板时，按项目框架从已安装的 `templates/` 中选取对应文件，依赖与导入方式见[模板接入指南](../skills/jielv/templates/README.md)。
 
 本指南尚未实测 Windsurf/Devin 客户端界面的加载与调用，请按上方步骤人工验收。

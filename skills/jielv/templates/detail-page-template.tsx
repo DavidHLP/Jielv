@@ -11,6 +11,12 @@ import { ArrowLeft, Edit3, ShieldAlert, CheckCircle2, Clock, FileText, Send, Bui
  * - 审计流水与状态推进时间线 (Timeline)
  */
 
+const contracts = [
+  "2026 年度服务续约框架协议",
+  "智能装备采购合同",
+  "工业互联网平台运维合同",
+];
+
 export const DetailPageTemplate: React.FC = () => {
   const [activeTab, setActiveTab] = useState<"overview" | "logs" | "contracts">("overview");
 
@@ -109,7 +115,7 @@ export const DetailPageTemplate: React.FC = () => {
                 : "border-transparent text-slate-500 hover:text-slate-700"
             }`}
           >
-            关联签约合同 (3)
+            关联签约合同 ({contracts.length})
           </button>
         </div>
 
@@ -196,6 +202,15 @@ export const DetailPageTemplate: React.FC = () => {
                 </div>
               ))}
             </div>
+          </div>
+        )}
+
+        {activeTab === "contracts" && (
+          <div className="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+            <h2 className="text-sm font-semibold text-slate-900">关联签约合同</h2>
+            <ul className="list-disc space-y-2 pl-5 text-xs text-slate-700">
+              {contracts.map((contract) => <li key={contract}>{contract}</li>)}
+            </ul>
           </div>
         )}
       </div>

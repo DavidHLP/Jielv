@@ -105,7 +105,6 @@ CLI 也会将已发现的 Skill 暴露为斜杠命令。IDE 可在智能体侧�
 
 将 `./src` 替换为待检查的代码目录或文件。若采用全局安装，
 请将脚本路径替换为该安装位置的绝对路径。审计只使用 Python 标准库，
-属于启发式检查，不能代替完整设计评审。TSX 模板假定应用已配置 React、
-`lucide-react` 和 Tailwind 样式；安装 Skill 不会安装这些依赖。
+属于启发式检查，不能代替完整设计评审。复制页面模板时，按项目框架从已安装的 `templates/` 中选取对应文件，依赖与导入方式见[模板接入指南](../skills/jielv/templates/README.md)。
 
 本指南尚未实测 Antigravity App、CLI、IDE 客户端界面的加载与调用，请按上方步骤人工验收。

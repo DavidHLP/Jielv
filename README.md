@@ -34,7 +34,7 @@ AI 从来不缺写代码的能力，它真正缺少的是成体系的 **「设�
 | `1px solid #000` 粗黑线、卡片套卡片、大阴影滥用与裁切 | **页面默认平** + **0.5px 微边框** + **同心圆角** ($R_{outer} = R_{inner} + Padding$)，阴影仅留给真实浮层 |
 | 按钮写死 `w-20` 出海翻译撑爆布局，表格数字跳动不齐 | **短词膨胀防护** + 行高 $\ge 1.5$ 防音标削顶 + RTL 逻辑属性 + `tabular-nums` 等宽数字右对齐 |
 
-本仓库将企业级 B 端设计系统与交互法则转化为 **AI 可直接读取并执行的规则层、机器可读契约、TSX 参考模板与自动化审计脚本**，适用于 Cursor、Windsurf、Claude Code、Google Antigravity、Codex 及任意主流大模型。
+本仓库将企业级 B 端设计系统与交互法则转化为 **AI 可直接读取并执行的规则层、机器可读契约、多框架页面模板与自动化审计脚本**，适用于 Cursor、Windsurf、Claude Code、Google Antigravity、Codex 及任意主流大模型。
 
 ---
 
@@ -61,10 +61,10 @@ flowchart LR
 
 | 页面骨架 (`pageArchetypes`) | 核心交互与布局约束 | 参考模板 |
 | :--- | :--- | :--- |
-| **查询列表页** (`QueryTableListPage`) | 独立 `PageHeader`、筛选栏三态与慢查询防卡死、独立表格横滚容器、勾选浮出 `BulkActionBar`、抽屉轻编辑 | [`list-page-template.tsx`](./skills/jielv/templates/list-page-template.tsx) |
-| **分步 / 分组表单页** (`SectionedFormPage`) | Top-aligned 置顶标签、语义分组卡片、失焦即时校验、离开防丢脏检查 | [`form-page-template.tsx`](./skills/jielv/templates/form-page-template.tsx) |
-| **单据 / 高级详情页** (`StandardDetailPage`) | `DetailHeader`、`DescriptionGrid` 四层亲密度区隔、协同 `Tabs` 与审计时间线 | [`detail-page-template.tsx`](./skills/jielv/templates/detail-page-template.tsx) |
-| **指标工作台与看板** (`MetricDashboardWorkbench`) | 3–4 个核心 KPI 控制、统一时间口径与快捷时间胶囊、轻量趋势图、等宽数值 | [`dashboard-page-template.tsx`](./skills/jielv/templates/dashboard-page-template.tsx) |
+| **查询列表页** (`QueryTableListPage`) | 独立 `PageHeader`、筛选栏三态与慢查询防卡死、独立表格横滚容器、勾选浮出 `BulkActionBar`、抽屉轻编辑 | [React](./skills/jielv/templates/list-page-template.tsx) · [Vue](./skills/jielv/templates/vue/list-page-template.vue) · [Angular](./skills/jielv/templates/angular/list-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/list-page-template.svelte) |
+| **分步 / 分组表单页** (`SectionedFormPage`) | Top-aligned 置顶标签、语义分组卡片、失焦即时校验、离开防丢脏检查 | [React](./skills/jielv/templates/form-page-template.tsx) · [Vue](./skills/jielv/templates/vue/form-page-template.vue) · [Angular](./skills/jielv/templates/angular/form-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/form-page-template.svelte) |
+| **单据 / 高级详情页** (`StandardDetailPage`) | `DetailHeader`、`DescriptionGrid` 四层亲密度区隔、协同 `Tabs` 与审计时间线 | [React](./skills/jielv/templates/detail-page-template.tsx) · [Vue](./skills/jielv/templates/vue/detail-page-template.vue) · [Angular](./skills/jielv/templates/angular/detail-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/detail-page-template.svelte) |
+| **指标工作台与看板** (`MetricDashboardWorkbench`) | 3–4 个核心 KPI 控制、统一时间口径与快捷时间胶囊、轻量趋势图、等宽数值 | [React](./skills/jielv/templates/dashboard-page-template.tsx) · [Vue](./skills/jielv/templates/vue/dashboard-page-template.vue) · [Angular](./skills/jielv/templates/angular/dashboard-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/dashboard-page-template.svelte) |
 | **系统设置页** (`SystemSettingsPage`) | 区分自服务即时生效（`Switch`）与规则配置显式提交（`Checkbox` + 保存） | 规范见 `references/05` |
 | **异常与结果页** (`ExceptionResultPage`) | 五态全覆盖（理想 / 空 / 加载 / 错误 / 受限），403 / 404 / 500 四要素配齐 | 规范见 `references/05` |
 
@@ -176,6 +176,9 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
   test -f "$skill_dir/SKILL.md"
   test -f "$skill_dir/references/05-page-templates-and-archetypes.md"
   test -f "$skill_dir/templates/list-page-template.tsx"
+  test -f "$skill_dir/templates/vue/list-page-template.vue"
+  test -f "$skill_dir/templates/angular/list-page-template.component.ts"
+  test -f "$skill_dir/templates/svelte/list-page-template.svelte"
   python3 -m json.tool "$skill_dir/components.manifest.json" >/dev/null
   sample=$(mktemp -d)
   trap 'rm -r -- "$sample"' EXIT
@@ -327,19 +330,22 @@ jielv/
     │   ├── 05-page-templates-and-archetypes.md   # 六大页面骨架、数据查询架构与跨端断点
     │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据与 40+ 条高频反模式红线
     │   └── 07-design-system-audit-checklist.md   # 25 项视觉、交互、i18n 与无障碍交付硬门禁
-    ├── templates/                                # 工业级 TSX 参考组件（非独立应用）
+    ├── templates/                                # React、Vue、Angular、Svelte 参考组件
     │   ├── README.md                             # 模板消费端依赖与接入前提
     │   ├── list-page-template.tsx                # 查询列表 + 批量浮条 + 抽屉轻编辑 + 确认删除
     │   ├── form-page-template.tsx                # Top-aligned 标签 + 语义分组 + 脏检查防丢失
     │   ├── detail-page-template.tsx              # DetailHeader + DescriptionGrid + Tabs + 时间线
-    │   └── dashboard-page-template.tsx           # 工作台问候 + 4 核心 KPI 卡 + 原生柱状图
+    │   ├── dashboard-page-template.tsx           # 工作台问候 + 4 核心 KPI 卡 + 原生柱状图
+    │   ├── vue/
+    │   ├── angular/
+    │   └── svelte/
     └── scripts/
         └── audit-design-rules.py                 # Python 3 零依赖设计规则审计脚本
 ```
 
 ### 使用前提
 
-- **TSX 参考模板（`templates/`）**：这些文件是参考组件，而非独立前端应用或可安装的 npm 包。复制到业务项目前，需要已有 React + TypeScript 应用、安装 `lucide-react` 并配置 Tailwind CSS，详见 [`templates/README.md`](./skills/jielv/templates/README.md)。
+- **多框架页面模板（`templates/`）**：从现有 TypeScript 应用选择相应框架的组件，配置 Tailwind CSS 并安装该框架的 Lucide 图标包。各框架的文件路径与导入示例见 [`templates/README.md`](./skills/jielv/templates/README.md)。
 - **审计脚本（`scripts/`）**：仅需 Python 3，完全使用标准库，无需安装任何 `pip` 依赖。
 
 ---
