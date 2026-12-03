@@ -36,7 +36,7 @@ AI coding assistants rarely lack the ability to write UI code—what they lack i
 | Heavy `1px solid #000` borders, nested card boxes, clipped drop shadows | **Flat-by-default cards** + **0.5px hairline borders** + **Concentric Radius** ($R_{outer} = R_{inner} + Padding$); shadows reserved for true overlays |
 | Hardcoded `w-20` buttons break under localization; jittery numeric columns | **Short-word expansion protection**, diacritic-safe `line-height >= 1.5`, RTL logical properties, and right-aligned `tabular-nums` |
 
-This repository turns enterprise B-end design system principles into an **AI-executable rules layer, machine-readable component contract, TSX reference templates, and a zero-dependency Python linter** for Cursor, Windsurf, Claude Code, Google Antigravity, Codex, and general LLMs.
+This repository turns enterprise B-end design system principles into an **AI-executable rules layer, machine-readable component contract, native page templates for four frameworks, and a zero-dependency Python linter** for Cursor, Windsurf, Claude Code, Google Antigravity, Codex, and general LLMs.
 
 ---
 
@@ -63,10 +63,10 @@ Bridges the gap between isolated component documentation and full-page enterpris
 
 | Page Archetype (`pageArchetypes`) | Key Layout & Interaction Rules | Reference Template |
 | :--- | :--- | :--- |
-| **Query List Page** (`QueryTableListPage`) | Standalone `PageHeader`, 3-state `FilterPanel` with anti-stall query triggers, isolated horizontal table scroll, floating `BulkActionBar`, side-drawer quick edit | [`list-page-template.tsx`](./skills/b-end-design-system/templates/list-page-template.tsx) |
-| **Sectioned Form Page** (`SectionedFormPage`) | Top-aligned labels, semantic card grouping, on-blur validation, unsaved dirty-state exit guard | [`form-page-template.tsx`](./skills/b-end-design-system/templates/form-page-template.tsx) |
-| **Standard Detail Page** (`StandardDetailPage`) | `DetailHeader`, 4-tier proximity `DescriptionGrid`, collaborative `Tabs`, and audit timeline | [`detail-page-template.tsx`](./skills/b-end-design-system/templates/detail-page-template.tsx) |
-| **Metric Dashboard Workbench** (`MetricDashboardWorkbench`) | 3–4 core KPI cards, aligned time scopes with quick range pills, lightweight native charts, `tabular-nums` | [`dashboard-page-template.tsx`](./skills/b-end-design-system/templates/dashboard-page-template.tsx) |
+| **Query List Page** (`QueryTableListPage`) | Standalone `PageHeader`, 3-state `FilterPanel` with anti-stall query triggers, isolated horizontal table scroll, floating `BulkActionBar`, side-drawer quick edit | [React](./skills/b-end-design-system/templates/list-page-template.tsx) · [Vue](./skills/b-end-design-system/templates/vue/list-page-template.vue) · [Angular](./skills/b-end-design-system/templates/angular/list-page-template.component.ts) · [Svelte](./skills/b-end-design-system/templates/svelte/list-page-template.svelte) |
+| **Sectioned Form Page** (`SectionedFormPage`) | Top-aligned labels, semantic card grouping, on-blur validation, unsaved dirty-state exit guard | [React](./skills/b-end-design-system/templates/form-page-template.tsx) · [Vue](./skills/b-end-design-system/templates/vue/form-page-template.vue) · [Angular](./skills/b-end-design-system/templates/angular/form-page-template.component.ts) · [Svelte](./skills/b-end-design-system/templates/svelte/form-page-template.svelte) |
+| **Standard Detail Page** (`StandardDetailPage`) | `DetailHeader`, 4-tier proximity `DescriptionGrid`, collaborative `Tabs`, and audit timeline | [React](./skills/b-end-design-system/templates/detail-page-template.tsx) · [Vue](./skills/b-end-design-system/templates/vue/detail-page-template.vue) · [Angular](./skills/b-end-design-system/templates/angular/detail-page-template.component.ts) · [Svelte](./skills/b-end-design-system/templates/svelte/detail-page-template.svelte) |
+| **Metric Dashboard Workbench** (`MetricDashboardWorkbench`) | 3–4 core KPI cards, aligned time scopes with quick range pills, lightweight native charts, `tabular-nums` | [React](./skills/b-end-design-system/templates/dashboard-page-template.tsx) · [Vue](./skills/b-end-design-system/templates/vue/dashboard-page-template.vue) · [Angular](./skills/b-end-design-system/templates/angular/dashboard-page-template.component.ts) · [Svelte](./skills/b-end-design-system/templates/svelte/dashboard-page-template.svelte) |
 | **System Settings Page** (`SystemSettingsPage`) | Clear split between instant self-service toggles (`Switch`) and explicit form submission (`Checkbox` + Save) | Spec in `references/05` |
 | **Exception & Result Page** (`ExceptionResultPage`) | Complete 5-state coverage (Ideal / Empty / Loading / Error / Restricted) and structured 403 / 404 / 500 pages | Spec in `references/05` |
 
@@ -178,6 +178,9 @@ Start a new session in the consuming project. In Codex, type `$` and select `b-e
   test -f "$skill_dir/SKILL.md"
   test -f "$skill_dir/references/05-page-templates-and-archetypes.md"
   test -f "$skill_dir/templates/list-page-template.tsx"
+  test -f "$skill_dir/templates/vue/list-page-template.vue"
+  test -f "$skill_dir/templates/angular/list-page-template.component.ts"
+  test -f "$skill_dir/templates/svelte/list-page-template.svelte"
   python3 -m json.tool "$skill_dir/components.manifest.json" >/dev/null
   sample=$(mktemp -d)
   trap 'rm -r -- "$sample"' EXIT
@@ -322,19 +325,22 @@ jielv/
     │   ├── 05-page-templates-and-archetypes.md   # 6 page archetypes, query architecture & responsive breakpoints
     │   ├── 06-component-priority-and-anti-patterns.md # 7 negative criteria & 40+ enterprise anti-patterns
     │   └── 07-design-system-audit-checklist.md   # 25-item visual, interaction, i18n & a11y delivery checklist
-    ├── templates/                                # Production-grade TSX reference components (not a standalone app)
+    ├── templates/                                # React, Vue, Angular, and Svelte reference components
     │   ├── README.md                             # Host app prerequisites & integration notes (ZH)
     │   ├── list-page-template.tsx                # Query table + bulk action bar + edit drawer + delete confirm
     │   ├── form-page-template.tsx                # Top-aligned labels + semantic groups + dirty-state guard
     │   ├── detail-page-template.tsx              # DetailHeader + DescriptionGrid + Tabs + audit timeline
-    │   └── dashboard-page-template.tsx           # Workbench greeting + 4 KPI cards + native bar chart
+    │   ├── dashboard-page-template.tsx           # Workbench greeting + 4 KPI cards + native bar chart
+    │   ├── vue/
+    │   ├── angular/
+    │   └── svelte/
     └── scripts/
         └── audit-design-rules.py                 # Zero-dependency Python 3 design-rules linter
 ```
 
 ### Prerequisites
 
-- **TSX Reference Templates (`templates/`)**: These files are reference components, not a standalone frontend app or installable npm package. Using them requires an existing React + TypeScript application with `lucide-react` and Tailwind CSS configured—see [`templates/README.md`](./skills/b-end-design-system/templates/README.md) *(ZH)*.
+- **Native page templates**. Configure Tailwind CSS to scan the copied TypeScript component. Install `lucide-react` for React, `@lucide/vue` for Vue 3, `@lucide/angular` for Angular, or `@lucide/svelte` for Svelte 5. React and Angular expose named components. Vue and Svelte use default imports. [Template guide](./skills/b-end-design-system/templates/README.md) *(ZH)*.
 - **Automated Linter (`scripts/`)**: Requires Python 3 only (standard library, zero `pip` packages).
 
 ---

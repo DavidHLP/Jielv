@@ -96,14 +96,16 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
 
 ## 开箱即用实战模板 (Templates)
 
-生成真实代码时，可直接参考或复制 `templates/` 目录中的标准工程代码：
+先按业务任务选择查询列表（`list`）、分组表单（`form`）、详情（`detail`）或指标看板（`dashboard`），再复制消费项目对应的原生组件。下列路径相对于本 Skill 的安装目录，将 `<page>` 替换为所选页面名。
 
-这些参考组件需要已有 React + TypeScript 应用，并安装 `lucide-react`、配置 Tailwind CSS。安装 Skill 不会安装前端依赖或配置构建流程，复制组件前请阅读[模板使用前提](./templates/README.md)。
+| 业务项目 | 模板路径 |
+| --- | --- |
+| React | `templates/<page>-page-template.tsx` |
+| Vue 3 | `templates/vue/<page>-page-template.vue` |
+| Angular | `templates/angular/<page>-page-template.component.ts` |
+| Svelte 5 | `templates/svelte/<page>-page-template.svelte` |
 
-- `templates/list-page-template.tsx`：标准查询表格 + 批量浮条 + 抽屉轻编辑 + 确认删除弹窗。
-- `templates/form-page-template.tsx`：Top-aligned 标签置顶 + 卡片语义分组 + 离开防丢脏检查。
-- `templates/detail-page-template.tsx`：DetailHeader + DescriptionGrid + Tabs 辅助页签 + 审计时间线。
-- `templates/dashboard-page-template.tsx`：问候语 + 4个核心 KPI 趋势卡片 + 轻量原生柱状图 + 快捷直通。
+各版本共用同一套布局、业务文案与示例数据。复制前请按[模板接入指南](./templates/README.md)配置 TypeScript、Tailwind CSS 和对应框架的 Lucide 图标包。
 
 ---
 
