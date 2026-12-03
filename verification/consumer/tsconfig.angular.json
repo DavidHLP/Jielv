@@ -4,7 +4,7 @@
     "experimentalDecorators": true,
     "noEmitOnError": true,
     "outDir": "aot",
-    "rootDir": "src/angular"
+    "rootDir": "."
   },
   "angularCompilerOptions": {
     "compilationMode": "full",
@@ -12,6 +12,7 @@
     "strictInjectionParameters": true
   },
   "include": [
+    "angular-hosts.ts",
     "src/angular/*.ts"
   ]
 }

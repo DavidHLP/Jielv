@@ -14,7 +14,9 @@ The pinned build verifies the checkout's HEAD and copies the 16 Git blobs at tha
 
 The first run installs exact direct dependency versions and writes `package-lock.json`. Subsequent runs use that lock with `npm ci`. Archive the lock with the build log, input revision, and input digest list when recording a run.
 
-The check runs TypeScript on React TSX, `vue-tsc` on Vue SFCs, Angular's `ngc` with strict template checking and full AOT emission, and `svelte-check` on Svelte components. Tailwind 3 scans all 16 files, including Angular's inline HTML in TypeScript, before Vite bundles all four framework entry points. The Angular entry imports the runtime compiler for unlinked library partials. Jielv's Angular components come from the `ngc` output.
+The check runs TypeScript on React TSX, `vue-tsc` on Vue SFCs, Angular's `ngc` with strict template checking and full AOT emission, and `svelte-check` on Svelte components. Tailwind 3 scans all 16 files, including Angular's inline HTML in TypeScript, before Vite bundles all four framework entry points.
+
+Each Angular route bootstraps a standalone host that imports the corresponding Jielv component by name and renders its selector. Angular's Babel linker completes the library partials during the Vite build. The bundle check fails if the browser output contains the Angular runtime compiler.
 
 To prepare and verify copies without installing dependencies or compiling, run:
 

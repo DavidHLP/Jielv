@@ -15,7 +15,6 @@
   },
   "dependencies": {
     "@angular/common": "22.3.0",
-    "@angular/compiler": "22.3.0",
     "@angular/core": "22.3.0",
     "@angular/platform-browser": "22.3.0",
     "@lucide/angular": "1.86.0",
@@ -30,7 +29,9 @@
     "vue": "3.5.46"
   },
   "devDependencies": {
+    "@angular/compiler": "22.3.0",
     "@angular/compiler-cli": "22.3.0",
+    "@babel/core": "8.1.0",
     "@sveltejs/vite-plugin-svelte": "6.2.4",
     "@types/node": "24.12.0",
     "@types/react": "19.3.3",

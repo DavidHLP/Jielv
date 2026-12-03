@@ -53,6 +53,15 @@ function layout(boxes, width, horizontal) {
   }
 }
 
+async function textLines(locator) {
+  return locator.evaluate(element => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const rows = Array.from(range.getClientRects()).filter(rect => rect.width > 0);
+    return new Set(rows.map(rect => Math.round(rect.top))).size;
+  });
+}
+
 async function fitsPage(page, width, geometry) {
   const viewport = await page.evaluate(() => ({
     innerWidth,
@@ -77,6 +86,10 @@ async function list({ page, width, evidence, shot }) {
   await heading(page, "企业客户管理").waitFor();
   await row(codes[2]).waitFor();
   assert.deepEqual(await tableCodes(), codes);
+  const company = button(row(codes[0]), "未来智造科技有限公司");
+  evidence.companyNameLines = await textLines(company);
+  assert.ok(evidence.companyNameLines <= 2 && evidence.companyNameLines > 0,
+    "The customer name must remain readable inside the horizontally scrolling table");
   await shot("list");
 
   await checkbox(codes[0]).check();
@@ -119,6 +132,13 @@ async function list({ page, width, evidence, shot }) {
   await checkbox(codes[1]).check();
   assert.equal(await checkbox(codes[2]).isChecked(), false);
   const bulk = button(page, "批量删除");
+  const toolbar = bulk.locator("xpath=..");
+  const toolbarBounds = (await boxes([toolbar]))[0];
+  assert.ok(toolbarBounds.x >= 0 && toolbarBounds.x + toolbarBounds.width <= width + 1,
+    "The selected-record toolbar must fit the viewport");
+  evidence.toolbar = { width: toolbarBounds.width, deleteLines: await textLines(bulk) };
+  assert.equal(evidence.toolbar.deleteLines, 1, "The bulk delete action must be readable on one line");
+  await shot("bulk-actions");
   const confirm = heading(page, /^确认删除选中的\s*2\s*个客户？$/);
   await bulk.click();
   await confirm.waitFor();
@@ -383,10 +403,14 @@ async function runCase({ browser, base, framework, scenario, width, evidence }) 
   page.setDefaultTimeout(3500);
   page.setDefaultNavigationTimeout(10000);
   const errors = [];
+  const consoleErrors = [];
   const chunks = new Set();
   const dialogs = evidence.dialogs = [];
   evidence.viewport = { width, height };
   page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") consoleErrors.push(message.text().slice(0, 800));
+  });
   page.on("response", (response) => {
     if (response.ok() && response.url().startsWith(base)) {
       const file = new URL(response.url()).pathname.split("/").at(-1);
@@ -408,6 +432,9 @@ async function runCase({ browser, base, framework, scenario, width, evidence }) 
   try {
     const response = await page.goto(`${base}#${framework}/${scenario}`);
     assert.ok(response?.ok(), "The route must load successfully");
+    const start = Date.now();
+    await page.getByRole("heading", { level: 1 }).waitFor({ timeout: 30000 });
+    evidence.firstHeadingMs = Date.now() - start;
     await scenarios[scenario]({ page, width, evidence, shot, dialogs });
     evidence.frameworkChunk = [...chunks].find((file) => file.startsWith(framework + "-"));
     assert.ok(evidence.frameworkChunk, `Missing compiled ${framework} entry chunk`);
@@ -417,6 +444,7 @@ async function runCase({ browser, base, framework, scenario, width, evidence }) 
   } catch (error) {
     evidence.error = error instanceof Error ? error.message : String(error);
     evidence.pageErrors = errors;
+    evidence.consoleErrors = consoleErrors;
     evidence.loadedChunks = [...chunks];
     evidence.status = "failed";
     try { await shot("failure"); } catch (captureError) {
