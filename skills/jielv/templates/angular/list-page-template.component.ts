@@ -140,7 +140,7 @@ const INITIAL_DATA: CustomerItem[] = [
         <!-- 三、数据表格主容器 (DataSection & DataGrid) -->
         <div class="bg-white rounded-xl border border-slate-200/70 shadow-sm overflow-hidden">
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full min-w-[58rem] text-left border-collapse">
               <thead>
                 <tr class="border-b border-slate-100 bg-slate-50/60 text-xs font-medium text-slate-500">
                   <th class="py-3.5 px-4 w-12 text-center">
@@ -263,7 +263,7 @@ const INITIAL_DATA: CustomerItem[] = [
 
       <!-- 四、批量操作浮动条 (BulkActionBar) -->
       @if (selectedIds().length > 0) {
-        <div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-4 z-40 border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200">
+        <div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-max max-w-[calc(100vw-2rem)] bg-slate-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-2xl flex flex-wrap items-center justify-center gap-x-4 gap-y-2 z-40 border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200 whitespace-nowrap">
           <span class="text-xs font-medium text-slate-300">
             已选中 <strong class="text-white font-semibold">{{ selectedIds().length }}</strong> 项
           </span>
