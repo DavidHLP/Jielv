@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jielv（界律）· 独立渐变色板规范</title>
+  <link rel="stylesheet" href="./gradient-palettes.css" />
+  <style>
+    :root {
+      --spec-bg: #f6f5f2;
+      --spec-surface: #ffffff;
+      --spec-surface-muted: #efede8;
+      --spec-ink: #17191f;
+      --spec-ink-muted: #4b5260;
+      --spec-ink-subtle: #59606d;
+      --spec-border: rgba(23, 25, 31, 0.09);
+      --spec-border-strong: rgba(23, 25, 31, 0.16);
+      --spec-accent: #274c77;
+      --spec-focus: #2563eb;
+      --spec-radius-outer: 16px;
+      --spec-radius-inner: 8px;
+      --spec-pad: 8px;
+      --spec-font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", system-ui, sans-serif;
+      --spec-font-serif: "Songti SC", "Noto Serif CJK SC", "Hiragino Mincho ProN", Georgia, serif;
+      --spec-font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --spec-bg: #16181d;
+        --spec-surface: #1e2128;
+        --spec-surface-muted: #262a33;
+        --spec-ink: #f1f3f5;
+        --spec-ink-muted: #c2c8d3;
+        --spec-ink-subtle: #9ba3b4;
+        --spec-border: rgba(241, 243, 245, 0.1);
+        --spec-border-strong: rgba(241, 243, 245, 0.18);
+        --spec-accent: #8cb4e8;
+        --spec-focus: #60a5fa;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--spec-bg);
+      color: var(--spec-ink);
+      font-family: var(--spec-font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    .masthead {
+      display: grid;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--spec-border);
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--spec-border);
+      background-color: var(--spec-surface);
+      color: var(--spec-ink);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      border-color: var(--spec-border-strong);
+      background-color: var(--spec-surface-muted);
+    }
+
+    .nav-link:focus-visible {
+      outline: 2px solid var(--spec-focus);
+      outline-offset: 2px;
+    }
+
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .spec-note {
+      margin: 0;
+      color: var(--spec-ink-muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .spec-note strong {
+      color: var(--spec-ink);
+      font-weight: 600;
+    }
+
+    .usage-code {
+      margin: 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--spec-border);
+      background-color: var(--spec-surface);
+      font-family: var(--spec-font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--spec-ink);
+      overflow-x: auto;
+      direction: ltr;
+    }
+
+    .collection {
+      margin-top: 40px;
+    }
+
+    .collection-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 20px;
+    }
+
+    .collection-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .collection-meta {
+      margin: 0;
+      color: var(--spec-ink-subtle);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 304px), 1fr));
+      gap: 16px;
+    }
+
+    .palette-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: var(--spec-pad);
+      border-radius: var(--spec-radius-outer);
+      border: 1px solid var(--spec-border);
+      background-color: var(--spec-surface);
+    }
+
+    .palette-preview {
+      height: 208px;
+      border-radius: var(--spec-radius-inner);
+      border: 1px solid var(--spec-border);
+      background-image: var(--preview-bg);
+    }
+
+    .palette-preview--tall {
+      height: 232px;
+    }
+
+    .palette-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 4px 4px;
+    }
+
+    .palette-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .palette-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .palette-id {
+      font-family: var(--spec-font-mono);
+      font-size: 12px;
+      color: var(--spec-ink-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .palette-name-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .palette-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .palette-kanji {
+      font-family: var(--spec-font-serif);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--spec-ink-muted);
+      white-space: nowrap;
+    }
+
+    .palette-tag {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--spec-surface-muted);
+      color: var(--spec-ink-muted);
+      font-family: var(--spec-font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .swatch-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .swatch-strip--four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .swatch-chip {
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--spec-border);
+      background-color: var(--swatch-color);
+    }
+
+    .swatch-hex {
+      font-family: var(--spec-font-mono);
+      font-size: 12px;
+      color: var(--spec-ink);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .swatch-stop {
+      font-family: var(--spec-font-mono);
+      font-size: 12px;
+      color: var(--spec-ink-subtle);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .token-line {
+      padding: 6px 8px;
+      border-radius: 6px;
+      background-color: var(--spec-surface-muted);
+      font-family: var(--spec-font-mono);
+      font-size: 12px;
+      color: var(--spec-ink);
+      overflow-x: auto;
+      white-space: nowrap;
+      direction: ltr;
+    }
+
+    .palette-context {
+      margin: 0;
+      font-size: 14px;
+      color: var(--spec-ink-muted);
+      line-height: 1.55;
+    }
+
+    .spec-footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--spec-border);
+      color: var(--spec-ink-subtle);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .spec-footer p {
+      margin: 0 0 6px;
+    }
+
+    .spec-footer a {
+      color: var(--spec-accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .spec-footer a:focus-visible {
+      outline: 2px solid var(--spec-focus);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 820px) {
+      .page-shell {
+        padding: 20px 16px 48px;
+      }
+
+      .masthead-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .swatch-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .swatch-strip--four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <h1 class="page-title">Jielv（界律）· 独立渐变色板规范</h1>
+        <nav class="nav-links" aria-label="色板分区导航">
+          <a class="nav-link" href="#textured-gradients">20 款纹理渐变</a>
+          <a class="nav-link" href="#japanese-gradients">10 款日式 UI 渐变</a>
+          <a class="nav-link" href="#usage-contract">使用边界</a>
+        </nav>
+      </div>
+      <div class="masthead-grid">
+        <p class="spec-note">
+          本目录提供独立的 CSS 颜色规范（<code>gradient-palettes.css</code>）与零依赖静态预览模板，未嵌入任何业务页面骨架或组件类名。
+          <strong>使用边界</strong>：仅用于品牌封面、引导页、空状态画布与氛围表面；严禁替代 B 端业务语义色（<code>primary</code> / <code>success</code> / <code>warning</code> / <code>danger</code>）。
+        </p>
+        <pre class="usage-code"><code>@import "./gradient-palettes.css";
+
+.hero-textured {
+  background-image: var(--jielv-textured-gradient-indigo-hour);
+}
+.hero-japanese {
+  background-image: var(--jielv-japanese-gradient-akane);
+}</code></pre>
+      </div>
+    </header>
+
+    <main>
+      <section id="textured-gradients" class="collection" aria-labelledby="textured-heading">
+        <div class="collection-header">
+          <h2 id="textured-heading" class="collection-title">20 款纹理渐变（Textured Gradients）</h2>
+          <p class="collection-meta">20 套 · 每套 5 档色值（0% / 25% / 50% / 75% / 100%）+ 纯 CSS 纹理层</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-indigo-hour)" role="img" aria-label="01 Indigo hour 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">01/20</span>
+                  <span class="palette-tag">hatching · 11 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Indigo hour</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-indigo-hour-0)"></span><span class="swatch-hex">#23284F</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-indigo-hour-1)"></span><span class="swatch-hex">#403D6E</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-indigo-hour-2)"></span><span class="swatch-hex">#826897</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-indigo-hour-3)"></span><span class="swatch-hex">#DBA29E</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-indigo-hour-4)"></span><span class="swatch-hex">#F4C99E</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-indigo-hour</div>
+              <p class="palette-context">沉静暮靛过渡暖霞，适合登录引导页或品牌首屏氛围底板。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-cedar-smoke)" role="img" aria-label="02 Cedar smoke 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">02/20</span>
+                  <span class="palette-tag">flow lines · 12 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Cedar smoke</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-cedar-smoke-0)"></span><span class="swatch-hex">#1E1A17</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-cedar-smoke-1)"></span><span class="swatch-hex">#3A312A</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-cedar-smoke-2)"></span><span class="swatch-hex">#685B50</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-cedar-smoke-3)"></span><span class="swatch-hex">#A09487</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-cedar-smoke-4)"></span><span class="swatch-hex">#CFC6BA</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-cedar-smoke</div>
+              <p class="palette-context">低饱和烟木暖灰配流动纹，适合档案封面、品牌故事与深色序章。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-moon-haze)" role="img" aria-label="03 Moon haze 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">03/20</span>
+                  <span class="palette-tag">film grain · 5%</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Moon haze</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-moon-haze-0)"></span><span class="swatch-hex">#3A404E</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-moon-haze-1)"></span><span class="swatch-hex">#A19D98</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-moon-haze-2)"></span><span class="swatch-hex">#E2D8C7</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-moon-haze-3)"></span><span class="swatch-hex">#747883</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-moon-haze-4)"></span><span class="swatch-hex">#232836</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-moon-haze</div>
+              <p class="palette-context">银雾月光配胶片微颗粒，适合极简说明区、发布日志头图与空状态画布。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-kyoto-dusk)" role="img" aria-label="04 Kyoto dusk 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">04/20</span>
+                  <span class="palette-tag">digits · 16 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Kyoto dusk</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kyoto-dusk-0)"></span><span class="swatch-hex">#0A1633</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kyoto-dusk-1)"></span><span class="swatch-hex">#1E3D6E</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kyoto-dusk-2)"></span><span class="swatch-hex">#8294A8</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kyoto-dusk-3)"></span><span class="swatch-hex">#EBAE7E</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kyoto-dusk-4)"></span><span class="swatch-hex">#E66C27</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-kyoto-dusk</div>
+              <p class="palette-context">深蓝暮色转琥珀橘配数字矩阵，适合数据产品入口或技术专题封面。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-harbor-dawn)" role="img" aria-label="05 Harbor dawn 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">05/20</span>
+                  <span class="palette-tag">ring halftone · 13 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Harbor dawn</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-harbor-dawn-0)"></span><span class="swatch-hex">#0F1A30</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-harbor-dawn-1)"></span><span class="swatch-hex">#263953</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-harbor-dawn-2)"></span><span class="swatch-hex">#62687C</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-harbor-dawn-3)"></span><span class="swatch-hex">#B28887</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-harbor-dawn-4)"></span><span class="swatch-hex">#D9AB9E</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-harbor-dawn</div>
+              <p class="palette-context">海港晨雾蓝粉配空心网点，适合温和的欢迎横幅或摘要头图。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-moss-light)" role="img" aria-label="06 Moss light 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">06/20</span>
+                  <span class="palette-tag">engraving · 9 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Moss light</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-moss-light-0)"></span><span class="swatch-hex">#DFE3D3</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-moss-light-1)"></span><span class="swatch-hex">#A6B79C</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-moss-light-2)"></span><span class="swatch-hex">#5D765D</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-moss-light-3)"></span><span class="swatch-hex">#223225</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-moss-light-4)"></span><span class="swatch-hex">#090D0A</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-moss-light</div>
+              <p class="palette-context">苔绿至墨绿配版画雕线，适合环保、供应链或工业质感视觉锚点。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-yuzu-grove)" role="img" aria-label="07 Yuzu grove 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">07/20</span>
+                  <span class="palette-tag">triangle dots · 18 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Yuzu grove</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-yuzu-grove-0)"></span><span class="swatch-hex">#F3EFD2</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-yuzu-grove-1)"></span><span class="swatch-hex">#E9DEA1</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-yuzu-grove-2)"></span><span class="swatch-hex">#CFC770</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-yuzu-grove-3)"></span><span class="swatch-hex">#99A454</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-yuzu-grove-4)"></span><span class="swatch-hex">#5B6E3B</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-yuzu-grove</div>
+              <p class="palette-context">柚黄与橄榄绿配几何三角点阵，适合明亮的内容卡片头图与引导插画背景。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-aurora-field)" role="img" aria-label="08 Aurora field 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">08/20</span>
+                  <span class="palette-tag">LED matrix · 13 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Aurora field</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-aurora-field-0)"></span><span class="swatch-hex">#8AAEDB</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-aurora-field-1)"></span><span class="swatch-hex">#9BC79F</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-aurora-field-2)"></span><span class="swatch-hex">#487F48</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-aurora-field-3)"></span><span class="swatch-hex">#0F271A</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-aurora-field-4)"></span><span class="swatch-hex">#050807</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-aurora-field</div>
+              <p class="palette-context">青绿极光配 LED 像素阵列，适合监控专题、硬件平台或开发者文档封面。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-sage-horizon)" role="img" aria-label="09 Sage horizon 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">09/20</span>
+                  <span class="palette-tag">hex dots · 13 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Sage horizon</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-sage-horizon-0)"></span><span class="swatch-hex">#0E1A31</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-sage-horizon-1)"></span><span class="swatch-hex">#2B4872</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-sage-horizon-2)"></span><span class="swatch-hex">#7C9FC4</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-sage-horizon-3)"></span><span class="swatch-hex">#9DBB87</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-sage-horizon-4)"></span><span class="swatch-hex">#6F9658</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-sage-horizon</div>
+              <p class="palette-context">晴空蓝过渡鼠尾草绿配蜂窝点阵，适合清爽的产品介绍与功能卡片底图。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-kelp-forest)" role="img" aria-label="10 Kelp forest 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">10/20</span>
+                  <span class="palette-tag">fluted glass · 14 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Kelp forest</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kelp-forest-0)"></span><span class="swatch-hex">#08130F</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kelp-forest-1)"></span><span class="swatch-hex">#15332F</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kelp-forest-2)"></span><span class="swatch-hex">#51664D</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kelp-forest-3)"></span><span class="swatch-hex">#A5A36E</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kelp-forest-4)"></span><span class="swatch-hex">#E3D7A4</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-kelp-forest</div>
+              <p class="palette-context">深海藻绿配长虹玻璃竖棱，适合建筑感强的登录侧栏与品牌分屏。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-low-tide)" role="img" aria-label="11 Low tide 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">11/20</span>
+                  <span class="palette-tag">wave lines · 14 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Low tide</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-low-tide-0)"></span><span class="swatch-hex">#C8D5C7</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-low-tide-1)"></span><span class="swatch-hex">#86B1AC</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-low-tide-2)"></span><span class="swatch-hex">#3E767E</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-low-tide-3)"></span><span class="swatch-hex">#173C4A</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-low-tide-4)"></span><span class="swatch-hex">#0A1A24</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-low-tide</div>
+              <p class="palette-context">潮汐青灰渐变配舒缓波纹，适合冷静的分析报告封面或空态背景。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-fuji-morning)" role="img" aria-label="12 Fuji morning 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">12/20</span>
+                  <span class="palette-tag">contour bands · 5.5%</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Fuji morning</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-fuji-morning-0)"></span><span class="swatch-hex">#F4EAE2</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-fuji-morning-1)"></span><span class="swatch-hex">#ECC8B8</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-fuji-morning-2)"></span><span class="swatch-hex">#C0B7BE</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-fuji-morning-3)"></span><span class="swatch-hex">#7989A7</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-fuji-morning-4)"></span><span class="swatch-hex">#3E5079</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-fuji-morning</div>
+              <p class="palette-context">晨曦粉杏过渡远山蓝配等高线，适合浅色引导页与柔和的欢迎画布。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-snow-country)" role="img" aria-label="13 Snow country 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">13/20</span>
+                  <span class="palette-tag">ascii · ramp</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Snow country</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-snow-country-0)"></span><span class="swatch-hex">#D6DADF</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-snow-country-1)"></span><span class="swatch-hex">#C7CDD4</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-snow-country-2)"></span><span class="swatch-hex">#9BA2AC</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-snow-country-3)"></span><span class="swatch-hex">#59606B</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-snow-country-4)"></span><span class="swatch-hex">#252A32</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-snow-country</div>
+              <p class="palette-context">冷灰雪雾配 ASCII 字符纹理，适合命令行工具、工程文档与极简技术封面。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-lantern-dusk)" role="img" aria-label="14 Lantern dusk 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">14/20</span>
+                  <span class="palette-tag">braille · 7 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Lantern dusk</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-lantern-dusk-0)"></span><span class="swatch-hex">#28344F</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-lantern-dusk-1)"></span><span class="swatch-hex">#65637A</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-lantern-dusk-2)"></span><span class="swatch-hex">#C1AC9A</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-lantern-dusk-3)"></span><span class="swatch-hex">#BDA6A3</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-lantern-dusk-4)"></span><span class="swatch-hex">#8E939E</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-lantern-dusk</div>
+              <p class="palette-context">暮蓝与暖灯米灰配盲文点阵，适合细密克制的专题头图或卡片背板。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-tottori-dunes)" role="img" aria-label="15 Tottori dunes 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">15/20</span>
+                  <span class="palette-tag">mezzotint · 4 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Tottori dunes</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-tottori-dunes-0)"></span><span class="swatch-hex">#1A2B4A</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-tottori-dunes-1)"></span><span class="swatch-hex">#476285</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-tottori-dunes-2)"></span><span class="swatch-hex">#B2B4AF</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-tottori-dunes-3)"></span><span class="swatch-hex">#CCA371</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-tottori-dunes-4)"></span><span class="swatch-hex">#A9733F</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-tottori-dunes</div>
+              <p class="palette-context">蓝天沙丘冷暖碰撞配铜版颗粒，适合社论式头图与品牌故事展板。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-autumn-ridge)" role="img" aria-label="16 Autumn ridge 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">16/20</span>
+                  <span class="palette-tag">diamond dots · 13 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Autumn ridge</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-autumn-ridge-0)"></span><span class="swatch-hex">#24160F</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-autumn-ridge-1)"></span><span class="swatch-hex">#5D2E1C</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-autumn-ridge-2)"></span><span class="swatch-hex">#A45631</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-autumn-ridge-3)"></span><span class="swatch-hex">#D38D5C</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-autumn-ridge-4)"></span><span class="swatch-hex">#EAC08C</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-autumn-ridge</div>
+              <p class="palette-context">焦糖红棕至秋金配菱形网点，适合温暖稳重的季度报告与主题头图。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-persimmon-haze)" role="img" aria-label="17 Persimmon haze 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">17/20</span>
+                  <span class="palette-tag">Bayer dither · 5 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Persimmon haze</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-persimmon-haze-0)"></span><span class="swatch-hex">#C4CCD3</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-persimmon-haze-1)"></span><span class="swatch-hex">#D3BEB8</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-persimmon-haze-2)"></span><span class="swatch-hex">#E0A68F</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-persimmon-haze-3)"></span><span class="swatch-hex">#E28058</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-persimmon-haze-4)"></span><span class="swatch-hex">#D45530</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-persimmon-haze</div>
+              <p class="palette-context">灰蓝过渡柿红配有序抖动，适合复古像素风格或独立创意入口。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-plum-ember)" role="img" aria-label="18 Plum ember 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">18/20</span>
+                  <span class="palette-tag">pixel dither · 10 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Plum ember</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-plum-ember-0)"></span><span class="swatch-hex">#2A0E16</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-plum-ember-1)"></span><span class="swatch-hex">#8F302B</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-plum-ember-2)"></span><span class="swatch-hex">#BB866C</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-plum-ember-3)"></span><span class="swatch-hex">#8CBBC4</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-plum-ember-4)"></span><span class="swatch-hex">#D8D3DC</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-plum-ember</div>
+              <p class="palette-context">梅红炭火过渡冷雾青配像素拼砖，适合艺术展陈或强记忆点视觉条。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-shrine-gate)" role="img" aria-label="19 Shrine gate 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">19/20</span>
+                  <span class="palette-tag">CRT scanlines · 18 px</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Shrine gate</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-shrine-gate-0)"></span><span class="swatch-hex">#10121E</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-shrine-gate-1)"></span><span class="swatch-hex">#2D1827</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-shrine-gate-2)"></span><span class="swatch-hex">#7C2D32</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-shrine-gate-3)"></span><span class="swatch-hex">#C57B71</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-shrine-gate-4)"></span><span class="swatch-hex">#E2D3CE</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-shrine-gate</div>
+              <p class="palette-context">夜墨朱红配 CRT 磷光扫描线，适合高辨识度的复古科技与媒体封面。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview" style="--preview-bg: var(--jielv-textured-gradient-red-horizon)" role="img" aria-label="20 Red horizon 纹理渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">20/20</span>
+                  <span class="palette-tag">halftone · 14 px 45°</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Red horizon</h3>
+                </div>
+              </div>
+              <div class="swatch-strip">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-red-horizon-0)"></span><span class="swatch-hex">#0C0B0C</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-red-horizon-1)"></span><span class="swatch-hex">#7A2621</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-red-horizon-2)"></span><span class="swatch-hex">#D7585E</span><span class="swatch-stop">50%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-red-horizon-3)"></span><span class="swatch-hex">#EEB0BD</span><span class="swatch-stop">75%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-red-horizon-4)"></span><span class="swatch-hex">#C2C6CD</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-textured-gradient-red-horizon</div>
+              <p class="palette-context">深炭绯红过渡银灰配 45° 印刷网点，适合强张力的活动封面或发行海报。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="japanese-gradients" class="collection" aria-labelledby="japanese-heading">
+        <div class="collection-header">
+          <h2 id="japanese-heading" class="collection-title">10 款日式风格 UI 渐变色（Japanese-Inspired UI Gradients）</h2>
+          <p class="collection-meta">10 套 · 每套 4 档传统色与非均匀停靠点（Set I · 01/10 – 10/10）</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="palette-card">
+            <div class="palette-preview palette-preview--tall" style="--preview-bg: var(--jielv-japanese-gradient-akane)" role="img" aria-label="01 Akane 茜 日式渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">01/10</span>
+                  <span class="palette-tag">Madder root</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Akane</h3> <span class="palette-kanji">茜</span>
+                </div>
+              </div>
+              <div class="swatch-strip swatch-strip--four">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-akane-0)"></span><span class="swatch-hex">#DCD7D8</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-akane-1)"></span><span class="swatch-hex">#F44F62</span><span class="swatch-stop">42%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-akane-2)"></span><span class="swatch-hex">#382442</span><span class="swatch-stop">63%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-akane-3)"></span><span class="swatch-hex">#111327</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-japanese-gradient-akane</div>
+              <p class="palette-context">灰白骤转茜红再沉入夜紫，适合高反差视觉焦点与专题横幅。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview palette-preview--tall" style="--preview-bg: var(--jielv-japanese-gradient-seiji)" role="img" aria-label="02 Seiji 青磁 日式渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">02/10</span>
+                  <span class="palette-tag">Celadon glaze</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Seiji</h3> <span class="palette-kanji">青磁</span>
+                </div>
+              </div>
+              <div class="swatch-strip swatch-strip--four">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-seiji-0)"></span><span class="swatch-hex">#153E3B</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-seiji-1)"></span><span class="swatch-hex">#4F897A</span><span class="swatch-stop">37%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-seiji-2)"></span><span class="swatch-hex">#A4C9B0</span><span class="swatch-stop">68%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-seiji-3)"></span><span class="swatch-hex">#E7E9CF</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-japanese-gradient-seiji</div>
+              <p class="palette-context">青瓷釉面由深黛绿渐入淡玉白，适合温和可信的金融、医疗或概览头图。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview palette-preview--tall" style="--preview-bg: var(--jielv-japanese-gradient-kohaku)" role="img" aria-label="03 Kohaku 琥珀 日式渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">03/10</span>
+                  <span class="palette-tag">Amber</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Kohaku</h3> <span class="palette-kanji">琥珀</span>
+                </div>
+              </div>
+              <div class="swatch-strip swatch-strip--four">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kohaku-0)"></span><span class="swatch-hex">#C9A080</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kohaku-1)"></span><span class="swatch-hex">#F4C779</span><span class="swatch-stop">25%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kohaku-2)"></span><span class="swatch-hex">#C47B36</span><span class="swatch-stop">57%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-kohaku-3)"></span><span class="swatch-hex">#57342C</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-japanese-gradient-kohaku</div>
+              <p class="palette-context">温润琥珀金沉淀至深栗棕，适合会员卡面、温暖品牌页与封面插图。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview palette-preview--tall" style="--preview-bg: var(--jielv-japanese-gradient-fuji)" role="img" aria-label="04 Fuji 藤 日式渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">04/10</span>
+                  <span class="palette-tag">Wisteria</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Fuji</h3> <span class="palette-kanji">藤</span>
+                </div>
+              </div>
+              <div class="swatch-strip swatch-strip--four">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-fuji-0)"></span><span class="swatch-hex">#463D62</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-fuji-1)"></span><span class="swatch-hex">#8A7FA9</span><span class="swatch-stop">33%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-fuji-2)"></span><span class="swatch-hex">#C5BBD4</span><span class="swatch-stop">66%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-fuji-3)"></span><span class="swatch-hex">#EEDCDE</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-japanese-gradient-fuji</div>
+              <p class="palette-context">克制灰调藤紫过渡樱雾粉白，适合轻量引导卡片与静谧背景层。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview palette-preview--tall" style="--preview-bg: var(--jielv-japanese-gradient-koke)" role="img" aria-label="05 Koke 苔 日式渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">05/10</span>
+                  <span class="palette-tag">Moss</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Koke</h3> <span class="palette-kanji">苔</span>
+                </div>
+              </div>
+              <div class="swatch-strip swatch-strip--four">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-koke-0)"></span><span class="swatch-hex">#DDE2B7</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-koke-1)"></span><span class="swatch-hex">#AAB771</span><span class="swatch-stop">30%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-koke-2)"></span><span class="swatch-hex">#637549</span><span class="swatch-stop">68%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-koke-3)"></span><span class="swatch-hex">#283C32</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-japanese-gradient-koke</div>
+              <p class="palette-context">嫩苔绿渐沉入松荫深绿，适合自然感产品首页与绿色能源主题封面。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview palette-preview--tall" style="--preview-bg: var(--jielv-japanese-gradient-benibana)" role="img" aria-label="06 Benibana 紅花 日式渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">06/10</span>
+                  <span class="palette-tag">Safflower</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Benibana</h3> <span class="palette-kanji">紅花</span>
+                </div>
+              </div>
+              <div class="swatch-strip swatch-strip--four">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-benibana-0)"></span><span class="swatch-hex">#552438</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-benibana-1)"></span><span class="swatch-hex">#BE4155</span><span class="swatch-stop">35%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-benibana-2)"></span><span class="swatch-hex">#EE8577</span><span class="swatch-stop">59%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-benibana-3)"></span><span class="swatch-hex">#F3CFAC</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-japanese-gradient-benibana</div>
+              <p class="palette-context">绛红经珊瑚暖粉化入浅杏，适合有温度的活动视觉与品牌首图。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview palette-preview--tall" style="--preview-bg: var(--jielv-japanese-gradient-ruri)" role="img" aria-label="07 Ruri 瑠璃 日式渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">07/10</span>
+                  <span class="palette-tag">Lapis lazuli</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Ruri</h3> <span class="palette-kanji">瑠璃</span>
+                </div>
+              </div>
+              <div class="swatch-strip swatch-strip--four">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-ruri-0)"></span><span class="swatch-hex">#19213D</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-ruri-1)"></span><span class="swatch-hex">#3E60BC</span><span class="swatch-stop">43%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-ruri-2)"></span><span class="swatch-hex">#87AEDE</span><span class="swatch-stop">69%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-ruri-3)"></span><span class="swatch-hex">#E4E8E4</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-japanese-gradient-ruri</div>
+              <p class="palette-context">深琉璃蓝渐亮为澄净天雾，适合企业级 SaaS 登录侧栏与云服务封面。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview palette-preview--tall" style="--preview-bg: var(--jielv-japanese-gradient-hinoki)" role="img" aria-label="08 Hinoki 檜 日式渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">08/10</span>
+                  <span class="palette-tag">Japanese cypress</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Hinoki</h3> <span class="palette-kanji">檜</span>
+                </div>
+              </div>
+              <div class="swatch-strip swatch-strip--four">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-hinoki-0)"></span><span class="swatch-hex">#F1E9CE</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-hinoki-1)"></span><span class="swatch-hex">#D7BE94</span><span class="swatch-stop">32%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-hinoki-2)"></span><span class="swatch-hex">#AB8665</span><span class="swatch-stop">62%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-hinoki-3)"></span><span class="swatch-hex">#654E40</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-japanese-gradient-hinoki</div>
+              <p class="palette-context">原木桧白沉淀为温润胡桃褐，适合纸感阅读画布、文档与编辑类界面。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview palette-preview--tall" style="--preview-bg: var(--jielv-japanese-gradient-shiso)" role="img" aria-label="09 Shiso 紫蘇 日式渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">09/10</span>
+                  <span class="palette-tag">Shiso leaf</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Shiso</h3> <span class="palette-kanji">紫蘇</span>
+                </div>
+              </div>
+              <div class="swatch-strip swatch-strip--four">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-shiso-0)"></span><span class="swatch-hex">#E5DADF</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-shiso-1)"></span><span class="swatch-hex">#C493AB</span><span class="swatch-stop">28%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-shiso-2)"></span><span class="swatch-hex">#8B4F72</span><span class="swatch-stop">63%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-shiso-3)"></span><span class="swatch-hex">#3F2847</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-japanese-gradient-shiso</div>
+              <p class="palette-context">粉灰烟霞渐沉入紫苏梅紫，适合柔和克制的创意产品与空态卡片。</p>
+            </div>
+          </article>
+
+          <article class="palette-card">
+            <div class="palette-preview palette-preview--tall" style="--preview-bg: var(--jielv-japanese-gradient-sumi)" role="img" aria-label="10 Sumi 墨 日式渐变预览"></div>
+            <div class="palette-body">
+              <div class="palette-head">
+                <div class="palette-meta-row">
+                  <span class="palette-id">10/10</span>
+                  <span class="palette-tag">Soot ink</span>
+                </div>
+                <div class="palette-name-group">
+                  <h3 class="palette-name">Sumi</h3> <span class="palette-kanji">墨</span>
+                </div>
+              </div>
+              <div class="swatch-strip swatch-strip--four">
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-sumi-0)"></span><span class="swatch-hex">#222525</span><span class="swatch-stop">0%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-sumi-1)"></span><span class="swatch-hex">#51595B</span><span class="swatch-stop">39%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-sumi-2)"></span><span class="swatch-hex">#A2A8A4</span><span class="swatch-stop">71%</span></div>
+                <div class="swatch"><span class="swatch-chip" style="--swatch-color: var(--jielv-color-sumi-3)"></span><span class="swatch-hex">#E5E3D9</span><span class="swatch-stop">100%</span></div>
+              </div>
+              <div class="token-line">--jielv-japanese-gradient-sumi</div>
+              <p class="palette-context">松烟墨灰过渡和纸米白，适合中性极简工作台横幅与高对比排版底板。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="usage-contract" class="spec-footer">
+      <p>
+        <strong>接口契约</strong>：公开变量为 20 组 <code>--jielv-textured-gradient-*</code>（及对应 <code>--jielv-textured-base-*</code> 与 5 档 <code>--jielv-color-*-0..4</code>）和 10 组 <code>--jielv-japanese-gradient-*</code>（及对应 4 档 <code>--jielv-color-*-0..3</code>）。纹理原语 <code>--jielv-texture-*</code> 属于内部实现细节。
+      </p>
+      <p>
+        <strong>参考灵感</strong>：20 款纹理渐变参考 <a href="https://x.com/heydamir/status/2127852614994075657" target="_blank" rel="noreferrer">@heydamir</a>，10 款日式 UI 渐变参考 <a href="https://x.com/rubenhume/status/2127897375889076346" target="_blank" rel="noreferrer">@rubenhume</a>；色值与纯 CSS 纹理在本仓库中独立重建，未打包外部图像文件。
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

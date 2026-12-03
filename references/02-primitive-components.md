@@ -1,1 +1,0 @@
-../skills/jielv/references/02-primitive-components.md

@@ -23,4 +23,4 @@
    - 去除卡片与表单的占位说明废话，靠排版层级和布局说话。
    - 避免手搓成熟组件，优先复用 shadcn/ui、Lucide 图标、Tailwind。
 
-详细深度规范与代码模板请参考项目内 `references/` 与 `templates/`。
+完整规范与模板见已安装的 `jielv` Skill。在本仓库中，入口为 `skills/jielv/SKILL.md`。

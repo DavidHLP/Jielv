@@ -1,0 +1,563 @@
+/* ==========================================================================
+ * Jielv（界律）独立渐变色板规范 (Standalone Gradient Color Specification)
+ *
+ * 定位与边界：
+ * - 纯 CSS 变量颜色规范，不耦合任何页面模板、组件类名或布局容器契约。
+ * - 仅用于氛围背景、品牌封面、引导页、空状态画布等装饰性表面；
+ *   严禁替代 B 端业务语义色（primary / success / warning / danger / info）。
+ * - 色值与纯 CSS 纹理配方均独立重建，不打包任何外部图片资源。
+ *
+ * 使用方式：
+ *   @import "./gradient-palettes.css";
+ *
+ *   .surface-textured {
+ *     background-image: var(--jielv-textured-gradient-indigo-hour);
+ *   }
+ *
+ *   .surface-japanese {
+ *     background-image: var(--jielv-japanese-gradient-akane);
+ *   }
+ *
+ * 稳定公开接口：
+ *   1. 20 款纹理渐变（Textured Gradients，每款 5 档色值 + 纯渐变 + 纹理复合）：
+ *      --jielv-color-<slug>-0 .. --jielv-color-<slug>-4
+ *      --jielv-textured-base-<slug>
+ *      --jielv-textured-gradient-<slug>
+ *   2. 10 款日式风格 UI 渐变（Japanese-Inspired UI Gradients，每款 4 档色值 + 渐变）：
+ *      --jielv-color-<slug>-0 .. --jielv-color-<slug>-3
+ *      --jielv-japanese-gradient-<slug>
+ *
+ * 内部实现细节（不保证长期稳定，调用方请勿直接依赖）：
+ *   --jielv-texture-*
+ * ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+   * 内部纹理层（Internal Texture Primitives）
+   * 每个 SVG data URI 自带与原参数匹配的固有宽高，可直接与 linear-gradient
+   * 叠加在 background-image 中平铺，无需调用方额外声明 background-size。
+   * 纯 CSS 纹理使用与容器高度无关的无缝图块，不会逐像素采样底层渐变的亮度。
+   * ------------------------------------------------------------------------ */
+  --jielv-texture-hatching: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11'%3E%3Cpath d='M-2 13L13 -2M-2 2L2 -2M9 13L13 9' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='2.4'/%3E%3Cpath d='M-2 7.5L7.5 -2M3.5 13L13 3.5' stroke='%23101428' stroke-opacity='0.14' stroke-width='1.1'/%3E%3C/svg%3E");
+  --jielv-texture-flow-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 6C20 3.5 40 8.5 60 6C80 3.5 100 8.5 120 6M0 18C22 20.5 42 15.5 60 18C78 20.5 98 15.5 120 18' fill='none' stroke='%23fff8ee' stroke-opacity='0.22' stroke-width='1.35'/%3E%3C/svg%3E");
+  --jielv-texture-film-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='fg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23fg)' opacity='0.22'/%3E%3C/svg%3E");
+  --jielv-texture-digits: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='11' fill='%23ffffff' fill-opacity='0.26' text-anchor='middle'%3E%3Ctext x='8' y='12'%3E2%3C/text%3E%3Ctext x='24' y='12'%3E9%3C/text%3E%3Ctext x='40' y='12'%3E4%3C/text%3E%3Ctext x='56' y='12'%3E7%3C/text%3E%3Ctext x='8' y='28'%3E5%3C/text%3E%3Ctext x='24' y='28'%3E1%3C/text%3E%3Ctext x='40' y='28'%3E8%3C/text%3E%3Ctext x='56' y='28'%3E3%3C/text%3E%3Ctext x='8' y='44'%3E6%3C/text%3E%3Ctext x='24' y='44'%3E4%3C/text%3E%3Ctext x='40' y='44'%3E2%3C/text%3E%3Ctext x='56' y='44'%3E9%3C/text%3E%3Ctext x='8' y='60'%3E0%3C/text%3E%3Ctext x='24' y='60'%3E8%3C/text%3E%3Ctext x='40' y='60'%3E5%3C/text%3E%3Ctext x='56' y='60'%3E6%3C/text%3E%3C/g%3E%3C/svg%3E");
+  --jielv-texture-ring-halftone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 13 13'%3E%3Ccircle cx='6.5' cy='6.5' r='3.5' fill='none' stroke='%23ffffff' stroke-opacity='0.26' stroke-width='1.35'/%3E%3C/svg%3E");
+  --jielv-texture-engraving: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M-2 20L20 -2M-2 11L11 -2M7 20L20 7' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='1.5'/%3E%3Cpath d='M-2 15.5L15.5 -2M2.5 20L20 2.5' stroke='%23080e0a' stroke-opacity='0.22' stroke-width='1.1'/%3E%3Cpath d='M0 0L18 18M9 -9L27 9M-9 9L9 27' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='0.9' stroke-dasharray='3 3'/%3E%3C/svg%3E");
+  --jielv-texture-triangle-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpolygon points='5,3 9,10 1,10' fill='%232e3814' fill-opacity='0.18'/%3E%3Cpolygon points='14,15 10,8 18,8' fill='%23ffffff' fill-opacity='0.22'/%3E%3C/svg%3E");
+  --jielv-texture-led-matrix: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 13 13'%3E%3Ccircle cx='6.5' cy='6.5' r='3.6' fill='%23ffffff' fill-opacity='0.24'/%3E%3Ccircle cx='6.5' cy='6.5' r='4.7' fill='none' stroke='%2306100a' stroke-opacity='0.16' stroke-width='1'/%3E%3C/svg%3E");
+  --jielv-texture-hex-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='45' viewBox='0 0 26 45'%3E%3Cg fill='%23ffffff' fill-opacity='0.24'%3E%3Ccircle cx='6.5' cy='5.625' r='4.2'/%3E%3Ccircle cx='19.5' cy='5.625' r='4.2'/%3E%3Ccircle cx='0' cy='16.875' r='4.2'/%3E%3Ccircle cx='13' cy='16.875' r='4.2'/%3E%3Ccircle cx='26' cy='16.875' r='4.2'/%3E%3Ccircle cx='6.5' cy='28.125' r='4.2'/%3E%3Ccircle cx='19.5' cy='28.125' r='4.2'/%3E%3Ccircle cx='0' cy='39.375' r='4.2'/%3E%3Ccircle cx='13' cy='39.375' r='4.2'/%3E%3Ccircle cx='26' cy='39.375' r='4.2'/%3E%3C/g%3E%3C/svg%3E");
+  --jielv-texture-fluted-glass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='4' viewBox='0 0 14 4'%3E%3Cdefs%3E%3ClinearGradient id='fl' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2306100b' stop-opacity='0.3'/%3E%3Cstop offset='24%25' stop-color='%23ffffff' stop-opacity='0.22'/%3E%3Cstop offset='56%25' stop-color='%23ffffff' stop-opacity='0.03'/%3E%3Cstop offset='100%25' stop-color='%2306100b' stop-opacity='0.26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='14' height='4' fill='url(%23fl)'/%3E%3C/svg%3E");
+  --jielv-texture-wave-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14' viewBox='0 0 56 14'%3E%3Cpath d='M0 7Q14 2.5 28 7T56 7' fill='none' stroke='%23ffffff' stroke-opacity='0.26' stroke-width='1.35'/%3E%3C/svg%3E");
+  --jielv-texture-contour-bands: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='110' viewBox='0 0 220 110'%3E%3Cpath d='M0 32C55 32 55 18 110 18C165 18 165 32 220 32L220 76C165 76 165 90 110 90C55 90 55 76 0 76Z' fill='%23ffffff' fill-opacity='0.07'/%3E%3Cpath d='M0 32C55 32 55 18 110 18C165 18 165 32 220 32' fill='none' stroke='%23ffffff' stroke-opacity='0.34' stroke-width='1.15'/%3E%3Cpath d='M0 76C55 76 55 90 110 90C165 90 165 76 220 76' fill='none' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='1'/%3E%3C/svg%3E");
+  --jielv-texture-ascii: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='48' viewBox='0 0 72 48' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='10' text-anchor='middle'%3E%3Cg fill='%23ffffff' fill-opacity='.26'%3E%3Ctext x='6 42 66' y='9'%3E.@+%3C/text%3E%3Ctext x='20 44 56' y='21'%3E-%25=%3C/text%3E%3Ctext x='5 29 53' y='33'%3E*:%23%3C/text%3E%3Ctext x='19 31 67' y='45'%3E.-%25%3C/text%3E%3C/g%3E%3Cg fill='%231e2430' fill-opacity='.28'%3E%3Ctext x='18 30 54' y='9'%3E%23:-%3C/text%3E%3Ctext x='8 32 68' y='21'%3E+*%25%3C/text%3E%3Ctext x='17 41 65' y='33'%3E@=.%3C/text%3E%3Ctext x='7 43 55' y='45'%3E=%23:%3C/text%3E%3C/g%3E%3C/svg%3E");
+  --jielv-texture-braille: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='%23fff8ee' fill-opacity='0.34'%3E%3Ccircle cx='3.5' cy='3.5' r='1.45'/%3E%3Ccircle cx='10.5' cy='3.5' r='1.45'/%3E%3Ccircle cx='3.5' cy='10.5' r='1.45'/%3E%3Ccircle cx='10.5' cy='17.5' r='1.45'/%3E%3Ccircle cx='17.5' cy='3.5' r='1.45'/%3E%3Ccircle cx='24.5' cy='10.5' r='1.45'/%3E%3Ccircle cx='17.5' cy='17.5' r='1.45'/%3E%3Ccircle cx='24.5' cy='24.5' r='1.45'/%3E%3C/g%3E%3Cg fill='%23fff8ee' fill-opacity='0.14'%3E%3Ccircle cx='10.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='3.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='3.5' cy='24.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='24.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='24.5' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+  --jielv-texture-mezzotint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cfilter id='mz'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.26' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.65'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23mz)' opacity='0.28'/%3E%3C/svg%3E");
+  --jielv-texture-diamond-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 13 13'%3E%3Cpolygon points='6.5,2.3 10.7,6.5 6.5,10.7 2.3,6.5' fill='%23fff3e0' fill-opacity='0.24'/%3E%3C/svg%3E");
+  --jielv-texture-bayer-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M0 0h4v4h-4ZM10 0h4v4h-4ZM20 0h4v4h-4ZM30 0h4v4h-4ZM5 5h4v4h-4ZM0 10h4v4h-4ZM10 10h4v4h-4ZM20 10h4v4h-4ZM30 10h4v4h-4ZM0 20h4v4h-4ZM10 20h4v4h-4ZM20 20h4v4h-4ZM30 20h4v4h-4ZM25 25h4v4h-4ZM0 30h4v4h-4ZM10 30h4v4h-4ZM20 30h4v4h-4ZM30 30h4v4h-4Z' fill='%23ffffff' fill-opacity='.20'/%3E%3Cpath d='M0 5h4v4h-4ZM10 5h4v4h-4ZM20 5h4v4h-4ZM30 5h4v4h-4ZM25 10h4v4h-4ZM0 15h4v4h-4ZM10 15h4v4h-4ZM20 15h4v4h-4ZM30 15h4v4h-4ZM0 25h4v4h-4ZM10 25h4v4h-4ZM20 25h4v4h-4ZM30 25h4v4h-4ZM5 30h4v4h-4ZM0 35h4v4h-4ZM10 35h4v4h-4ZM20 35h4v4h-4ZM30 35h4v4h-4Z' fill='%235a1d10' fill-opacity='.18'/%3E%3C/svg%3E");
+  --jielv-texture-pixel-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect x='0' y='0' width='9' height='9' fill='%23ffffff' fill-opacity='0.14'/%3E%3Crect x='10' y='0' width='9' height='9' fill='%2318080e' fill-opacity='0.1'/%3E%3Crect x='20' y='0' width='9' height='9' fill='%23ffffff' fill-opacity='0.08'/%3E%3Crect x='30' y='0' width='9' height='9' fill='%2318080e' fill-opacity='0.16'/%3E%3Crect x='0' y='10' width='9' height='9' fill='%2318080e' fill-opacity='0.14'/%3E%3Crect x='10' y='10' width='9' height='9' fill='%23ffffff' fill-opacity='0.16'/%3E%3Crect x='20' y='10' width='9' height='9' fill='%2318080e' fill-opacity='0.08'/%3E%3Crect x='30' y='10' width='9' height='9' fill='%23ffffff' fill-opacity='0.12'/%3E%3Crect x='0' y='20' width='9' height='9' fill='%23ffffff' fill-opacity='0.09'/%3E%3Crect x='10' y='20' width='9' height='9' fill='%2318080e' fill-opacity='0.15'/%3E%3Crect x='20' y='20' width='9' height='9' fill='%23ffffff' fill-opacity='0.15'/%3E%3Crect x='30' y='20' width='9' height='9' fill='%2318080e' fill-opacity='0.09'/%3E%3Crect x='0' y='30' width='9' height='9' fill='%2318080e' fill-opacity='0.12'/%3E%3Crect x='10' y='30' width='9' height='9' fill='%23ffffff' fill-opacity='0.1'/%3E%3Crect x='20' y='30' width='9' height='9' fill='%2318080e' fill-opacity='0.16'/%3E%3Crect x='30' y='30' width='9' height='9' fill='%23ffffff' fill-opacity='0.13'/%3E%3Cpath d='M9.5 0V40M19.5 0V40M29.5 0V40M39.5 0V40M0 9.5H40M0 19.5H40M0 29.5H40M0 39.5H40' stroke='%23160a10' stroke-opacity='0.18' stroke-width='1'/%3E%3C/svg%3E");
+  --jielv-texture-crt-scanlines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Crect x='1' y='1' width='4.2' height='14' rx='1.5' fill='%23ff5a52' fill-opacity='0.22'/%3E%3Crect x='6.9' y='1' width='4.2' height='14' rx='1.5' fill='%2388d670' fill-opacity='0.18'/%3E%3Crect x='12.8' y='1' width='4.2' height='14' rx='1.5' fill='%236c8cff' fill-opacity='0.2'/%3E%3Crect x='0' y='15.5' width='18' height='2.5' fill='%230c0914' fill-opacity='0.3'/%3E%3C/svg%3E");
+  --jielv-texture-halftone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='5' cy='5' r='3.1' fill='%231e0608' fill-opacity='0.24'/%3E%3Ccircle cx='15' cy='15' r='3.1' fill='%231e0608' fill-opacity='0.24'/%3E%3C/svg%3E");
+
+  /* ========================================================================
+   * Collection 1: 20 款纹理渐变 (Textured Gradients)
+   * 参考来源：https://x.com/heydamir/status/2127852614994075657
+   * 每款提供 5 档色值（0% / 25% / 50% / 75% / 100%）、纯渐变与复合纹理渐变。
+   * ======================================================================== */
+
+  /* 01/20 Indigo hour · hatching (period 11 px) */
+  --jielv-color-indigo-hour-0: #23284f;
+  --jielv-color-indigo-hour-1: #403d6e;
+  --jielv-color-indigo-hour-2: #826897;
+  --jielv-color-indigo-hour-3: #dba29e;
+  --jielv-color-indigo-hour-4: #f4c99e;
+  --jielv-textured-base-indigo-hour: linear-gradient(
+    180deg,
+    var(--jielv-color-indigo-hour-0) 0%,
+    var(--jielv-color-indigo-hour-1) 25%,
+    var(--jielv-color-indigo-hour-2) 50%,
+    var(--jielv-color-indigo-hour-3) 75%,
+    var(--jielv-color-indigo-hour-4) 100%
+  );
+  --jielv-textured-gradient-indigo-hour:
+    var(--jielv-texture-hatching),
+    var(--jielv-textured-base-indigo-hour);
+
+  /* 02/20 Cedar smoke · flow lines (spacing 12 px) */
+  --jielv-color-cedar-smoke-0: #1e1a17;
+  --jielv-color-cedar-smoke-1: #3a312a;
+  --jielv-color-cedar-smoke-2: #685b50;
+  --jielv-color-cedar-smoke-3: #a09487;
+  --jielv-color-cedar-smoke-4: #cfc6ba;
+  --jielv-textured-base-cedar-smoke: linear-gradient(
+    180deg,
+    var(--jielv-color-cedar-smoke-0) 0%,
+    var(--jielv-color-cedar-smoke-1) 25%,
+    var(--jielv-color-cedar-smoke-2) 50%,
+    var(--jielv-color-cedar-smoke-3) 75%,
+    var(--jielv-color-cedar-smoke-4) 100%
+  );
+  --jielv-textured-gradient-cedar-smoke:
+    var(--jielv-texture-flow-lines),
+    var(--jielv-textured-base-cedar-smoke);
+
+  /* 03/20 Moon haze · film grain (amount 5% lightness) */
+  --jielv-color-moon-haze-0: #3a404e;
+  --jielv-color-moon-haze-1: #a19d98;
+  --jielv-color-moon-haze-2: #e2d8c7;
+  --jielv-color-moon-haze-3: #747883;
+  --jielv-color-moon-haze-4: #232836;
+  --jielv-textured-base-moon-haze: linear-gradient(
+    180deg,
+    var(--jielv-color-moon-haze-0) 0%,
+    var(--jielv-color-moon-haze-1) 25%,
+    var(--jielv-color-moon-haze-2) 50%,
+    var(--jielv-color-moon-haze-3) 75%,
+    var(--jielv-color-moon-haze-4) 100%
+  );
+  --jielv-textured-gradient-moon-haze:
+    var(--jielv-texture-film-grain),
+    var(--jielv-textured-base-moon-haze);
+
+  /* 04/20 Kyoto dusk · digits (cell 16 px) */
+  --jielv-color-kyoto-dusk-0: #0a1633;
+  --jielv-color-kyoto-dusk-1: #1e3d6e;
+  --jielv-color-kyoto-dusk-2: #8294a8;
+  --jielv-color-kyoto-dusk-3: #ebae7e;
+  --jielv-color-kyoto-dusk-4: #e66c27;
+  --jielv-textured-base-kyoto-dusk: linear-gradient(
+    180deg,
+    var(--jielv-color-kyoto-dusk-0) 0%,
+    var(--jielv-color-kyoto-dusk-1) 25%,
+    var(--jielv-color-kyoto-dusk-2) 50%,
+    var(--jielv-color-kyoto-dusk-3) 75%,
+    var(--jielv-color-kyoto-dusk-4) 100%
+  );
+  --jielv-textured-gradient-kyoto-dusk:
+    var(--jielv-texture-digits),
+    var(--jielv-textured-base-kyoto-dusk);
+
+  /* 05/20 Harbor dawn · ring halftone (cell 13 px) */
+  --jielv-color-harbor-dawn-0: #0f1a30;
+  --jielv-color-harbor-dawn-1: #263953;
+  --jielv-color-harbor-dawn-2: #62687c;
+  --jielv-color-harbor-dawn-3: #b28887;
+  --jielv-color-harbor-dawn-4: #d9ab9e;
+  --jielv-textured-base-harbor-dawn: linear-gradient(
+    180deg,
+    var(--jielv-color-harbor-dawn-0) 0%,
+    var(--jielv-color-harbor-dawn-1) 25%,
+    var(--jielv-color-harbor-dawn-2) 50%,
+    var(--jielv-color-harbor-dawn-3) 75%,
+    var(--jielv-color-harbor-dawn-4) 100%
+  );
+  --jielv-textured-gradient-harbor-dawn:
+    var(--jielv-texture-ring-halftone),
+    var(--jielv-textured-base-harbor-dawn);
+
+  /* 06/20 Moss light · engraving (layers 3 at 9 px) */
+  --jielv-color-moss-light-0: #dfe3d3;
+  --jielv-color-moss-light-1: #a6b79c;
+  --jielv-color-moss-light-2: #5d765d;
+  --jielv-color-moss-light-3: #223225;
+  --jielv-color-moss-light-4: #090d0a;
+  --jielv-textured-base-moss-light: linear-gradient(
+    180deg,
+    var(--jielv-color-moss-light-0) 0%,
+    var(--jielv-color-moss-light-1) 25%,
+    var(--jielv-color-moss-light-2) 50%,
+    var(--jielv-color-moss-light-3) 75%,
+    var(--jielv-color-moss-light-4) 100%
+  );
+  --jielv-textured-gradient-moss-light:
+    var(--jielv-texture-engraving),
+    var(--jielv-textured-base-moss-light);
+
+  /* 07/20 Yuzu grove · triangle dots (cell 18 px) */
+  --jielv-color-yuzu-grove-0: #f3efd2;
+  --jielv-color-yuzu-grove-1: #e9dea1;
+  --jielv-color-yuzu-grove-2: #cfc770;
+  --jielv-color-yuzu-grove-3: #99a454;
+  --jielv-color-yuzu-grove-4: #5b6e3b;
+  --jielv-textured-base-yuzu-grove: linear-gradient(
+    180deg,
+    var(--jielv-color-yuzu-grove-0) 0%,
+    var(--jielv-color-yuzu-grove-1) 25%,
+    var(--jielv-color-yuzu-grove-2) 50%,
+    var(--jielv-color-yuzu-grove-3) 75%,
+    var(--jielv-color-yuzu-grove-4) 100%
+  );
+  --jielv-textured-gradient-yuzu-grove:
+    var(--jielv-texture-triangle-dots),
+    var(--jielv-textured-base-yuzu-grove);
+
+  /* 08/20 Aurora field · LED matrix (pitch 13 px) */
+  --jielv-color-aurora-field-0: #8aaedb;
+  --jielv-color-aurora-field-1: #9bc79f;
+  --jielv-color-aurora-field-2: #487f48;
+  --jielv-color-aurora-field-3: #0f271a;
+  --jielv-color-aurora-field-4: #050807;
+  --jielv-textured-base-aurora-field: linear-gradient(
+    180deg,
+    var(--jielv-color-aurora-field-0) 0%,
+    var(--jielv-color-aurora-field-1) 25%,
+    var(--jielv-color-aurora-field-2) 50%,
+    var(--jielv-color-aurora-field-3) 75%,
+    var(--jielv-color-aurora-field-4) 100%
+  );
+  --jielv-textured-gradient-aurora-field:
+    var(--jielv-texture-led-matrix),
+    var(--jielv-textured-base-aurora-field);
+
+  /* 09/20 Sage horizon · hex dots (pitch 13 px) */
+  --jielv-color-sage-horizon-0: #0e1a31;
+  --jielv-color-sage-horizon-1: #2b4872;
+  --jielv-color-sage-horizon-2: #7c9fc4;
+  --jielv-color-sage-horizon-3: #9dbb87;
+  --jielv-color-sage-horizon-4: #6f9658;
+  --jielv-textured-base-sage-horizon: linear-gradient(
+    180deg,
+    var(--jielv-color-sage-horizon-0) 0%,
+    var(--jielv-color-sage-horizon-1) 25%,
+    var(--jielv-color-sage-horizon-2) 50%,
+    var(--jielv-color-sage-horizon-3) 75%,
+    var(--jielv-color-sage-horizon-4) 100%
+  );
+  --jielv-textured-gradient-sage-horizon:
+    var(--jielv-texture-hex-dots),
+    var(--jielv-textured-base-sage-horizon);
+
+  /* 10/20 Kelp forest · fluted glass (rib 14 px) */
+  --jielv-color-kelp-forest-0: #08130f;
+  --jielv-color-kelp-forest-1: #15332f;
+  --jielv-color-kelp-forest-2: #51664d;
+  --jielv-color-kelp-forest-3: #a5a36e;
+  --jielv-color-kelp-forest-4: #e3d7a4;
+  --jielv-textured-base-kelp-forest: linear-gradient(
+    180deg,
+    var(--jielv-color-kelp-forest-0) 0%,
+    var(--jielv-color-kelp-forest-1) 25%,
+    var(--jielv-color-kelp-forest-2) 50%,
+    var(--jielv-color-kelp-forest-3) 75%,
+    var(--jielv-color-kelp-forest-4) 100%
+  );
+  --jielv-textured-gradient-kelp-forest:
+    var(--jielv-texture-fluted-glass),
+    var(--jielv-textured-base-kelp-forest);
+
+  /* 11/20 Low tide · wave lines (pitch 14 px) */
+  --jielv-color-low-tide-0: #c8d5c7;
+  --jielv-color-low-tide-1: #86b1ac;
+  --jielv-color-low-tide-2: #3e767e;
+  --jielv-color-low-tide-3: #173c4a;
+  --jielv-color-low-tide-4: #0a1a24;
+  --jielv-textured-base-low-tide: linear-gradient(
+    180deg,
+    var(--jielv-color-low-tide-0) 0%,
+    var(--jielv-color-low-tide-1) 25%,
+    var(--jielv-color-low-tide-2) 50%,
+    var(--jielv-color-low-tide-3) 75%,
+    var(--jielv-color-low-tide-4) 100%
+  );
+  --jielv-textured-gradient-low-tide:
+    var(--jielv-texture-wave-lines),
+    var(--jielv-textured-base-low-tide);
+
+  /* 12/20 Fuji morning · contour bands (band 5.5% lightness) */
+  --jielv-color-fuji-morning-0: #f4eae2;
+  --jielv-color-fuji-morning-1: #ecc8b8;
+  --jielv-color-fuji-morning-2: #c0b7be;
+  --jielv-color-fuji-morning-3: #7989a7;
+  --jielv-color-fuji-morning-4: #3e5079;
+  --jielv-textured-base-fuji-morning: linear-gradient(
+    180deg,
+    var(--jielv-color-fuji-morning-0) 0%,
+    var(--jielv-color-fuji-morning-1) 25%,
+    var(--jielv-color-fuji-morning-2) 50%,
+    var(--jielv-color-fuji-morning-3) 75%,
+    var(--jielv-color-fuji-morning-4) 100%
+  );
+  --jielv-textured-gradient-fuji-morning:
+    var(--jielv-texture-contour-bands),
+    var(--jielv-textured-base-fuji-morning);
+
+  /* 13/20 Snow country · ascii (ramp .:-=+*#%@) */
+  --jielv-color-snow-country-0: #d6dadf;
+  --jielv-color-snow-country-1: #c7cdd4;
+  --jielv-color-snow-country-2: #9ba2ac;
+  --jielv-color-snow-country-3: #59606b;
+  --jielv-color-snow-country-4: #252a32;
+  --jielv-textured-base-snow-country: linear-gradient(
+    180deg,
+    var(--jielv-color-snow-country-0) 0%,
+    var(--jielv-color-snow-country-1) 25%,
+    var(--jielv-color-snow-country-2) 50%,
+    var(--jielv-color-snow-country-3) 75%,
+    var(--jielv-color-snow-country-4) 100%
+  );
+  --jielv-textured-gradient-snow-country:
+    var(--jielv-texture-ascii),
+    var(--jielv-textured-base-snow-country);
+
+  /* 14/20 Lantern dusk · braille (dot pitch 7 px) */
+  --jielv-color-lantern-dusk-0: #28344f;
+  --jielv-color-lantern-dusk-1: #65637a;
+  --jielv-color-lantern-dusk-2: #c1ac9a;
+  --jielv-color-lantern-dusk-3: #bda6a3;
+  --jielv-color-lantern-dusk-4: #8e939e;
+  --jielv-textured-base-lantern-dusk: linear-gradient(
+    180deg,
+    var(--jielv-color-lantern-dusk-0) 0%,
+    var(--jielv-color-lantern-dusk-1) 25%,
+    var(--jielv-color-lantern-dusk-2) 50%,
+    var(--jielv-color-lantern-dusk-3) 75%,
+    var(--jielv-color-lantern-dusk-4) 100%
+  );
+  --jielv-textured-gradient-lantern-dusk:
+    var(--jielv-texture-braille),
+    var(--jielv-textured-base-lantern-dusk);
+
+  /* 15/20 Tottori dunes · mezzotint (grain 4 px) */
+  --jielv-color-tottori-dunes-0: #1a2b4a;
+  --jielv-color-tottori-dunes-1: #476285;
+  --jielv-color-tottori-dunes-2: #b2b4af;
+  --jielv-color-tottori-dunes-3: #cca371;
+  --jielv-color-tottori-dunes-4: #a9733f;
+  --jielv-textured-base-tottori-dunes: linear-gradient(
+    180deg,
+    var(--jielv-color-tottori-dunes-0) 0%,
+    var(--jielv-color-tottori-dunes-1) 25%,
+    var(--jielv-color-tottori-dunes-2) 50%,
+    var(--jielv-color-tottori-dunes-3) 75%,
+    var(--jielv-color-tottori-dunes-4) 100%
+  );
+  --jielv-textured-gradient-tottori-dunes:
+    var(--jielv-texture-mezzotint),
+    var(--jielv-textured-base-tottori-dunes);
+
+  /* 16/20 Autumn ridge · diamond dots (cell 13 px) */
+  --jielv-color-autumn-ridge-0: #24160f;
+  --jielv-color-autumn-ridge-1: #5d2e1c;
+  --jielv-color-autumn-ridge-2: #a45631;
+  --jielv-color-autumn-ridge-3: #d38d5c;
+  --jielv-color-autumn-ridge-4: #eac08c;
+  --jielv-textured-base-autumn-ridge: linear-gradient(
+    180deg,
+    var(--jielv-color-autumn-ridge-0) 0%,
+    var(--jielv-color-autumn-ridge-1) 25%,
+    var(--jielv-color-autumn-ridge-2) 50%,
+    var(--jielv-color-autumn-ridge-3) 75%,
+    var(--jielv-color-autumn-ridge-4) 100%
+  );
+  --jielv-textured-gradient-autumn-ridge:
+    var(--jielv-texture-diamond-dots),
+    var(--jielv-textured-base-autumn-ridge);
+
+  /* 17/20 Persimmon haze · Bayer dither (matrix 8x8 at 5 px) */
+  --jielv-color-persimmon-haze-0: #c4ccd3;
+  --jielv-color-persimmon-haze-1: #d3beb8;
+  --jielv-color-persimmon-haze-2: #e0a68f;
+  --jielv-color-persimmon-haze-3: #e28058;
+  --jielv-color-persimmon-haze-4: #d45530;
+  --jielv-textured-base-persimmon-haze: linear-gradient(
+    180deg,
+    var(--jielv-color-persimmon-haze-0) 0%,
+    var(--jielv-color-persimmon-haze-1) 25%,
+    var(--jielv-color-persimmon-haze-2) 50%,
+    var(--jielv-color-persimmon-haze-3) 75%,
+    var(--jielv-color-persimmon-haze-4) 100%
+  );
+  --jielv-textured-gradient-persimmon-haze:
+    var(--jielv-texture-bayer-dither),
+    var(--jielv-textured-base-persimmon-haze);
+
+  /* 18/20 Plum ember · pixel dither (cell 10 px) */
+  --jielv-color-plum-ember-0: #2a0e16;
+  --jielv-color-plum-ember-1: #8f302b;
+  --jielv-color-plum-ember-2: #bb866c;
+  --jielv-color-plum-ember-3: #8cbbc4;
+  --jielv-color-plum-ember-4: #d8d3dc;
+  --jielv-textured-base-plum-ember: linear-gradient(
+    180deg,
+    var(--jielv-color-plum-ember-0) 0%,
+    var(--jielv-color-plum-ember-1) 25%,
+    var(--jielv-color-plum-ember-2) 50%,
+    var(--jielv-color-plum-ember-3) 75%,
+    var(--jielv-color-plum-ember-4) 100%
+  );
+  --jielv-textured-gradient-plum-ember:
+    var(--jielv-texture-pixel-dither),
+    var(--jielv-textured-base-plum-ember);
+
+  /* 19/20 Shrine gate · CRT scanlines (triad 18 px) */
+  --jielv-color-shrine-gate-0: #10121e;
+  --jielv-color-shrine-gate-1: #2d1827;
+  --jielv-color-shrine-gate-2: #7c2d32;
+  --jielv-color-shrine-gate-3: #c57b71;
+  --jielv-color-shrine-gate-4: #e2d3ce;
+  --jielv-textured-base-shrine-gate: linear-gradient(
+    180deg,
+    var(--jielv-color-shrine-gate-0) 0%,
+    var(--jielv-color-shrine-gate-1) 25%,
+    var(--jielv-color-shrine-gate-2) 50%,
+    var(--jielv-color-shrine-gate-3) 75%,
+    var(--jielv-color-shrine-gate-4) 100%
+  );
+  --jielv-textured-gradient-shrine-gate:
+    var(--jielv-texture-crt-scanlines),
+    var(--jielv-textured-base-shrine-gate);
+
+  /* 20/20 Red horizon · halftone (screen 14 px at 45deg) */
+  --jielv-color-red-horizon-0: #0c0b0c;
+  --jielv-color-red-horizon-1: #7a2621;
+  --jielv-color-red-horizon-2: #d7585e;
+  --jielv-color-red-horizon-3: #eeb0bd;
+  --jielv-color-red-horizon-4: #c2c6cd;
+  --jielv-textured-base-red-horizon: linear-gradient(
+    180deg,
+    var(--jielv-color-red-horizon-0) 0%,
+    var(--jielv-color-red-horizon-1) 25%,
+    var(--jielv-color-red-horizon-2) 50%,
+    var(--jielv-color-red-horizon-3) 75%,
+    var(--jielv-color-red-horizon-4) 100%
+  );
+  --jielv-textured-gradient-red-horizon:
+    var(--jielv-texture-halftone),
+    var(--jielv-textured-base-red-horizon);
+
+  /* ========================================================================
+   * Collection 2: 10 款日式风格 UI 渐变色 (Japanese-Inspired UI Gradients)
+   * 参考来源：https://x.com/rubenhume/status/2127897375889076346
+   * 每款提供 4 档色值与非均匀停靠点的平滑 UI 渐变。
+   * ======================================================================== */
+
+  /* 01/10 Akane · 茜 (Madder root) */
+  --jielv-color-akane-0: #dcd7d8;
+  --jielv-color-akane-1: #f44f62;
+  --jielv-color-akane-2: #382442;
+  --jielv-color-akane-3: #111327;
+  --jielv-japanese-gradient-akane: linear-gradient(
+    180deg,
+    var(--jielv-color-akane-0) 0%,
+    var(--jielv-color-akane-1) 42%,
+    var(--jielv-color-akane-2) 63%,
+    var(--jielv-color-akane-3) 100%
+  );
+
+  /* 02/10 Seiji · 青磁 (Celadon glaze) */
+  --jielv-color-seiji-0: #153e3b;
+  --jielv-color-seiji-1: #4f897a;
+  --jielv-color-seiji-2: #a4c9b0;
+  --jielv-color-seiji-3: #e7e9cf;
+  --jielv-japanese-gradient-seiji: linear-gradient(
+    180deg,
+    var(--jielv-color-seiji-0) 0%,
+    var(--jielv-color-seiji-1) 37%,
+    var(--jielv-color-seiji-2) 68%,
+    var(--jielv-color-seiji-3) 100%
+  );
+
+  /* 03/10 Kohaku · 琥珀 (Amber) */
+  --jielv-color-kohaku-0: #c9a080;
+  --jielv-color-kohaku-1: #f4c779;
+  --jielv-color-kohaku-2: #c47b36;
+  --jielv-color-kohaku-3: #57342c;
+  --jielv-japanese-gradient-kohaku: linear-gradient(
+    180deg,
+    var(--jielv-color-kohaku-0) 0%,
+    var(--jielv-color-kohaku-1) 25%,
+    var(--jielv-color-kohaku-2) 57%,
+    var(--jielv-color-kohaku-3) 100%
+  );
+
+  /* 04/10 Fuji · 藤 (Wisteria) */
+  --jielv-color-fuji-0: #463d62;
+  --jielv-color-fuji-1: #8a7fa9;
+  --jielv-color-fuji-2: #c5bbd4;
+  --jielv-color-fuji-3: #eedcde;
+  --jielv-japanese-gradient-fuji: linear-gradient(
+    180deg,
+    var(--jielv-color-fuji-0) 0%,
+    var(--jielv-color-fuji-1) 33%,
+    var(--jielv-color-fuji-2) 66%,
+    var(--jielv-color-fuji-3) 100%
+  );
+
+  /* 05/10 Koke · 苔 (Moss) */
+  --jielv-color-koke-0: #dde2b7;
+  --jielv-color-koke-1: #aab771;
+  --jielv-color-koke-2: #637549;
+  --jielv-color-koke-3: #283c32;
+  --jielv-japanese-gradient-koke: linear-gradient(
+    180deg,
+    var(--jielv-color-koke-0) 0%,
+    var(--jielv-color-koke-1) 30%,
+    var(--jielv-color-koke-2) 68%,
+    var(--jielv-color-koke-3) 100%
+  );
+
+  /* 06/10 Benibana · 紅花 (Safflower) */
+  --jielv-color-benibana-0: #552438;
+  --jielv-color-benibana-1: #be4155;
+  --jielv-color-benibana-2: #ee8577;
+  --jielv-color-benibana-3: #f3cfac;
+  --jielv-japanese-gradient-benibana: linear-gradient(
+    180deg,
+    var(--jielv-color-benibana-0) 0%,
+    var(--jielv-color-benibana-1) 35%,
+    var(--jielv-color-benibana-2) 59%,
+    var(--jielv-color-benibana-3) 100%
+  );
+
+  /* 07/10 Ruri · 瑠璃 (Lapis lazuli) */
+  --jielv-color-ruri-0: #19213d;
+  --jielv-color-ruri-1: #3e60bc;
+  --jielv-color-ruri-2: #87aede;
+  --jielv-color-ruri-3: #e4e8e4;
+  --jielv-japanese-gradient-ruri: linear-gradient(
+    180deg,
+    var(--jielv-color-ruri-0) 0%,
+    var(--jielv-color-ruri-1) 43%,
+    var(--jielv-color-ruri-2) 69%,
+    var(--jielv-color-ruri-3) 100%
+  );
+
+  /* 08/10 Hinoki · 檜 (Japanese cypress) */
+  --jielv-color-hinoki-0: #f1e9ce;
+  --jielv-color-hinoki-1: #d7be94;
+  --jielv-color-hinoki-2: #ab8665;
+  --jielv-color-hinoki-3: #654e40;
+  --jielv-japanese-gradient-hinoki: linear-gradient(
+    180deg,
+    var(--jielv-color-hinoki-0) 0%,
+    var(--jielv-color-hinoki-1) 32%,
+    var(--jielv-color-hinoki-2) 62%,
+    var(--jielv-color-hinoki-3) 100%
+  );
+
+  /* 09/10 Shiso · 紫蘇 (Shiso leaf) */
+  --jielv-color-shiso-0: #e5dadf;
+  --jielv-color-shiso-1: #c493ab;
+  --jielv-color-shiso-2: #8b4f72;
+  --jielv-color-shiso-3: #3f2847;
+  --jielv-japanese-gradient-shiso: linear-gradient(
+    180deg,
+    var(--jielv-color-shiso-0) 0%,
+    var(--jielv-color-shiso-1) 28%,
+    var(--jielv-color-shiso-2) 63%,
+    var(--jielv-color-shiso-3) 100%
+  );
+
+  /* 10/10 Sumi · 墨 (Soot ink) */
+  --jielv-color-sumi-0: #222525;
+  --jielv-color-sumi-1: #51595b;
+  --jielv-color-sumi-2: #a2a8a4;
+  --jielv-color-sumi-3: #e5e3d9;
+  --jielv-japanese-gradient-sumi: linear-gradient(
+    180deg,
+    var(--jielv-color-sumi-0) 0%,
+    var(--jielv-color-sumi-1) 39%,
+    var(--jielv-color-sumi-2) 71%,
+    var(--jielv-color-sumi-3) 100%
+  );
+}

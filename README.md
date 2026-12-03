@@ -317,7 +317,7 @@ jielv/
 │   └── cursor/
 │       └── jielv.mdc                         # Cursor 可选现代规则文件
 │
-├── scripts/                                  # 审计兼容入口与回归测试
+├── scripts/                                  # 回归测试与测试样例
 │
 └── skills/jielv/                             # 可独立安装的完整资源包
     ├── SKILL.md                                  # 核心执行引擎、6 步工作流与底层红线
@@ -331,8 +331,11 @@ jielv/
     │   ├── 05-page-templates-and-archetypes.md   # 六大页面骨架、数据查询架构与跨端断点
     │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据与 40+ 条高频反模式红线
     │   └── 07-design-system-audit-checklist.md   # 25 项视觉、交互、i18n 与无障碍交付硬门禁
-    ├── templates/                                # React、Vue、Angular、Svelte 参考组件
+    ├── templates/                                # React、Vue、Angular、Svelte 参考组件与独立色板模板
     │   ├── README.md                             # 模板消费端依赖与接入前提
+    │   ├── gradient-palettes/                    # 独立纯 CSS 渐变色板规范（20 款纹理渐变 + 10 款日式 UI 渐变）
+    │   │   ├── gradient-palettes.css             # 30 款渐变与色标 CSS 变量（零组件类耦合）
+    │   │   └── index.html                        # 零依赖独立静态预览模板
     │   ├── list-page-template.tsx                # 查询列表 + 批量浮条 + 抽屉轻编辑 + 确认删除
     │   ├── form-page-template.tsx                # Top-aligned 标签 + 语义分组 + 脏检查防丢失
     │   ├── detail-page-template.tsx              # DetailHeader + DescriptionGrid + Tabs + 时间线
@@ -347,7 +350,8 @@ jielv/
 ### 使用前提
 
 - **多框架页面模板（`templates/`）**：从现有 TypeScript 应用选择相应框架的组件，配置 Tailwind CSS 并安装该框架的 Lucide 图标包。各框架的文件路径与导入示例见 [`templates/README.md`](./skills/jielv/templates/README.md)。
-- **审计脚本（`scripts/`）**：仅需 Python 3，完全使用标准库，无需安装任何 `pip` 依赖。
+- **独立渐变色板模板（`templates/gradient-palettes/`）**：零依赖纯 CSS 变量规范与静态预览页，包含 20 款纹理渐变与 10 款日式风格 UI 渐变，无需框架或构建步骤即可直接引入使用。
+- **审计脚本（`skills/jielv/scripts/`）**：仅需 Python 3，完全使用标准库，无需安装任何 `pip` 依赖。
 
 ---
 

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 
-SCRIPT = Path(__file__).with_name("audit-design-rules.py").resolve()
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/jielv/scripts/audit-design-rules.py"
 
 
 class AuditCommandTests(unittest.TestCase):
