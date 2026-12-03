@@ -6,7 +6,7 @@ import { once } from "node:events";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
-import { dirname, extname, join, relative, resolve } from "node:path";
+import { extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const outputPath = process.argv[2];
@@ -186,7 +186,7 @@ async function form({ page, width, evidence, shot, dialogs }) {
   assert.equal(await radios.count(), 3);
   await shot("form");
   const geometry = evidence.geometry = {
-    radioTiles: await boxes(await radios.locator("xpath=ancestor::label[1]").all()),
+    radioTiles: await boxes([0, 1, 2].map((i) => radios.nth(i).locator("xpath=ancestor::label[1]"))),
     settlement: await boxes([amount, billing]),
   };
 
@@ -198,7 +198,9 @@ async function form({ page, width, evidence, shot, dialogs }) {
   await shot("invalid");
 
   assert.ok(await sales.isChecked(), "The initial business type must be sales");
-  await sales.focus();
+  await title.focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await sales.evaluate((element) => element === document.activeElement), true);
   await page.keyboard.press("ArrowRight");
   assert.ok(await service.isChecked() && !await sales.isChecked(), "ArrowRight must select the next radio");
   assert.equal(await service.evaluate((element) => element === document.activeElement), true);
@@ -258,11 +260,17 @@ async function detail({ page, evidence, shot }) {
     ["2026 年度服务续约框架协议", "智能装备采购合同", "工业互联网平台运维合同"],
   ];
   const steps = [[0, "overview"], [1, "audit"], [2, "contracts"], [0, "overview-restored"]];
+  await heading(page, panels[0]).waitFor();
   evidence.tabs = [];
   for (const [index, name] of steps) {
     await visibleText(page, names[index]).click();
-    await heading(page, panels[index]).waitFor();
+    const active = heading(page, panels[index]);
+    await active.waitFor();
     for (const value of content[index]) await visibleText(page, value).waitFor();
+    if (index === 2) {
+      const contracts = await active.locator("..").getByRole("listitem").allTextContents();
+      assert.deepEqual(contracts.map(normalize), content[index]);
+    }
     for (const other of panels.filter((panel) => panel !== panels[index])) {
       await heading(page, other).waitFor({ state: "hidden" });
     }
@@ -287,7 +295,9 @@ async function dashboard({ page, width, evidence, shot }) {
   evidence.metrics = metrics;
   await shot("dashboard");
 
-  const geometry = evidence.geometry = { cards: await boxes(await values.locator("xpath=../..").all()) };
+  const geometry = evidence.geometry = {
+    cards: await boxes(metrics.map((_, i) => values.nth(i).locator("xpath=../.."))),
+  };
   const chart = heading(page, "近 6 个月业务流转与营收趋势");
   await chart.waitFor();
   const months = ["5月", "6月", "7月", "8月", "9月", "10月"];
@@ -296,8 +306,8 @@ async function dashboard({ page, width, evidence, shot }) {
     const label = visibleText(page, month);
     await label.waitFor();
     return label.locator("xpath=..").locator(".rounded-t-lg").evaluate((bar) => {
-    const { x, width, height, bottom } = bar.getBoundingClientRect();
-    const style = getComputedStyle(bar);
+      const { x, width, height, bottom } = bar.getBoundingClientRect();
+      const style = getComputedStyle(bar);
       const painted = style.visibility === "visible" && style.opacity !== "0" &&
         style.backgroundColor !== "rgba(0, 0, 0, 0)";
       return { x, width, height, bottom: bottom + scrollY, painted };
@@ -324,6 +334,7 @@ async function dashboard({ page, width, evidence, shot }) {
   const pixelsPerUnit = geometry.bars[3].height / amounts[3];
   for (const [index, bar] of geometry.bars.entries()) {
     assert.ok(bar.painted && bar.height > 0 && bar.width > 0, `Missing visible bar for ${months[index]}`);
+    assert.ok(bar.x >= -1 && bar.x + bar.width <= width + 1, `Bar outside viewport for ${months[index]}`);
     closeTo(bar.bottom, geometry.bars[0].bottom, `Bar baseline for ${months[index]}`);
     closeTo(bar.height, amounts[index] * pixelsPerUnit, `Bar height for ${months[index]}`);
     if (index > 0) assert.ok(bar.x > geometry.bars[index - 1].x, "Months must flow left to right");
@@ -446,6 +457,7 @@ function compareWithReact(cases) {
 await mkdir(output, { recursive: true });
 const report = {
   startedAt: new Date().toISOString(),
+  node: process.version,
   runnerSha256: createHash("sha256").update(await readFile(fileURLToPath(import.meta.url))).digest("hex"),
   cases: [],
 };
@@ -454,9 +466,11 @@ let server;
 let browser;
 try {
   const { chromium } = require("playwright");
+  report.playwright = require("playwright/package.json").version;
   const fixture = await serveDist();
   server = fixture.server;
   report.distSha256 = fixture.distSha256;
+  report.inputProvenance = normalize(await readFile(join(consumer, "input-commit.txt"), "utf8"));
   browser = await chromium.launch();
   report.chromium = browser.version();
   for (const width of widths) {

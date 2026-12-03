@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  TARGET_SHA: 16c53fff35e2b1cba8311574688c58bdf4639ea6
+  TARGET_SHA: 962285cb3f7a6895853dd4e3c600ce3a41fa234e
 jobs:
   regression:
     runs-on: ubuntu-24.04
