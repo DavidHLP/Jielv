@@ -1,25 +1,25 @@
 # 贡献指南
 
-欢迎贡献 B 端设计规范、组件选型判据、页面模板、审计规则与安装文档。请围绕一个明确的问题提交改动，并提供可核查的验证结果。
+欢迎贡献 Jielv（界律）的 B 端设计规范、组件选型判据、页面模板、审计规则与安装文档。请围绕一个明确的问题提交改动，并提供可核查的验证结果。
 
-本项目是 AI Skill 与设计系统参考资产，不是独立前端应用或可安装的组件库。贡献前先阅读 [README.md](README.md) 和 [SKILL.md](skills/b-end-design-system/SKILL.md)，了解规则如何被客户端读取、如何影响生成结果。
+本项目是 AI Skill 与设计系统参考资产，不是独立前端应用或可安装的组件库。贡献前先阅读 [README.md](README.md) 和 [SKILL.md](skills/jielv/SKILL.md)，了解规则如何被客户端读取、如何影响生成结果。安装、升级与旧版迁移见 README 的“快速开始与客户端安装”和“旧版迁移”。
 
 ## 从哪里开始
 
 | 路径 | 内容与用途 |
 | --- | --- |
-| `skills/b-end-design-system/SKILL.md` | Skill 元信息、执行流程与规范导航 |
-| `skills/b-end-design-system/references/` | 设计基础、组件、浮层、页面骨架、反模式与人工走查清单 |
-| `skills/b-end-design-system/components.manifest.json` | 机器可读的组件用途、否定判据与页面类型 |
-| `skills/b-end-design-system/templates/` | React、Vue、Angular、Svelte 的列表、表单、详情与看板参考组件 |
-| `skills/b-end-design-system/scripts/audit-design-rules.py` | 基于正则的设计规则检查脚本 |
+| `skills/jielv/SKILL.md` | Skill 元信息、执行流程与规范导航 |
+| `skills/jielv/references/` | 设计基础、组件、浮层、页面骨架、反模式与人工走查清单 |
+| `skills/jielv/components.manifest.json` | 机器可读的组件用途、否定判据与页面类型 |
+| `skills/jielv/templates/` | React、Vue、Angular、Svelte 的列表、表单、详情与看板参考组件 |
+| `skills/jielv/scripts/audit-design-rules.py` | 基于正则的设计规则检查脚本 |
 | `scripts/` | 原审计入口、审计回归和 Skill 安装检查 |
 | `docs/` | 各客户端的中文安装指南 |
 | `.cursorrules`、`.windsurfrules` | 对应客户端的精简规则入口 |
 
-技能资源在 `skills/b-end-design-system/` 内维护和打包。根目录的旧清单、参考资料和模板路径作为本地符号链接保留。GitHub 直接下载和未启用符号链接的检出请使用包内路径。仓库与安装包各带一份相同的 MIT 许可，安装检查会核对两份文件。
+技能资源在 `skills/jielv/` 内维护和打包，Skill ID 与安装目录均为 `jielv`。根目录的旧清单、参考资料和模板路径作为本地符号链接保留。GitHub 直接下载和未启用符号链接的检出请使用包内路径。仓库与安装包各带一份相同的 MIT 许可，安装检查会核对两份文件。
 
-Jielv（界律）由 [DavidHLP/jielv](https://github.com/DavidHLP/jielv) 维护，改动通过本 fork 的 PR 提交。本 fork 保留原始上游 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill) 的 MIT 版权声明。
+Jielv（界律）由 [DavidHLP/Jielv](https://github.com/DavidHLP/Jielv) 维护，改动通过本 fork 的 PR 提交。来源、原始上游链接与 MIT 版权声明见 [README 的来源与归属](README.md#来源与归属)。
 
 ## 准备本地环境
 
@@ -28,7 +28,7 @@ Jielv（界律）由 [DavidHLP/jielv](https://github.com/DavidHLP/jielv) 维护�
 在存放源码的目录中克隆本 fork：
 
 ```bash
-git clone https://github.com/DavidHLP/jielv.git jielv
+git clone https://github.com/DavidHLP/Jielv.git jielv
 cd jielv
 git remote -v
 git status --short
@@ -67,7 +67,7 @@ git switch -c docs/contributing-guide origin/main
 
 ```bash
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
-python3 -m json.tool skills/b-end-design-system/components.manifest.json >/dev/null
+python3 -m json.tool skills/jielv/components.manifest.json >/dev/null
 ```
 
 单元测试覆盖审计命令的输入、退出码、违规与读文件等边界。JSON 命令只检查语法，不验证组件契约、字段语义或清单与正文的一致性。纯文档改动通常只需核对事实、链接、示例命令与 diff；不必为文案新增测试。
@@ -78,7 +78,7 @@ python3 -m json.tool skills/b-end-design-system/components.manifest.json >/dev/n
 python3 scripts/audit-design-rules.py templates
 ```
 
-如果检出未启用符号链接，将 `templates` 替换为 `skills/b-end-design-system/templates`。也可传入实际业务源码文件或目录。脚本支持 `.tsx`、`.jsx`、`.vue`、`.html`，递归扫描不会进入符号链接目录。安装到其他项目后，使用绝对路径调用脚本。[SKILL.md 的调用方式](skills/b-end-design-system/SKILL.md#自动化校验脚本-lint-script)
+如果检出未启用符号链接，将 `templates` 替换为 `skills/jielv/templates`。也可传入实际业务源码文件或目录。脚本支持 `.tsx`、`.jsx`、`.vue`、`.html`，递归扫描不会进入符号链接目录。安装到其他项目后，使用绝对路径调用脚本。[SKILL.md 的调用方式](skills/jielv/SKILL.md#自动化校验脚本-lint-script)
 
 | 退出码 | 含义 |
 | --- | --- |
@@ -101,21 +101,22 @@ JIELV_INSTALL_REF=YOUR_COMMIT_SHA python3 -B -m unittest discover -s scripts -p 
 
 ### 模板与客户端验收
 
-选择与消费端框架匹配的模板，配置 TypeScript、Tailwind CSS 与对应的 Lucide 包，详见[模板使用前提](skills/b-end-design-system/templates/README.md)。在消费端沿用现有包管理器和构建命令，确认样式扫描包含模板位置，并验证图标、类型、示例数据替换和操作处理。
+选择与消费端框架匹配的模板，配置 TypeScript、Tailwind CSS 与对应的 Lucide 包，详见[模板使用前提](skills/jielv/templates/README.md)。在消费端沿用现有包管理器和构建命令，确认样式扫描包含模板位置，并验证图标、类型、示例数据替换和操作处理。
 
-按改动检查键盘焦点、加载防重、表单校验与离开防丢、危险操作确认，以及加载、空、错误等页面状态。结合 [人工走查清单](skills/b-end-design-system/references/07-design-system-audit-checklist.md) 验证视觉与交互；涉及界面变化时附必要截图或操作记录。
+按改动检查键盘焦点、加载防重、表单校验与离开防丢、危险操作确认，以及加载、空、错误等页面状态。结合 [人工走查清单](skills/jielv/references/07-design-system-audit-checklist.md) 验证视觉与交互；涉及界面变化时附必要截图或操作记录。
 
 安装文档或客户端规则变更应在对应客户端实际验收：资源是否完整、路径是否正确、Skill 是否被发现、引用是否被读取。仅把文件复制成功或让审计脚本通过，不能证明客户端已加载规则。记录客户端与版本；未实测的平台不要写成已支持或已通过。
 
 ## 向上游反馈共性问题
 
-本 fork 未启用 Issues。设计规范、模板或审计规则的问题若也存在于原始上游，可到[上游 Issues](https://github.com/Ludi-Herry/b-end-design-system-skill/issues)搜索开放与关闭的记录，确认没有重复后再报告。仅涉及 Jielv 品牌、fork 文档或发布流程的问题留在本 fork 的维护范围内。有可供评审的改动时，可按下一节提交 PR。
+本 fork 已启用 Issues。涉及 Jielv 品牌、fork 文档或发布流程的问题可在[本仓库 Issues](https://github.com/DavidHLP/Jielv/issues)提交。设计规范、模板或审计规则的问题若也存在于原始上游，可到[README 来源与归属](README.md#来源与归属)所列的原项目 Issues 搜索开放与关闭的记录，确认没有重复后再报告。有可供评审的改动时，可按下一节提交 PR。
 
-使用 GitHub CLI 时显式指定仓库；正文放入本地文件以保留换行：
+使用 GitHub CLI 向上游反馈时，从本 fork 查询上游仓库，并核对目标；正文放入本地文件以保留换行：
 
 ```bash
-gh issue list --repo Ludi-Herry/b-end-design-system-skill --state all
-gh issue create --repo Ludi-Herry/b-end-design-system-skill --title "简述上游共性问题" --body-file issue.md
+upstream_repo=$(gh api repos/DavidHLP/Jielv --jq .parent.full_name)
+gh issue list --repo "${upstream_repo:?}" --state all
+gh issue create --repo "${upstream_repo:?}" --title "简述上游共性问题" --body-file issue.md
 ```
 
 可复制以下清单作为 Issue 正文：
@@ -148,10 +149,10 @@ gh issue create --repo Ludi-Herry/b-end-design-system-skill --title "简述上�
 ```bash
 git diff --check
 git push -u contributor docs/contributing-guide
-gh pr create --repo DavidHLP/jielv --base main --head "${GITHUB_USER}:docs/contributing-guide" --title "docs(contributing): 补充贡献流程" --body-file pr.md
+gh pr create --repo DavidHLP/Jielv --base main --head "${GITHUB_USER}:docs/contributing-guide" --title "docs(contributing): 补充贡献流程" --body-file pr.md
 ```
 
-也可以使用[本仓库 PR 页面](https://github.com/DavidHLP/jielv/pulls)，确认目标仓库为 `DavidHLP/jielv`、目标分支为 `main`。
+也可以使用[本仓库 PR 页面](https://github.com/DavidHLP/Jielv/pulls)，确认目标仓库为 `DavidHLP/Jielv`、目标分支为 `main`。
 
 可复制以下 PR 正文，按适用范围填写；有相关 Issue 时引用，只有确实完成并希望关闭它时才使用 `Fixes #编号`：
 

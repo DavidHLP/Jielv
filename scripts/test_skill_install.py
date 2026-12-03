@@ -9,8 +9,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = "DavidHLP/jielv"
-SKILL = "b-end-design-system"
+REPOSITORY = "DavidHLP/Jielv"
+SKILL = "jielv"
 PACKAGE = ROOT / "skills" / SKILL
 INSTALL_REF = os.environ.get("JIELV_INSTALL_REF")
 AGENT_DIRS = {"codex": ".agents", "claude-code": ".claude"}
@@ -68,6 +68,7 @@ class SkillInstallTests(unittest.TestCase):
             ):
                 self.assert_nonempty_file(installed / "templates" / relative_path)
         manifest = json.loads((installed / "components.manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["name"], SKILL)
         self.assertTrue(manifest["components"])
         self.assertEqual((installed / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         clean = self.project / "clean.tsx"

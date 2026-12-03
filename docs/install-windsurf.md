@@ -1,6 +1,6 @@
 # 在 Windsurf（Cascade）中安装
 
-将完整 Skill 资源包安装到你在 Windsurf 中打开的项目。
+将 Jielv（界律）的完整 Skill 资源包安装到你在 Windsurf 中打开的项目。
 仅输入设计提示词，不会安装 Skill 或其配套资源。
 
 以下命令适用于 POSIX shell（macOS、Linux 或兼容的 Windows shell）。
@@ -12,13 +12,15 @@
 在消费项目之外、未包含 `jielv` 的目录中执行：
 
 ```sh
-git clone https://github.com/DavidHLP/jielv.git jielv
+git clone https://github.com/DavidHLP/Jielv.git jielv
 cd jielv
 pwd
 ```
 
-已有克隆时，先确认其中包含 `skills/b-end-design-system/SKILL.md`。如果缺少该文件，请检出包含资源包的版本，或使用旧版本随附的安装指南。
+已有克隆时，先确认其中包含 `skills/jielv/SKILL.md`。如果缺少该文件，请检出包含资源包的版本，或使用旧版本随附的安装指南。
 在仓库根目录运行 `pwd` 并记下**源目录**的绝对路径。你的应用仓库是**消费项目**。
+
+已有旧版安装时，请先按 [README 的旧版迁移](../README.md#旧版迁移) 备份并验证新入口后再移除旧目录。
 
 ## 2. 复制到消费项目
 
@@ -29,7 +31,7 @@ pwd
 ```sh
 (
   set -eu
-  package_dir='/absolute/path/to/jielv/skills/b-end-design-system'
+  package_dir='/absolute/path/to/jielv/skills/jielv'
   project_dir='/absolute/path/to/your-project'
   if [ ! -f "$package_dir/SKILL.md" ]; then
     printf '%s\n' "找不到技能包中的 $package_dir/SKILL.md。" \
@@ -38,7 +40,7 @@ pwd
   fi
   cd "$project_dir"
   mkdir -p .windsurf/skills
-  target_dir="$PWD/.windsurf/skills/b-end-design-system"
+  target_dir="$PWD/.windsurf/skills/jielv"
   mkdir "$target_dir"
   cp -R "$package_dir/." "$target_dir/"
 )
@@ -47,7 +49,7 @@ pwd
 安装后的目录结构：
 
 ```text
-.windsurf/skills/b-end-design-system/
+.windsurf/skills/jielv/
 ├── SKILL.md
 ├── LICENSE
 ├── components.manifest.json
@@ -64,11 +66,11 @@ pwd
 ## 3. 检查发现与调用
 
 在 Windsurf 中打开**消费项目**。进入 Cascade 的三点菜单，
-打开自定义设置中的 **Skills**，检查是否出现 `b-end-design-system`，
+打开自定义设置中的 **Skills**，检查是否出现 `jielv`，
 然后在 Cascade 中显式调用：
 
 ```text
-@b-end-design-system 使用已安装的 Skill 设计客户合同列表页。选择布局前，先读取页面模板参考规范。
+@jielv 使用已安装的 Skill 设计客户合同列表页。选择布局前，先读取页面模板参考规范。
 ```
 
 Cascade 也会自动选择相关 Skill。请确认它读取了安装目录中的
@@ -91,11 +93,11 @@ Cascade 也会自动选择相关 Skill。请确认它读取了安装目录中的
 (
   set -eu
   cd '/absolute/path/to/your-project'
-  python3 "$PWD/.windsurf/skills/b-end-design-system/scripts/audit-design-rules.py" ./src
+  python3 "$PWD/.windsurf/skills/jielv/scripts/audit-design-rules.py" ./src
 )
 ```
 
 将 `./src` 替换为待检查的代码目录或文件。审计只使用 Python 标准库，
-属于启发式检查，不能代替完整设计评审。复制页面模板时，按项目框架从已安装的 `templates/` 中选取对应文件，依赖与导入方式见[模板接入指南](../skills/b-end-design-system/templates/README.md)。
+属于启发式检查，不能代替完整设计评审。复制页面模板时，按项目框架从已安装的 `templates/` 中选取对应文件，依赖与导入方式见[模板接入指南](../skills/jielv/templates/README.md)。
 
-本指南的文件复制与脚本命令已在临时目录验证；尚未实测 Windsurf/Devin 客户端界面的加载与调用，请按上方步骤人工验收。
+本指南尚未实测 Windsurf/Devin 客户端界面的加载与调用，请按上方步骤人工验收。

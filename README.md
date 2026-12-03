@@ -17,9 +17,7 @@
 
 </div>
 
-> **Jielv（界律）** 是 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill) 的独立 fork，按 B 端业务场景重新组织品牌与使用说明。上游设计规范、模板与审计工具的版权归原作者所有，本项目依 MIT 许可继续分发。
-
-安装后的 Skill 标识仍为 `b-end-design-system`，因此客户端调用方式不变；Jielv 是项目品牌名。
+> **Jielv（界律）** 是独立维护的 B 端设计系统 Skill；来源、许可与维护信息见[来源与归属](#来源与归属)，已有旧版安装时先阅读[旧版迁移](#旧版迁移)。
 
 ---
 
@@ -59,14 +57,14 @@ flowchart LR
 
 ### 1. B 端六大经典页面骨架
 
-补齐「组件库只讲零件」与「业务页面如何组织」之间的断层，覆盖常见后台高频场景（详见 [`references/05-page-templates-and-archetypes.md`](./skills/b-end-design-system/references/05-page-templates-and-archetypes.md)）：
+补齐「组件库只讲零件」与「业务页面如何组织」之间的断层，覆盖常见后台高频场景（详见 [`references/05-page-templates-and-archetypes.md`](./skills/jielv/references/05-page-templates-and-archetypes.md)）：
 
 | 页面骨架 (`pageArchetypes`) | 核心交互与布局约束 | 参考模板 |
 | :--- | :--- | :--- |
-| **查询列表页** (`QueryTableListPage`) | 独立 `PageHeader`、筛选栏三态与慢查询防卡死、独立表格横滚容器、勾选浮出 `BulkActionBar`、抽屉轻编辑 | [React](./skills/b-end-design-system/templates/list-page-template.tsx) · [Vue](./skills/b-end-design-system/templates/vue/list-page-template.vue) · [Angular](./skills/b-end-design-system/templates/angular/list-page-template.component.ts) · [Svelte](./skills/b-end-design-system/templates/svelte/list-page-template.svelte) |
-| **分步 / 分组表单页** (`SectionedFormPage`) | Top-aligned 置顶标签、语义分组卡片、失焦即时校验、离开防丢脏检查 | [React](./skills/b-end-design-system/templates/form-page-template.tsx) · [Vue](./skills/b-end-design-system/templates/vue/form-page-template.vue) · [Angular](./skills/b-end-design-system/templates/angular/form-page-template.component.ts) · [Svelte](./skills/b-end-design-system/templates/svelte/form-page-template.svelte) |
-| **单据 / 高级详情页** (`StandardDetailPage`) | `DetailHeader`、`DescriptionGrid` 四层亲密度区隔、协同 `Tabs` 与审计时间线 | [React](./skills/b-end-design-system/templates/detail-page-template.tsx) · [Vue](./skills/b-end-design-system/templates/vue/detail-page-template.vue) · [Angular](./skills/b-end-design-system/templates/angular/detail-page-template.component.ts) · [Svelte](./skills/b-end-design-system/templates/svelte/detail-page-template.svelte) |
-| **指标工作台与看板** (`MetricDashboardWorkbench`) | 3–4 个核心 KPI 控制、统一时间口径与快捷时间胶囊、轻量趋势图、等宽数值 | [React](./skills/b-end-design-system/templates/dashboard-page-template.tsx) · [Vue](./skills/b-end-design-system/templates/vue/dashboard-page-template.vue) · [Angular](./skills/b-end-design-system/templates/angular/dashboard-page-template.component.ts) · [Svelte](./skills/b-end-design-system/templates/svelte/dashboard-page-template.svelte) |
+| **查询列表页** (`QueryTableListPage`) | 独立 `PageHeader`、筛选栏三态与慢查询防卡死、独立表格横滚容器、勾选浮出 `BulkActionBar`、抽屉轻编辑 | [React](./skills/jielv/templates/list-page-template.tsx) · [Vue](./skills/jielv/templates/vue/list-page-template.vue) · [Angular](./skills/jielv/templates/angular/list-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/list-page-template.svelte) |
+| **分步 / 分组表单页** (`SectionedFormPage`) | Top-aligned 置顶标签、语义分组卡片、失焦即时校验、离开防丢脏检查 | [React](./skills/jielv/templates/form-page-template.tsx) · [Vue](./skills/jielv/templates/vue/form-page-template.vue) · [Angular](./skills/jielv/templates/angular/form-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/form-page-template.svelte) |
+| **单据 / 高级详情页** (`StandardDetailPage`) | `DetailHeader`、`DescriptionGrid` 四层亲密度区隔、协同 `Tabs` 与审计时间线 | [React](./skills/jielv/templates/detail-page-template.tsx) · [Vue](./skills/jielv/templates/vue/detail-page-template.vue) · [Angular](./skills/jielv/templates/angular/detail-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/detail-page-template.svelte) |
+| **指标工作台与看板** (`MetricDashboardWorkbench`) | 3–4 个核心 KPI 控制、统一时间口径与快捷时间胶囊、轻量趋势图、等宽数值 | [React](./skills/jielv/templates/dashboard-page-template.tsx) · [Vue](./skills/jielv/templates/vue/dashboard-page-template.vue) · [Angular](./skills/jielv/templates/angular/dashboard-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/dashboard-page-template.svelte) |
 | **系统设置页** (`SystemSettingsPage`) | 区分自服务即时生效（`Switch`）与规则配置显式提交（`Checkbox` + 保存） | 规范见 `references/05` |
 | **异常与结果页** (`ExceptionResultPage`) | 五态全覆盖（理想 / 空 / 加载 / 错误 / 受限），403 / 404 / 500 四要素配齐 | 规范见 `references/05` |
 
@@ -74,7 +72,7 @@ flowchart LR
 
 > **“缺的从来不是‘能用什么’，而是‘不该用什么’。”**
 
-在 [`references/06-component-priority-and-anti-patterns.md`](./skills/b-end-design-system/references/06-component-priority-and-anti-patterns.md) 与 [`components.manifest.json`](./skills/b-end-design-system/components.manifest.json) 中，每类组件都绑定了严格的退出条件与替代方案：
+在 [`references/06-component-priority-and-anti-patterns.md`](./skills/jielv/references/06-component-priority-and-anti-patterns.md) 与 [`components.manifest.json`](./skills/jielv/components.manifest.json) 中，每类组件都绑定了严格的退出条件与替代方案：
 
 | 否定维度 | 典型误用（严禁） | 正确替代方案 |
 | :--- | :--- | :--- |
@@ -130,13 +128,13 @@ flowchart LR
   ```sh
   (
     set -eu
-    for skill_dir in .agents/skills/b-end-design-system .claude/skills/b-end-design-system; do
+    for skill_dir in .agents/skills/jielv .claude/skills/jielv; do
       if [ -e "$skill_dir" ] || [ -L "$skill_dir" ]; then
         printf '技能路径 %s 已存在。请参阅“更新与移除”。\n' "$skill_dir" >&2
         exit 1
       fi
     done
-    npx --yes skills@1.10.0 add DavidHLP/jielv --skill b-end-design-system \
+    npx --yes skills@1.10.0 add DavidHLP/Jielv --skill jielv \
       --agent codex claude-code --copy --yes
   )
   ```
@@ -144,37 +142,37 @@ flowchart LR
 - **`gh skill`** 是 GitHub CLI 的预览功能。使用支持该命令的版本（如 2.106.0），先通过 `gh auth status` 确认已登录。每次选择一个客户端。
 
   ```sh
-  gh skill install DavidHLP/jielv b-end-design-system --agent codex --scope project
-  gh skill install DavidHLP/jielv b-end-design-system --agent claude-code --scope project
+  gh skill install DavidHLP/Jielv jielv --agent codex --scope project
+  gh skill install DavidHLP/Jielv jielv --agent claude-code --scope project
   ```
 
 | 客户端 | 项目级路径 | 用户级默认路径 |
 | :--- | :--- | :--- |
-| Codex | `.agents/skills/b-end-design-system` | `~/.agents/skills/b-end-design-system` |
-| Claude Code | `.claude/skills/b-end-design-system` | `~/.claude/skills/b-end-design-system` |
+| Codex | `.agents/skills/jielv` | `~/.agents/skills/jielv` |
+| Claude Code | `.claude/skills/jielv` | `~/.claude/skills/jielv` |
 
-项目级安装随项目使用。需要跨项目使用时，将上方 `npx skills` 的检查路径改为表中的用户级路径，并给安装命令加 `--global`。若设置了 `CLAUDE_CONFIG_DIR`，检查其中的 `skills/b-end-design-system`。使用 `gh skill install` 时改用 `--scope user`。
+项目级安装随项目使用。需要跨项目使用时，将上方 `npx skills` 的检查路径改为表中的用户级路径，并给安装命令加 `--global`。若设置了 `CLAUDE_CONFIG_DIR`，检查其中的 `skills/jielv`。使用 `gh skill install` 时改用 `--scope user`。
 
 #### 固定版本
 
-将 `YOUR_COMMIT_SHA` 替换为包含 [`skills/b-end-design-system/`](./skills/b-end-design-system) 的公开提交 SHA。省略版本时，`npx skills` 使用默认分支，`gh skill` 优先使用最新 GitHub Release 的标签，无 Release 才使用默认分支。候选提交尚未进入这些位置时，请显式固定版本。
+将 `YOUR_COMMIT_SHA` 替换为包含 [`skills/jielv/`](./skills/jielv) 的公开提交 SHA。省略版本时，`npx skills` 使用默认分支，`gh skill` 优先使用最新 GitHub Release 的标签，无 Release 才使用默认分支。候选提交尚未进入这些位置时，请显式固定版本。
 
-使用 `npx skills` 时，将上方首次安装命令中的 `DavidHLP/jielv` 换成 `'DavidHLP/jielv#YOUR_COMMIT_SHA'`，并保留路径检查。使用 `gh skill` 时，请运行下面的命令。
+使用 `npx skills` 时，将上方首次安装命令中的 `DavidHLP/Jielv` 换成 `'DavidHLP/Jielv#YOUR_COMMIT_SHA'`，并保留路径检查。使用 `gh skill` 时，请运行下面的命令。
 
 ```sh
-gh skill install DavidHLP/jielv b-end-design-system --pin YOUR_COMMIT_SHA --agent codex --scope project
+gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scope project
 ```
 
 在 GitHub CLI 2.106.0 中，`--pin` 会持久记录固定版本。只在技能名后加 `@SHA` 可以选择本次安装的版本，后续更新仍会跟随上游。可运行 `gh skill list --agent codex --scope project --json skillName,version,pinned`，确认 `version` 为所选 SHA 且 `pinned` 为 `true`。
 
 #### 验证安装与加载
 
-打开消费项目的新会话，在 Codex 输入 `$` 搜索 `b-end-design-system`，或在 Claude Code 输入 `/b-end-design-system`。要求客户端读取安装目录中的 `references/05-page-templates-and-archetypes.md`，并为客户合同列表页选用模板。用 Python 3 可验证资源和已安装的审计脚本。下例使用 Codex 项目级路径，Claude Code 请将 `.agents` 改为 `.claude`。
+打开消费项目的新会话，在 Codex 输入 `$` 搜索 `jielv`，或在 Claude Code 输入 `/jielv`。要求客户端读取安装目录中的 `references/05-page-templates-and-archetypes.md`，并为客户合同列表页选用模板。用 Python 3 可验证资源和已安装的审计脚本。下例使用 Codex 项目级路径，Claude Code 请将 `.agents` 改为 `.claude`。
 
 ```sh
 (
   set -eu
-  skill_dir="$PWD/.agents/skills/b-end-design-system"
+  skill_dir="$PWD/.agents/skills/jielv"
   test -f "$skill_dir/SKILL.md"
   test -f "$skill_dir/references/05-page-templates-and-archetypes.md"
   test -f "$skill_dir/templates/list-page-template.tsx"
@@ -202,11 +200,20 @@ gh skill install DavidHLP/jielv b-end-design-system --pin YOUR_COMMIT_SHA --agen
 - **`npx skills`** 更新时可能替换整个同名目录，包括 Codex 和 Claude Code 各自的本地文件。升级前先备份，再执行更新。
 
   1. 将对应范围内现有的两个 Skill 目录分别复制到客户端搜索路径之外的新目录，例如 `~/jielv-backup/codex/` 和 `~/jielv-backup/claude-code/`。若其他客户端也有该 Skill，一并备份。对于符号链接，复制它指向的实际目录，并核对备份中含有本地改动和额外文件。
-  2. 跟踪默认分支时，在消费项目根目录运行 `npx --yes skills@1.10.0 update b-end-design-system --project --yes`。要更换固定 SHA，先把旧安装移出客户端搜索路径，再用新 SHA 运行上方带路径检查的安装命令。
+  2. 跟踪默认分支时，在消费项目根目录运行 `npx --yes skills@1.10.0 update jielv --project --yes`。要更换固定 SHA，先把旧安装移出客户端搜索路径，再用新 SHA 运行上方带路径检查的安装命令。
   3. 核对更新后的资源，对照备份逐项恢复自定义文件或合并本地改动。
 
-  移除项目级安装请运行 `npx --yes skills@1.10.0 remove b-end-design-system --yes`。管理用户级安装时，更新命令用 `--global` 替换 `--project`，移除命令加 `--global`。
-- **`gh skill`** 用 `gh skill update b-end-design-system --dir .agents/skills --dry-run` 查看更新，去掉 `--dry-run` 在交互终端确认。Claude Code 改用 `.claude/skills`，用户级使用上表所示目录的父路径。更新时默认跳过固定版本，可加 `--unpin` 取消固定。要换一个固定 SHA，用 `--pin` 指定新 SHA 重跑安装并确认覆盖。2.106.0 的移除方式是先运行 `gh skill list --scope project`（用户级改用 `--scope user`），再删除列表中要卸载的 `b-end-design-system` 文件夹。
+  移除项目级安装请运行 `npx --yes skills@1.10.0 remove jielv --yes`。管理用户级安装时，更新命令用 `--global` 替换 `--project`，移除命令加 `--global`。
+- **`gh skill`** 用 `gh skill update jielv --dir .agents/skills --dry-run` 查看更新，去掉 `--dry-run` 在交互终端确认。Claude Code 改用 `.claude/skills`，用户级使用上表所示目录的父路径。更新时默认跳过固定版本，可加 `--unpin` 取消固定。要换一个固定 SHA，用 `--pin` 指定新 SHA 重跑安装并确认覆盖。2.106.0 的移除方式是先运行 `gh skill list --scope project`（用户级改用 `--scope user`），再删除列表中要卸载的 `jielv` 文件夹。
+
+#### 旧版迁移
+
+首次安装请直接使用上方的安装命令。已安装 `b-end-design-system` 的用户按客户端和安装范围分别迁移：
+
+1. 将旧 Skill 的完整目录、改过的规则和额外文件备份到客户端搜索路径之外。若目录是符号链接，备份它指向的内容。
+2. 保留旧安装，按上文安装 `jielv`。如果目标已存在，先按[更新与移除](#更新与移除)检查。逐项合并自定义内容，并将项目中的调用、路径和规则引用改为新名称。
+3. 在新会话中显式调用 `jielv`，让客户端读取一份包内规范和一个模板。若使用 Cursor 的可选规则，同时验证 `.cursor/rules/jielv.mdc`。
+4. 验证成功后，使用原安装工具移除对应范围的旧条目，或将手动安装的旧目录和旧 Cursor 规则移出搜索路径，避免重复加载。独立的源码克隆可以保留。
 
 ### 支持的 AI 客户端
 
@@ -223,7 +230,7 @@ gh skill install DavidHLP/jielv b-end-design-system --pin YOUR_COMMIT_SHA --agen
 部署完成后，在客户端对话框中触发 Skill（示例为对话提示词，非 Shell 命令）：
 
 ```text
-请严格遵循 b-end-design-system 规范，为我生成一个客户合同管理列表页。
+请严格遵循 jielv 技能规范，为我生成一个客户合同管理列表页。
 ```
 
 ### 通用大模型快速引导词（无需安装客户端）
@@ -248,15 +255,15 @@ gh skill install DavidHLP/jielv b-end-design-system --pin YOUR_COMMIT_SHA --agen
 
 ## 自动化设计规则校验
 
-仓库内置零第三方依赖的 Python 3 静态审计脚本 [`scripts/audit-design-rules.py`](./skills/b-end-design-system/scripts/audit-design-rules.py)，可对 `.tsx`、`.jsx`、`.vue`、`.html` 源码进行快速合规扫描。
+仓库内置零第三方依赖的 Python 3 静态审计脚本 [`scripts/audit-design-rules.py`](./skills/jielv/scripts/audit-design-rules.py)，可对 `.tsx`、`.jsx`、`.vue`、`.html` 源码进行快速合规扫描。
 
-按 [`SKILL.md`](./skills/b-end-design-system/SKILL.md#自动化校验脚本-lint-script) 约定，使用 Skill 安装目录与目标源码的绝对路径执行：
+按 [`SKILL.md`](./skills/jielv/SKILL.md#自动化校验脚本-lint-script) 约定，使用 Skill 安装目录与目标源码的绝对路径执行：
 
 ```bash
-python3 "/absolute/path/to/b-end-design-system/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
+python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/b-end-design-system/references/07-design-system-audit-checklist.md) 的 25 项完整人工走查。
+> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 25 项完整人工走查。
 
 **退出码语义**：
 
@@ -307,11 +314,11 @@ jielv/
 │
 ├── integrations/
 │   └── cursor/
-│       └── b-end-design-system.mdc           # Cursor 可选现代规则文件
+│       └── jielv.mdc                         # Cursor 可选现代规则文件
 │
 ├── scripts/                                  # 审计兼容入口与回归测试
 │
-└── skills/b-end-design-system/               # 可独立安装的完整资源包
+└── skills/jielv/                             # 可独立安装的完整资源包
     ├── SKILL.md                                  # 核心执行引擎、6 步工作流与底层红线
     ├── LICENSE
     ├── components.manifest.json                  # 机器可读组件清单、否定判据与页面原型契约
@@ -338,14 +345,20 @@ jielv/
 
 ### 使用前提
 
-- **多框架页面模板（`templates/`）**：从现有 TypeScript 应用选择相应框架的组件，配置 Tailwind CSS 并安装该框架的 Lucide 图标包。各框架的文件路径与导入示例见 [`templates/README.md`](./skills/b-end-design-system/templates/README.md)。
+- **多框架页面模板（`templates/`）**：从现有 TypeScript 应用选择相应框架的组件，配置 Tailwind CSS 并安装该框架的 Lucide 图标包。各框架的文件路径与导入示例见 [`templates/README.md`](./skills/jielv/templates/README.md)。
 - **审计脚本（`scripts/`）**：仅需 Python 3，完全使用标准库，无需安装任何 `pip` 依赖。
 
 ---
+
+## 来源与归属
+
+Jielv（界律）是 [Ludi-Herry/b-end-design-system-skill](https://github.com/Ludi-Herry/b-end-design-system-skill) 的独立 fork，由 [DavidHLP/Jielv](https://github.com/DavidHLP/Jielv) 维护。上游设计规范、模板与审计工具的版权归原作者所有；原始版权声明保留在 [LICENSE](./LICENSE)，本项目依 [MIT License](./LICENSE) 继续分发。
+
+上游共性问题可在[原项目 Issues](https://github.com/Ludi-Herry/b-end-design-system-skill/issues)中查询。
 
 ## 贡献与开源协议
 
 欢迎提交 Issue 和 Pull Request，分享你在真实 B 端业务中总结的反模式、组件配方或审计规则！
 
 - 提交改动前请先阅读 [贡献指南 (`CONTRIBUTING.md`)](./CONTRIBUTING.md)，了解本地校验命令、跨文档规范同步与提交流程。
-- 本项目基于 [MIT License](./LICENSE) 开源，个人学习、团队规范建设与商业项目落地均可自由使用与二次定制。
+- 本项目基于 [MIT License](./LICENSE) 开源，个人学习、团队规范建设与商业项目落地均可自由使用与二次定制；来源、上游链接与版权信息见[来源与归属](#来源与归属)。

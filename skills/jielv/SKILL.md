@@ -1,8 +1,8 @@
 ---
-name: b-end-design-system
-description: "B端工业级设计系统与组件规范执行Skill。将资深UI/UX设计系统、组件选型否定判据(avoidWhen/doNot)、弹窗抽屉模态解耦、六大业务页面模板骨架、0.5px微边框与光学同心圆角转化为可执行的AI生成与审查约束。用于B端页面设计、组件搭建、代码审查与高保真原型还原。"
+name: jielv
+description: "Jielv（界律）：B端工业级设计系统与组件规范执行Skill。将资深UI/UX设计系统、组件选型否定判据(avoidWhen/doNot)、弹窗抽屉模态解耦、六大业务页面模板骨架、0.5px微边框与光学同心圆角转化为可执行的AI生成与审查约束。用于B端页面设计、组件搭建、代码审查与高保真原型还原。"
 version: 1.0.0
-tags: [design-system, ui-ux, b-end, components, rules, archetypes]
+tags: [jielv, design-system, ui-ux, b-end, components, rules, archetypes]
 ---
 
 # Jielv（界律）· B 端设计系统 AI 执行引擎
@@ -114,7 +114,7 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
 使用 Python 3 运行随包提供的审计脚本。请根据当前 `SKILL.md` 所在目录定位脚本，不要相对于业务项目的工作目录查找。将下方两个绝对路径分别替换为 Skill 安装目录和待扫描源码目录：
 
 ```bash
-python3 "/absolute/path/to/b-end-design-system/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
+python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
 支持 `.tsx`、`.jsx`、`.vue`、`.html` 文件。递归扫描目录时不进入符号链接目录；请按需单独指定其实际目录。

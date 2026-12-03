@@ -1,6 +1,6 @@
 # 在 Google Antigravity 中安装
 
-将完整 Skill 资源包安装到消费项目。仅在提示词中要求使用此设计系统，
+将 Jielv（界律）的完整 Skill 资源包安装到消费项目。仅在提示词中要求使用此设计系统，
 不会安装其指令或配套资源。以下工作区安装方式适用于 Antigravity App、CLI 和 IDE。
 
 以下命令适用于 POSIX shell（macOS、Linux 或兼容的 Windows shell）。
@@ -12,13 +12,15 @@
 在消费项目之外、未包含 `jielv` 的目录中执行：
 
 ```sh
-git clone https://github.com/DavidHLP/jielv.git jielv
+git clone https://github.com/DavidHLP/Jielv.git jielv
 cd jielv
 pwd
 ```
 
-已有克隆时，先确认其中包含 `skills/b-end-design-system/SKILL.md`。如果缺少该文件，请检出包含资源包的版本，或使用旧版本随附的安装指南。
+已有克隆时，先确认其中包含 `skills/jielv/SKILL.md`。如果缺少该文件，请检出包含资源包的版本，或使用旧版本随附的安装指南。
 在仓库根目录运行 `pwd` 并记下**源目录**的绝对路径。你的应用仓库是**消费项目**。
+
+已有旧版安装时，请先按 [README 的旧版迁移](../README.md#旧版迁移) 备份并验证新入口后再移除旧目录。
 
 ## 2. 安装到消费项目工作区
 
@@ -29,7 +31,7 @@ pwd
 ```sh
 (
   set -eu
-  package_dir='/absolute/path/to/jielv/skills/b-end-design-system'
+  package_dir='/absolute/path/to/jielv/skills/jielv'
   project_dir='/absolute/path/to/your-project'
   if [ ! -f "$package_dir/SKILL.md" ]; then
     printf '%s\n' "找不到技能包中的 $package_dir/SKILL.md。" \
@@ -38,7 +40,7 @@ pwd
   fi
   cd "$project_dir"
   mkdir -p .agents/skills
-  target_dir="$PWD/.agents/skills/b-end-design-system"
+  target_dir="$PWD/.agents/skills/jielv"
   mkdir "$target_dir"
   cp -R "$package_dir/." "$target_dir/"
 )
@@ -47,7 +49,7 @@ pwd
 安装后的目录结构：
 
 ```text
-.agents/skills/b-end-design-system/
+.agents/skills/jielv/
 ├── SKILL.md
 ├── LICENSE
 ├── components.manifest.json
@@ -63,12 +65,12 @@ pwd
 ## 3. 检查发现与调用
 
 打开**消费项目**并开始新对话。Antigravity 在对话开始时发现 Skill 名称和描述，
-并读取相关 Skill。App 可在提示面板中输入 `/b-end-design-system` 显式调用；
+并读取相关 Skill。App 可在提示面板中输入 `/jielv` 显式调用；
 CLI 也会将已发现的 Skill 暴露为斜杠命令。IDE 可在智能体侧栏的
 **Customizations** 菜单中检查已启用的 Skill，然后在对话中提及名称：
 
 ```text
-使用已安装的 b-end-design-system Skill 设计客户合同列表页。选择布局前，先读取页面模板参考规范。
+使用已安装的 jielv Skill 设计客户合同列表页。选择布局前，先读取页面模板参考规范。
 ```
 
 请确认智能体读取了安装目录中的 `SKILL.md` 和配套参考文件。
@@ -80,7 +82,7 @@ CLI 也会将已发现的 Skill 暴露为斜杠命令。IDE 可在智能体侧�
 [Antigravity 官方 Skill 文档](https://antigravity.google/docs/skills)
 默认使用 `.agents/skills/`，同时向后兼容 `.agent/skills/`。
 工作区安装请选择一个位置。全局安装时，请根据实际使用的客户端选择目录，
-将同一完整资源包复制到新建的 `b-end-design-system` 子目录中，
+将同一完整资源包复制到新建的 `jielv` 子目录中，
 并保留“目标已存在则拒绝”的保护：
 
 | 客户端 | 全局 Skill 目录 |
@@ -97,12 +99,12 @@ CLI 也会将已发现的 Skill 暴露为斜杠命令。IDE 可在智能体侧�
 (
   set -eu
   cd '/absolute/path/to/your-project'
-  python3 "$PWD/.agents/skills/b-end-design-system/scripts/audit-design-rules.py" ./src
+  python3 "$PWD/.agents/skills/jielv/scripts/audit-design-rules.py" ./src
 )
 ```
 
 将 `./src` 替换为待检查的代码目录或文件。若采用全局安装，
 请将脚本路径替换为该安装位置的绝对路径。审计只使用 Python 标准库，
-属于启发式检查，不能代替完整设计评审。复制页面模板时，按项目框架从已安装的 `templates/` 中选取对应文件，依赖与导入方式见[模板接入指南](../skills/b-end-design-system/templates/README.md)。
+属于启发式检查，不能代替完整设计评审。复制页面模板时，按项目框架从已安装的 `templates/` 中选取对应文件，依赖与导入方式见[模板接入指南](../skills/jielv/templates/README.md)。
 
-本指南的文件复制与脚本命令已在临时目录验证；尚未实测 Antigravity App、CLI、IDE 客户端界面的加载与调用，请按上方步骤人工验收。
+本指南尚未实测 Antigravity App、CLI、IDE 客户端界面的加载与调用，请按上方步骤人工验收。
