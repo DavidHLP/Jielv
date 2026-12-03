@@ -311,6 +311,7 @@ jielv/
 │   ├── install-cursor.md
 │   ├── install-windsurf.md
 │   ├── install-claude-code.md
+│   ├── install-manual.md                     # Shared manual copy steps for Codex and Claude Code
 │   ├── install-antigravity.md
 │   └── install-codex.md
 │

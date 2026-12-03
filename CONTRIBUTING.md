@@ -15,7 +15,7 @@
 | `skills/jielv/scripts/audit-design-rules.py` | 基于正则的设计规则检查脚本 |
 | `scripts/` | 原审计入口、审计回归和 Skill 安装检查 |
 | `docs/` | 各客户端的中文安装指南 |
-| `.cursorrules`、`.windsurfrules` | 对应客户端的精简规则入口 |
+| `.cursorrules`、`.windsurfrules` | 两个客户端可单独复制的精简规则。编辑 `.cursorrules` 后运行 `cp .cursorrules .windsurfrules` 同步正文 |
 
 技能资源在 `skills/jielv/` 内维护和打包，Skill ID 与安装目录均为 `jielv`。根目录的旧清单、参考资料和模板路径作为本地符号链接保留。GitHub 直接下载和未启用符号链接的检出请使用包内路径。仓库与安装包各带一份相同的 MIT 许可，安装检查会核对两份文件。
 
