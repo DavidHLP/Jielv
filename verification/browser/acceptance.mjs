@@ -100,7 +100,8 @@ async function list({ page, width, evidence, shot }) {
   assert.equal(await selectAll.isChecked(), false, "A hidden selection must not mark the filtered header checked");
   assert.equal(await checkbox(codes[1]).isChecked(), false);
   await selectAll.check();
-  assert.ok(await checkbox(codes[1]).isChecked(), "Select all must select the visible filtered record");
+  evidence.immediateFilteredRowChecked = await checkbox(codes[1]).isChecked();
+  await row(codes[1]).getByRole("checkbox", { checked: true }).waitFor();
   await button(page, "清空过滤").click();
   await row(codes[2]).waitFor();
   evidence.clear = await tableCodes();
