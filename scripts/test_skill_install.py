@@ -1,11 +1,14 @@
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import unquote_to_bytes
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +27,40 @@ REFERENCES = (
     "07-design-system-audit-checklist.md",
 )
 TEMPLATES = ("dashboard", "detail", "form", "list")
+TEXTURED_GRADIENTS = (
+    "indigo-hour",
+    "cedar-smoke",
+    "moon-haze",
+    "kyoto-dusk",
+    "harbor-dawn",
+    "moss-light",
+    "yuzu-grove",
+    "aurora-field",
+    "sage-horizon",
+    "kelp-forest",
+    "low-tide",
+    "fuji-morning",
+    "snow-country",
+    "lantern-dusk",
+    "tottori-dunes",
+    "autumn-ridge",
+    "persimmon-haze",
+    "plum-ember",
+    "shrine-gate",
+    "red-horizon",
+)
+JAPANESE_GRADIENTS = (
+    "akane",
+    "seiji",
+    "kohaku",
+    "fuji",
+    "koke",
+    "benibana",
+    "ruri",
+    "hinoki",
+    "shiso",
+    "sumi",
+)
 
 
 class EditorRuleTests(unittest.TestCase):
@@ -76,7 +113,13 @@ class SkillInstallTests(unittest.TestCase):
                 f"angular/{page}-page-template.component.ts",
                 f"svelte/{page}-page-template.svelte",
             ):
-                self.assert_nonempty_file(installed / "templates" / relative_path)
+                template_path = installed / "templates" / relative_path
+                self.assert_nonempty_file(template_path)
+                template_text = template_path.read_text(encoding="utf-8")
+                self.assertNotIn("gradient-palettes", template_text)
+                self.assertNotIn("--jielv-textured-gradient-", template_text)
+                self.assertNotIn("--jielv-japanese-gradient-", template_text)
+        self.assert_gradient_palettes(installed, skill_text)
         manifest = json.loads((installed / "components.manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], SKILL)
         self.assertTrue(manifest["components"])
@@ -87,8 +130,160 @@ class SkillInstallTests(unittest.TestCase):
         violation.write_text('<div className="border-black" />', encoding="utf-8")
         audit = installed / "scripts/audit-design-rules.py"
         self.run_command(sys.executable, "-B", str(audit), str(clean))
+        self.run_command(
+            sys.executable,
+            "-B",
+            str(audit),
+            str(installed / "templates/gradient-palettes/index.html"),
+        )
         output = self.run_command(sys.executable, "-B", str(audit), str(violation), expected_exit=1)
         self.assertIn("DS-001", output)
+
+    def assert_gradient_palettes(self, installed, skill_text):
+        css_path = installed / "templates/gradient-palettes/gradient-palettes.css"
+        html_path = installed / "templates/gradient-palettes/index.html"
+        self.assert_nonempty_file(css_path)
+        self.assert_nonempty_file(html_path)
+        self.assertIn("./templates/gradient-palettes/gradient-palettes.css", skill_text)
+        self.assertIn("./templates/gradient-palettes/index.html", skill_text)
+
+        css_text = css_path.read_text(encoding="utf-8")
+        html_text = html_path.read_text(encoding="utf-8")
+        self.assertIn('href="./gradient-palettes.css"', html_text)
+
+        css_without_comments = re.sub(r"/\*.*?\*/", "", css_text, flags=re.S)
+        blocks = re.findall(r"([^{}]+)\{([^{}]*)\}", css_without_comments)
+        self.assertEqual([selector.strip() for selector, _ in blocks], [":root"])
+
+        root_body = blocks[0][1]
+        # Match each quoted URL whole so semicolons inside SVGs stay in the value.
+        declarations = [
+            item.strip() for item in re.findall(r'(?:url\("[^"]*"\)|[^;])+', root_body)
+            if item.strip()
+        ]
+        self.assertTrue(declarations)
+        css_props = {}
+        for decl in declarations:
+            self.assertIn(":", decl, decl)
+            prop, val = decl.split(":", 1)
+            prop = prop.strip()
+            self.assertTrue(prop.startswith("--"), f"Non-custom property in :root: {decl}")
+            self.assertNotIn(prop, css_props, f"Duplicate CSS variable: {prop}")
+            css_props[prop] = val.strip()
+
+        texture_tokens = [key for key in css_props if key.startswith("--jielv-texture-")]
+        self.assertEqual(len(texture_tokens), 20)
+        for token in texture_tokens:
+            with self.subTest(texture=token):
+                data_uri = re.fullmatch(r'url\("data:image/svg\+xml,([^"]+)"\)', css_props[token])
+                self.assertIsNotNone(data_uri)
+                svg = ET.fromstring(unquote_to_bytes(data_uri.group(1)))
+                self.assertEqual(svg.tag, "{http://www.w3.org/2000/svg}svg")
+                width, height = (int(svg.attrib[axis]) for axis in ("width", "height"))
+                self.assertGreater(width, 0)
+                self.assertGreater(height, 0)
+                if token == "--jielv-texture-ascii":
+                    self.assertLessEqual(height, 72)
+                    glyphs = set("".join(node.text or "" for node in svg.findall(".//{*}text")))
+                    self.assertLessEqual(set(".:-=+*#%@"), glyphs)
+                if token == "--jielv-texture-bayer-dither":
+                    self.assertEqual((width, height), (40, 40))
+                    self.assert_bayer_dither_period(svg)
+
+        textured_tokens = [k for k in css_props if k.startswith("--jielv-textured-gradient-")]
+        expected_textured = {f"--jielv-textured-gradient-{slug}" for slug in TEXTURED_GRADIENTS}
+        self.assertEqual(len(textured_tokens), 20)
+        self.assertEqual(set(textured_tokens), expected_textured)
+
+        base_tokens = [k for k in css_props if k.startswith("--jielv-textured-base-")]
+        expected_bases = {f"--jielv-textured-base-{slug}" for slug in TEXTURED_GRADIENTS}
+        self.assertEqual(len(base_tokens), 20)
+        self.assertEqual(set(base_tokens), expected_bases)
+
+        japanese_tokens = [k for k in css_props if k.startswith("--jielv-japanese-gradient-")]
+        expected_japanese = {f"--jielv-japanese-gradient-{slug}" for slug in JAPANESE_GRADIENTS}
+        self.assertEqual(len(japanese_tokens), 10)
+        self.assertEqual(set(japanese_tokens), expected_japanese)
+
+        expected_cards = {}
+        for slug in TEXTURED_GRADIENTS:
+            token = f"--jielv-textured-gradient-{slug}"
+            base_val = css_props[f"--jielv-textured-base-{slug}"]
+            stops = re.findall(r"var\((--jielv-color-[a-z0-9-]+)\)\s+(\d+%)", base_val)
+            self.assertEqual(len(stops), 5, slug)
+            expected_stops = []
+            for idx, (stop_var, pct) in enumerate(stops):
+                self.assertEqual(stop_var, f"--jielv-color-{slug}-{idx}")
+                hex_val = css_props[stop_var]
+                self.assertRegex(hex_val, r"^#[0-9a-f]{6}$")
+                expected_stops.append((stop_var, hex_val.upper(), pct))
+            expected_cards[token] = expected_stops
+
+        for slug in JAPANESE_GRADIENTS:
+            token = f"--jielv-japanese-gradient-{slug}"
+            grad_val = css_props[token]
+            stops = re.findall(r"var\((--jielv-color-[a-z0-9-]+)\)\s+(\d+%)", grad_val)
+            self.assertEqual(len(stops), 4, slug)
+            expected_stops = []
+            for idx, (stop_var, pct) in enumerate(stops):
+                self.assertEqual(stop_var, f"--jielv-color-{slug}-{idx}")
+                hex_val = css_props[stop_var]
+                self.assertRegex(hex_val, r"^#[0-9a-f]{6}$")
+                expected_stops.append((stop_var, hex_val.upper(), pct))
+            expected_cards[token] = expected_stops
+
+        cards = re.findall(r'<article class="palette-card">(.*?)</article>', html_text, flags=re.S)
+        self.assertEqual(len(cards), 30)
+        seen_tokens = set()
+        for card in cards:
+            preview_match = re.search(r"--preview-bg:\s*var\((--jielv-[a-z0-9-]+)\)", card)
+            token_match = re.search(r'<div class="token-line">([^<]+)</div>', card)
+            self.assertIsNotNone(preview_match)
+            self.assertIsNotNone(token_match)
+            token = preview_match.group(1)
+            self.assertEqual(token_match.group(1).strip(), token)
+            self.assertNotIn(token, seen_tokens)
+            seen_tokens.add(token)
+
+            swatches = re.findall(
+                r'--swatch-color:\s*var\((--jielv-color-[a-z0-9-]+)\)"></span>'
+                r'<span class="swatch-hex">(#[0-9A-Fa-f]{6})</span>'
+                r'<span class="swatch-stop">(\d+%)</span>',
+                card,
+            )
+            self.assertEqual(
+                [(var, hx.upper(), pct) for var, hx, pct in swatches],
+                expected_cards[token],
+                token,
+            )
+        self.assertEqual(seen_tokens, set(expected_cards))
+
+        style_match = re.search(r"<style>(.*?)</style>", html_text, flags=re.S)
+        self.assertIsNotNone(style_match)
+        font_sizes = {float(v) for v in re.findall(r"font-size:\s*([0-9.]+)px", style_match.group(1))}
+        self.assertLessEqual(len(font_sizes), 4, font_sizes)
+        self.assertGreaterEqual(min(font_sizes), 12.0, font_sizes)
+
+    def assert_bayer_dither_period(self, svg):
+        self.assertEqual(svg.attrib["viewBox"], "0 0 40 40")
+        paths = svg.findall("{*}path")
+        self.assertEqual({path.attrib["fill"] for path in paths}, {"#ffffff", "#5a1d10"})
+        square = r"M(\d+) (\d+)h4v4h-4Z"
+        cells = {}
+        for path in paths:
+            data = path.attrib["d"]
+            self.assertRegex(data, rf"^(?:{square})+$")
+            for x, y in re.findall(square, data):
+                position = (int(x), int(y))
+                for axis in position:
+                    self.assertIn(axis, range(0, 40, 5))
+                self.assertNotIn(position, cells)
+                cells[position] = path.attrib["fill"]
+
+        # Any shorter period on the 5px grid would also repeat at 20px.
+        for dx, dy in ((20, 0), (0, 20)):
+            shifted = {((x + dx) % 40, (y + dy) % 40): fill for (x, y), fill in cells.items()}
+            self.assertNotEqual(cells, shifted, f"Bayer tile repeats at offset {(dx, dy)}")
 
     def test_manual_copy_is_self_contained(self):
         installed = self.project / ".agents" / "skills" / SKILL

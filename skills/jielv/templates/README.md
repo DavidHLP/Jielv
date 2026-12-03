@@ -23,3 +23,26 @@ Angular 版本使用独立组件与内置控制流，图标包也需要支持 `@
 列表的删除只影响当前页面的示例数据，抽屉保存只显示反馈。接入业务时请替换样例记录、保存与导航处理，并运行消费项目的构建。系统设置和异常结果页的设计见[页面骨架规范](../references/05-page-templates-and-archetypes.md)。
 
 可选的 Python 3 [设计审计脚本](../SKILL.md#自动化校验脚本-lint-script)只扫描其支持的源码扩展名。Angular 内联模板和 Svelte 文件应使用消费端的框架编译器检查。
+
+## 独立渐变色板模板
+
+`gradient-palettes/` 是一套独立于上述四个业务页面模板的纯 CSS 颜色规范，不依赖任何前端框架、构建工具或 JavaScript：
+
+- [色板 CSS 规范](./gradient-palettes/gradient-palettes.css)：提供 20 款纹理渐变（`--jielv-textured-gradient-*`、对应平滑渐变 `--jielv-textured-base-*` 及 5 档色值 `--jielv-color-*-0..4`）与 10 款日式风格 UI 渐变（`--jielv-japanese-gradient-*` 及 4 档色值 `--jielv-color-*-0..3`）。
+- [独立预览模板](./gradient-palettes/index.html)：零依赖静态色板手册，直接用浏览器打开即可查看 30 款渐变效果、十六进制色值与适用语境。
+
+调用方无需额外容器类名或 `background-size` 声明，只需引入 CSS 并读取变量：
+
+```css
+@import "./gradient-palettes.css";
+
+.surface-textured {
+  background-image: var(--jielv-textured-gradient-indigo-hour);
+}
+
+.surface-japanese {
+  background-image: var(--jielv-japanese-gradient-akane);
+}
+```
+
+该色板仅用于品牌封面、引导页、空状态画布等氛围表面，不映射、不替代 B 端业务语义色（`primary` / `success` / `warning` / `danger`）。

@@ -107,6 +107,15 @@ tags: [jielv, design-system, ui-ux, b-end, components, rules, archetypes]
 
 各版本共用同一套布局、业务文案与示例数据。复制前请按[模板接入指南](./templates/README.md)配置 TypeScript、Tailwind CSS 和对应框架的 Lucide 图标包。
 
+### 独立颜色规范模板 (Standalone Color Spec)
+
+如需氛围背景、引导页、空状态画布或品牌封面渐变，可直接引入独立色板规范，不耦合以上业务页面模板或任何前端框架：
+
+- **CSS 颜色规范**：[`templates/gradient-palettes/gradient-palettes.css`](./templates/gradient-palettes/gradient-palettes.css)（含 20 款纹理渐变 `--jielv-textured-gradient-*` 与 10 款日式风格 UI 渐变 `--jielv-japanese-gradient-*`，以及各自色标变量 `--jielv-color-*`）
+- **静态预览模板**：[`templates/gradient-palettes/index.html`](./templates/gradient-palettes/index.html)（零框架零 JS，浏览器直接打开即可查阅全部 30 款色板与变量名）
+
+> 该色板仅作氛围表面色规范，严禁替代 B 端业务语义色（`primary` / `success` / `warning` / `danger`）。
+
 ---
 
 ## 自动化校验脚本 (Lint Script)

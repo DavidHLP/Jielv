@@ -333,8 +333,11 @@ jielv/
     │   ├── 05-page-templates-and-archetypes.md   # 6 page archetypes, query architecture & responsive breakpoints
     │   ├── 06-component-priority-and-anti-patterns.md # 7 negative criteria & 40+ enterprise anti-patterns
     │   └── 07-design-system-audit-checklist.md   # 25-item visual, interaction, i18n & a11y delivery checklist
-    ├── templates/                                # React, Vue, Angular, and Svelte reference components
+    ├── templates/                                # React, Vue, Angular, Svelte templates & standalone palette spec
     │   ├── README.md                             # Host app prerequisites & integration notes (ZH)
+    │   ├── gradient-palettes/                    # Standalone pure-CSS color spec (20 textured + 10 Japanese UI gradients)
+    │   │   ├── gradient-palettes.css             # 30 gradient & color-stop CSS variables (no component coupling)
+    │   │   └── index.html                        # Zero-dependency standalone preview template
     │   ├── list-page-template.tsx                # Query table + bulk action bar + edit drawer + delete confirm
     │   ├── form-page-template.tsx                # Top-aligned labels + semantic groups + dirty-state guard
     │   ├── detail-page-template.tsx              # DetailHeader + DescriptionGrid + Tabs + audit timeline
@@ -349,6 +352,7 @@ jielv/
 ### Prerequisites
 
 - **Native page templates**. Configure Tailwind CSS to scan the copied TypeScript component. Install `lucide-react` for React, `@lucide/vue` for Vue 3, `@lucide/angular` for Angular, or `@lucide/svelte` for Svelte 5. React and Angular expose named components. Vue and Svelte use default imports. [Template guide](./skills/jielv/templates/README.md) *(ZH)*.
+- **Standalone gradient color spec (`templates/gradient-palettes/`)**: Zero-dependency CSS custom properties and static HTML preview covering 20 textured gradients and 10 Japanese-inspired UI gradients, decoupled from all business page templates.
 - **Automated Linter (`skills/jielv/scripts/`)**: Requires Python 3 only (standard library, zero `pip` packages).
 
 ---
