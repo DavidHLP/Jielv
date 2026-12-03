@@ -59,14 +59,14 @@ flowchart LR
 
 ### 1. B 端六大经典页面骨架
 
-补齐「组件库只讲零件」与「业务页面如何组织」之间的断层，覆盖常见后台高频场景（详见 [`references/05-page-templates-and-archetypes.md`](./references/05-page-templates-and-archetypes.md)）：
+补齐「组件库只讲零件」与「业务页面如何组织」之间的断层，覆盖常见后台高频场景（详见 [`references/05-page-templates-and-archetypes.md`](./skills/b-end-design-system/references/05-page-templates-and-archetypes.md)）：
 
 | 页面骨架 (`pageArchetypes`) | 核心交互与布局约束 | 参考模板 |
 | :--- | :--- | :--- |
-| **查询列表页** (`QueryTableListPage`) | 独立 `PageHeader`、筛选栏三态与慢查询防卡死、独立表格横滚容器、勾选浮出 `BulkActionBar`、抽屉轻编辑 | [`list-page-template.tsx`](./templates/list-page-template.tsx) |
-| **分步 / 分组表单页** (`SectionedFormPage`) | Top-aligned 置顶标签、语义分组卡片、失焦即时校验、离开防丢脏检查 | [`form-page-template.tsx`](./templates/form-page-template.tsx) |
-| **单据 / 高级详情页** (`StandardDetailPage`) | `DetailHeader`、`DescriptionGrid` 四层亲密度区隔、协同 `Tabs` 与审计时间线 | [`detail-page-template.tsx`](./templates/detail-page-template.tsx) |
-| **指标工作台与看板** (`MetricDashboardWorkbench`) | 3–4 个核心 KPI 控制、统一时间口径与快捷时间胶囊、轻量趋势图、等宽数值 | [`dashboard-page-template.tsx`](./templates/dashboard-page-template.tsx) |
+| **查询列表页** (`QueryTableListPage`) | 独立 `PageHeader`、筛选栏三态与慢查询防卡死、独立表格横滚容器、勾选浮出 `BulkActionBar`、抽屉轻编辑 | [`list-page-template.tsx`](./skills/b-end-design-system/templates/list-page-template.tsx) |
+| **分步 / 分组表单页** (`SectionedFormPage`) | Top-aligned 置顶标签、语义分组卡片、失焦即时校验、离开防丢脏检查 | [`form-page-template.tsx`](./skills/b-end-design-system/templates/form-page-template.tsx) |
+| **单据 / 高级详情页** (`StandardDetailPage`) | `DetailHeader`、`DescriptionGrid` 四层亲密度区隔、协同 `Tabs` 与审计时间线 | [`detail-page-template.tsx`](./skills/b-end-design-system/templates/detail-page-template.tsx) |
+| **指标工作台与看板** (`MetricDashboardWorkbench`) | 3–4 个核心 KPI 控制、统一时间口径与快捷时间胶囊、轻量趋势图、等宽数值 | [`dashboard-page-template.tsx`](./skills/b-end-design-system/templates/dashboard-page-template.tsx) |
 | **系统设置页** (`SystemSettingsPage`) | 区分自服务即时生效（`Switch`）与规则配置显式提交（`Checkbox` + 保存） | 规范见 `references/05` |
 | **异常与结果页** (`ExceptionResultPage`) | 五态全覆盖（理想 / 空 / 加载 / 错误 / 受限），403 / 404 / 500 四要素配齐 | 规范见 `references/05` |
 
@@ -74,7 +74,7 @@ flowchart LR
 
 > **“缺的从来不是‘能用什么’，而是‘不该用什么’。”**
 
-在 [`references/06-component-priority-and-anti-patterns.md`](./references/06-component-priority-and-anti-patterns.md) 与 [`components.manifest.json`](./components.manifest.json) 中，每类组件都绑定了严格的退出条件与替代方案：
+在 [`references/06-component-priority-and-anti-patterns.md`](./skills/b-end-design-system/references/06-component-priority-and-anti-patterns.md) 与 [`components.manifest.json`](./skills/b-end-design-system/components.manifest.json) 中，每类组件都绑定了严格的退出条件与替代方案：
 
 | 否定维度 | 典型误用（严禁） | 正确替代方案 |
 | :--- | :--- | :--- |
@@ -119,9 +119,95 @@ flowchart LR
 ## 快速开始与客户端安装
 
 > [!IMPORTANT]
-> **仅在对话框中输入提示词不会安装 Skill 文件或配套规范。** 请先按下方对应客户端指南将完整资源包部署到本地发现目录或业务项目，再在对话中触发规范。
+> **仅在对话框中输入提示词不会安装 Skill 文件或配套规范。** 先安装完整资源包，再在客户端对话中调用它。
+
+### 用 CLI 安装到 Codex 和 Claude Code
+
+在消费项目的 Git 根目录运行。任选一种安装工具，先检查目标目录是否已有同名 Skill。
+
+- **`npx skills`** 需要 Node.js 22.20 或更新版本。它可用 `--copy --yes` 为两个客户端分别复制完整资源，但会替换同名目录，包括自己添加的文件。请整块运行以下首次安装命令。只装一个客户端时，检查路径和 `--agent` 都只保留对应项。
+
+  ```sh
+  (
+    set -eu
+    for skill_dir in .agents/skills/b-end-design-system .claude/skills/b-end-design-system; do
+      if [ -e "$skill_dir" ] || [ -L "$skill_dir" ]; then
+        printf '技能路径 %s 已存在。请参阅“更新与移除”。\n' "$skill_dir" >&2
+        exit 1
+      fi
+    done
+    npx --yes skills@1.10.0 add DavidHLP/jielv --skill b-end-design-system \
+      --agent codex claude-code --copy --yes
+  )
+  ```
+
+- **`gh skill`** 是 GitHub CLI 的预览功能。使用支持该命令的版本（如 2.106.0），先通过 `gh auth status` 确认已登录。每次选择一个客户端。
+
+  ```sh
+  gh skill install DavidHLP/jielv b-end-design-system --agent codex --scope project
+  gh skill install DavidHLP/jielv b-end-design-system --agent claude-code --scope project
+  ```
+
+| 客户端 | 项目级路径 | 用户级默认路径 |
+| :--- | :--- | :--- |
+| Codex | `.agents/skills/b-end-design-system` | `~/.agents/skills/b-end-design-system` |
+| Claude Code | `.claude/skills/b-end-design-system` | `~/.claude/skills/b-end-design-system` |
+
+项目级安装随项目使用。需要跨项目使用时，将上方 `npx skills` 的检查路径改为表中的用户级路径，并给安装命令加 `--global`。若设置了 `CLAUDE_CONFIG_DIR`，检查其中的 `skills/b-end-design-system`。使用 `gh skill install` 时改用 `--scope user`。
+
+#### 固定版本
+
+将 `YOUR_COMMIT_SHA` 替换为包含 [`skills/b-end-design-system/`](./skills/b-end-design-system) 的公开提交 SHA。省略版本时，`npx skills` 使用默认分支，`gh skill` 优先使用最新 GitHub Release 的标签，无 Release 才使用默认分支。候选提交尚未进入这些位置时，请显式固定版本。
+
+使用 `npx skills` 时，将上方首次安装命令中的 `DavidHLP/jielv` 换成 `'DavidHLP/jielv#YOUR_COMMIT_SHA'`，并保留路径检查。使用 `gh skill` 时，请运行下面的命令。
+
+```sh
+gh skill install DavidHLP/jielv b-end-design-system --pin YOUR_COMMIT_SHA --agent codex --scope project
+```
+
+在 GitHub CLI 2.106.0 中，`--pin` 会持久记录固定版本。只在技能名后加 `@SHA` 可以选择本次安装的版本，后续更新仍会跟随上游。可运行 `gh skill list --agent codex --scope project --json skillName,version,pinned`，确认 `version` 为所选 SHA 且 `pinned` 为 `true`。
+
+#### 验证安装与加载
+
+打开消费项目的新会话，在 Codex 输入 `$` 搜索 `b-end-design-system`，或在 Claude Code 输入 `/b-end-design-system`。要求客户端读取安装目录中的 `references/05-page-templates-and-archetypes.md`，并为客户合同列表页选用模板。用 Python 3 可验证资源和已安装的审计脚本。下例使用 Codex 项目级路径，Claude Code 请将 `.agents` 改为 `.claude`。
+
+```sh
+(
+  set -eu
+  skill_dir="$PWD/.agents/skills/b-end-design-system"
+  test -f "$skill_dir/SKILL.md"
+  test -f "$skill_dir/references/05-page-templates-and-archetypes.md"
+  test -f "$skill_dir/templates/list-page-template.tsx"
+  python3 -m json.tool "$skill_dir/components.manifest.json" >/dev/null
+  sample=$(mktemp -d)
+  trap 'rm -r -- "$sample"' EXIT
+  printf '<main />\n' > "$sample/clean.tsx"
+  printf '<div className="border-black" />\n' > "$sample/violation.tsx"
+  python3 "$skill_dir/scripts/audit-design-rules.py" "$sample/clean.tsx"
+  if python3 "$skill_dir/scripts/audit-design-rules.py" "$sample/violation.tsx"; then
+    exit 1
+  else
+    test "$?" -eq 1
+  fi
+)
+```
+
+正常样例应退出 `0`，违规样例应报告 `DS-001` 并退出 `1`。
+
+#### 更新与移除
+
+- **`npx skills`** 更新时可能替换整个同名目录，包括 Codex 和 Claude Code 各自的本地文件。升级前先备份，再执行更新。
+
+  1. 将对应范围内现有的两个 Skill 目录分别复制到客户端搜索路径之外的新目录，例如 `~/jielv-backup/codex/` 和 `~/jielv-backup/claude-code/`。若其他客户端也有该 Skill，一并备份。对于符号链接，复制它指向的实际目录，并核对备份中含有本地改动和额外文件。
+  2. 跟踪默认分支时，在消费项目根目录运行 `npx --yes skills@1.10.0 update b-end-design-system --project --yes`。要更换固定 SHA，先把旧安装移出客户端搜索路径，再用新 SHA 运行上方带路径检查的安装命令。
+  3. 核对更新后的资源，对照备份逐项恢复自定义文件或合并本地改动。
+
+  移除项目级安装请运行 `npx --yes skills@1.10.0 remove b-end-design-system --yes`。管理用户级安装时，更新命令用 `--global` 替换 `--project`，移除命令加 `--global`。
+- **`gh skill`** 用 `gh skill update b-end-design-system --dir .agents/skills --dry-run` 查看更新，去掉 `--dry-run` 在交互终端确认。Claude Code 改用 `.claude/skills`，用户级使用上表所示目录的父路径。更新时默认跳过固定版本，可加 `--unpin` 取消固定。要换一个固定 SHA，用 `--pin` 指定新 SHA 重跑安装并确认覆盖。2.106.0 的移除方式是先运行 `gh skill list --scope project`（用户级改用 `--scope user`），再删除列表中要卸载的 `b-end-design-system` 文件夹。
 
 ### 支持的 AI 客户端
+
+各客户端的指南也提供手动复制完整资源包的方式。
 
 | 客户端 | 安装指南 | 说明 |
 | :--- | :--- | :--- |
@@ -159,15 +245,15 @@ flowchart LR
 
 ## 自动化设计规则校验
 
-仓库内置零第三方依赖的 Python 3 静态审计脚本 [`scripts/audit-design-rules.py`](./scripts/audit-design-rules.py)，可对 `.tsx`、`.jsx`、`.vue`、`.html` 源码进行快速合规扫描。
+仓库内置零第三方依赖的 Python 3 静态审计脚本 [`scripts/audit-design-rules.py`](./skills/b-end-design-system/scripts/audit-design-rules.py)，可对 `.tsx`、`.jsx`、`.vue`、`.html` 源码进行快速合规扫描。
 
-按 [`SKILL.md`](./SKILL.md#自动化校验脚本-lint-script) 约定，使用 Skill 安装目录与目标源码的绝对路径执行：
+按 [`SKILL.md`](./skills/b-end-design-system/SKILL.md#自动化校验脚本-lint-script) 约定，使用 Skill 安装目录与目标源码的绝对路径执行：
 
 ```bash
 python3 "/absolute/path/to/b-end-design-system/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./references/07-design-system-audit-checklist.md) 的 25 项完整人工走查。
+> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/b-end-design-system/references/07-design-system-audit-checklist.md) 的 25 项完整人工走查。
 
 **退出码语义**：
 
@@ -202,12 +288,10 @@ python3 "/absolute/path/to/b-end-design-system/scripts/audit-design-rules.py" "/
 
 ```text
 jielv/
-├── SKILL.md                                  # 核心执行引擎、6 步工作流与底层红线
 ├── README.md                                 # 简体中文文档（当前文件）
 ├── README.en.md                              # English Documentation
 ├── CONTRIBUTING.md                           # 贡献指南、本地检查与规范联动说明
 ├── LICENSE                                   # MIT 开源协议
-├── components.manifest.json                  # 机器可读组件清单、否定判据与页面原型契约
 ├── .cursorrules                              # Cursor 精简规则入口
 ├── .windsurfrules                            # Windsurf 精简规则入口
 │
@@ -222,30 +306,33 @@ jielv/
 │   └── cursor/
 │       └── b-end-design-system.mdc           # Cursor 可选现代规则文件
 │
-├── references/                               # 模块化深度规范库（按需检索）
-│   ├── 01-design-tokens-and-foundations.md   # 色彩、排版、0.5px 微边框、同心圆角、去 AI 味铁律
-│   ├── 02-primitive-components.md            # Button 6 态与层级、Badge 映射、输入控件否定判据
-│   ├── 03-overlays-dialog-drawer.md          # 模态与阻断解耦、Modal vs Drawer 决策树与尺寸规范
-│   ├── 04-composite-components.md            # DataGrid 对齐与冻结列、FilterPanel 三态、DescriptionGrid
-│   ├── 05-page-templates-and-archetypes.md   # 六大页面骨架、数据查询架构与跨端断点
-│   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据与 40+ 条高频反模式红线
-│   └── 07-design-system-audit-checklist.md   # 25 项视觉、交互、i18n 与无障碍交付硬门禁
+├── scripts/                                  # 审计兼容入口与回归测试
 │
-├── templates/                                # 工业级 TSX 参考组件（非独立应用）
-│   ├── README.md                             # 模板消费端依赖与接入前提
-│   ├── list-page-template.tsx                # 查询列表 + 批量浮条 + 抽屉轻编辑 + 确认删除
-│   ├── form-page-template.tsx                # Top-aligned 标签 + 语义分组 + 脏检查防丢失
-│   ├── detail-page-template.tsx              # DetailHeader + DescriptionGrid + Tabs + 时间线
-│   └── dashboard-page-template.tsx           # 工作台问候 + 4 核心 KPI 卡 + 原生柱状图
-│
-└── scripts/                                  # 自动化合规校验工具与测试
-    ├── audit-design-rules.py                 # Python 3 零依赖设计规则审计脚本
-    └── test_audit_design_rules.py            # 审计脚本回归测试
+└── skills/b-end-design-system/               # 可独立安装的完整资源包
+    ├── SKILL.md                                  # 核心执行引擎、6 步工作流与底层红线
+    ├── LICENSE
+    ├── components.manifest.json                  # 机器可读组件清单、否定判据与页面原型契约
+    ├── references/                               # 模块化深度规范库（按需检索）
+    │   ├── 01-design-tokens-and-foundations.md   # 色彩、排版、0.5px 微边框、同心圆角、去 AI 味铁律
+    │   ├── 02-primitive-components.md            # Button 6 态与层级、Badge 映射、输入控件否定判据
+    │   ├── 03-overlays-dialog-drawer.md          # 模态与阻断解耦、Modal vs Drawer 决策树与尺寸规范
+    │   ├── 04-composite-components.md            # DataGrid 对齐与冻结列、FilterPanel 三态、DescriptionGrid
+    │   ├── 05-page-templates-and-archetypes.md   # 六大页面骨架、数据查询架构与跨端断点
+    │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据与 40+ 条高频反模式红线
+    │   └── 07-design-system-audit-checklist.md   # 25 项视觉、交互、i18n 与无障碍交付硬门禁
+    ├── templates/                                # 工业级 TSX 参考组件（非独立应用）
+    │   ├── README.md                             # 模板消费端依赖与接入前提
+    │   ├── list-page-template.tsx                # 查询列表 + 批量浮条 + 抽屉轻编辑 + 确认删除
+    │   ├── form-page-template.tsx                # Top-aligned 标签 + 语义分组 + 脏检查防丢失
+    │   ├── detail-page-template.tsx              # DetailHeader + DescriptionGrid + Tabs + 时间线
+    │   └── dashboard-page-template.tsx           # 工作台问候 + 4 核心 KPI 卡 + 原生柱状图
+    └── scripts/
+        └── audit-design-rules.py                 # Python 3 零依赖设计规则审计脚本
 ```
 
 ### 使用前提
 
-- **TSX 参考模板（`templates/`）**：这些文件是参考组件，而非独立前端应用或可安装的 npm 包。复制到业务项目前，需要已有 React + TypeScript 应用、安装 `lucide-react` 并配置 Tailwind CSS，详见 [`templates/README.md`](./templates/README.md)。
+- **TSX 参考模板（`templates/`）**：这些文件是参考组件，而非独立前端应用或可安装的 npm 包。复制到业务项目前，需要已有 React + TypeScript 应用、安装 `lucide-react` 并配置 Tailwind CSS，详见 [`templates/README.md`](./skills/b-end-design-system/templates/README.md)。
 - **审计脚本（`scripts/`）**：仅需 Python 3，完全使用标准库，无需安装任何 `pip` 依赖。
 
 ---

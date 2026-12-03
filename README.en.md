@@ -42,7 +42,7 @@ This repository turns enterprise B-end design system principles into an **AI-exe
 
 ## Execution Loop
 
-Whenever an AI agent designs, builds, or reviews an enterprise UI, it follows the 6-step workflow defined in [`SKILL.md`](./SKILL.md) *(ZH)*:
+Whenever an AI agent designs, builds, or reviews an enterprise UI, it follows the 6-step workflow defined in [`SKILL.md`](./skills/b-end-design-system/SKILL.md) *(ZH)*:
 
 ```mermaid
 flowchart LR
@@ -59,14 +59,14 @@ flowchart LR
 
 ### 1. Six Enterprise Page Archetypes
 
-Bridges the gap between isolated component documentation and full-page enterprise composition (see [`references/05-page-templates-and-archetypes.md`](./references/05-page-templates-and-archetypes.md) *(ZH)*):
+Bridges the gap between isolated component documentation and full-page enterprise composition (see [`references/05-page-templates-and-archetypes.md`](./skills/b-end-design-system/references/05-page-templates-and-archetypes.md) *(ZH)*):
 
 | Page Archetype (`pageArchetypes`) | Key Layout & Interaction Rules | Reference Template |
 | :--- | :--- | :--- |
-| **Query List Page** (`QueryTableListPage`) | Standalone `PageHeader`, 3-state `FilterPanel` with anti-stall query triggers, isolated horizontal table scroll, floating `BulkActionBar`, side-drawer quick edit | [`list-page-template.tsx`](./templates/list-page-template.tsx) |
-| **Sectioned Form Page** (`SectionedFormPage`) | Top-aligned labels, semantic card grouping, on-blur validation, unsaved dirty-state exit guard | [`form-page-template.tsx`](./templates/form-page-template.tsx) |
-| **Standard Detail Page** (`StandardDetailPage`) | `DetailHeader`, 4-tier proximity `DescriptionGrid`, collaborative `Tabs`, and audit timeline | [`detail-page-template.tsx`](./templates/detail-page-template.tsx) |
-| **Metric Dashboard Workbench** (`MetricDashboardWorkbench`) | 3–4 core KPI cards, aligned time scopes with quick range pills, lightweight native charts, `tabular-nums` | [`dashboard-page-template.tsx`](./templates/dashboard-page-template.tsx) |
+| **Query List Page** (`QueryTableListPage`) | Standalone `PageHeader`, 3-state `FilterPanel` with anti-stall query triggers, isolated horizontal table scroll, floating `BulkActionBar`, side-drawer quick edit | [`list-page-template.tsx`](./skills/b-end-design-system/templates/list-page-template.tsx) |
+| **Sectioned Form Page** (`SectionedFormPage`) | Top-aligned labels, semantic card grouping, on-blur validation, unsaved dirty-state exit guard | [`form-page-template.tsx`](./skills/b-end-design-system/templates/form-page-template.tsx) |
+| **Standard Detail Page** (`StandardDetailPage`) | `DetailHeader`, 4-tier proximity `DescriptionGrid`, collaborative `Tabs`, and audit timeline | [`detail-page-template.tsx`](./skills/b-end-design-system/templates/detail-page-template.tsx) |
+| **Metric Dashboard Workbench** (`MetricDashboardWorkbench`) | 3–4 core KPI cards, aligned time scopes with quick range pills, lightweight native charts, `tabular-nums` | [`dashboard-page-template.tsx`](./skills/b-end-design-system/templates/dashboard-page-template.tsx) |
 | **System Settings Page** (`SystemSettingsPage`) | Clear split between instant self-service toggles (`Switch`) and explicit form submission (`Checkbox` + Save) | Spec in `references/05` |
 | **Exception & Result Page** (`ExceptionResultPage`) | Complete 5-state coverage (Ideal / Empty / Loading / Error / Restricted) and structured 403 / 404 / 500 pages | Spec in `references/05` |
 
@@ -74,7 +74,7 @@ Bridges the gap between isolated component documentation and full-page enterpris
 
 > **"Professional UI isn't defined by knowing what you can use—it's defined by knowing what you must not use."**
 
-Encoded in [`references/06-component-priority-and-anti-patterns.md`](./references/06-component-priority-and-anti-patterns.md) *(ZH)* and [`components.manifest.json`](./components.manifest.json):
+Encoded in [`references/06-component-priority-and-anti-patterns.md`](./skills/b-end-design-system/references/06-component-priority-and-anti-patterns.md) *(ZH)* and [`components.manifest.json`](./skills/b-end-design-system/components.manifest.json):
 
 | Criterion | Anti-Pattern (Avoid) | Recommended Alternative |
 | :--- | :--- | :--- |
@@ -119,9 +119,95 @@ Encoded in [`references/06-component-priority-and-anti-patterns.md`](./reference
 ## Quick Start & Client Installation
 
 > [!IMPORTANT]
-> **Pasting a prompt into chat does not install the Skill package or its reference files.** Deploy the complete skill bundle first using your client's guide below, then invoke it in chat.
+> **Pasting a prompt into chat does not install the Skill package or its reference files.** Install the complete bundle before invoking it in your client.
+
+### Install with a CLI for Codex and Claude Code
+
+Run these commands from the consuming project's Git root. Pick one installer and check the destination for an existing skill of the same name.
+
+- **`npx skills`** requires Node.js 22.20 or newer. It can install complete copies for both clients with `--copy --yes`, which replaces any same-name directory and its local files. Run this whole block for a first install. For a single client, keep only its path in the check and its name in `--agent`.
+
+  ```sh
+  (
+    set -eu
+    for skill_dir in .agents/skills/b-end-design-system .claude/skills/b-end-design-system; do
+      if [ -e "$skill_dir" ] || [ -L "$skill_dir" ]; then
+        printf 'Skill path already exists at %s. See Update and remove.\n' "$skill_dir" >&2
+        exit 1
+      fi
+    done
+    npx --yes skills@1.10.0 add DavidHLP/jielv --skill b-end-design-system \
+      --agent codex claude-code --copy --yes
+  )
+  ```
+
+- **`gh skill`** is a GitHub CLI preview feature. Use a version that includes it, such as 2.106.0, and check your login with `gh auth status`. Select one client per command.
+
+  ```sh
+  gh skill install DavidHLP/jielv b-end-design-system --agent codex --scope project
+  gh skill install DavidHLP/jielv b-end-design-system --agent claude-code --scope project
+  ```
+
+| Client | Project path | Default user path |
+| :--- | :--- | :--- |
+| Codex | `.agents/skills/b-end-design-system` | `~/.agents/skills/b-end-design-system` |
+| Claude Code | `.claude/skills/b-end-design-system` | `~/.claude/skills/b-end-design-system` |
+
+Project installs are scoped to the project. To use the skill across projects with `npx skills`, use the user paths from the table in the check above and add `--global` to the install command. If `CLAUDE_CONFIG_DIR` is set, check for `skills/b-end-design-system` under that directory. With `gh skill install`, pass `--scope user`.
+
+#### Pin a revision
+
+Replace `YOUR_COMMIT_SHA` with a public commit SHA that contains [`skills/b-end-design-system/`](./skills/b-end-design-system). Without a pin, `npx skills` uses the default branch. `gh skill` prefers the latest GitHub Release tag and falls back to the default branch when there is no release. Pin a candidate revision while it is outside those default sources.
+
+With `npx skills`, replace `DavidHLP/jielv` in the first-install block with `'DavidHLP/jielv#YOUR_COMMIT_SHA'` and keep the path check. With `gh skill`, use this command.
+
+```sh
+gh skill install DavidHLP/jielv b-end-design-system --pin YOUR_COMMIT_SHA --agent codex --scope project
+```
+
+In GitHub CLI 2.106.0, `--pin` persists the pin. Appending `@SHA` to the skill name selects the version for that install and still allows later updates. Run `gh skill list --agent codex --scope project --json skillName,version,pinned` to confirm that `version` is the selected SHA and `pinned` is `true`.
+
+#### Verify the files and load the skill
+
+Start a new session in the consuming project. In Codex, type `$` and select `b-end-design-system`. In Claude Code, enter `/b-end-design-system`. Ask the client to read `references/05-page-templates-and-archetypes.md` from the installed skill and choose a template for a customer contracts list. To check the files and installed audit with Python 3, use the following commands. Change `.agents` to `.claude` for a Claude Code project install.
+
+```sh
+(
+  set -eu
+  skill_dir="$PWD/.agents/skills/b-end-design-system"
+  test -f "$skill_dir/SKILL.md"
+  test -f "$skill_dir/references/05-page-templates-and-archetypes.md"
+  test -f "$skill_dir/templates/list-page-template.tsx"
+  python3 -m json.tool "$skill_dir/components.manifest.json" >/dev/null
+  sample=$(mktemp -d)
+  trap 'rm -r -- "$sample"' EXIT
+  printf '<main />\n' > "$sample/clean.tsx"
+  printf '<div className="border-black" />\n' > "$sample/violation.tsx"
+  python3 "$skill_dir/scripts/audit-design-rules.py" "$sample/clean.tsx"
+  if python3 "$skill_dir/scripts/audit-design-rules.py" "$sample/violation.tsx"; then
+    exit 1
+  else
+    test "$?" -eq 1
+  fi
+)
+```
+
+The clean sample should exit `0`. The violation should report `DS-001` and exit `1`.
+
+#### Update and remove
+
+- **`npx skills`** An update can replace an entire same-name directory, including local files in both the Codex and Claude Code copies. Back up your files before upgrading.
+
+  1. Copy each existing skill directory in the chosen scope to a separate new folder outside client search paths, for example `~/jielv-backup/codex/` and `~/jielv-backup/claude-code/`. Back up any other client copies too. If a skill directory is a symlink, copy the directory it points to. Verify that the backups include your edits and extra files.
+  2. For an install tracking the default branch, run `npx --yes skills@1.10.0 update b-end-design-system --project --yes` from the consuming project root. To switch a SHA pin, move the old installs out of the client search paths and run the guarded install above with the new SHA.
+  3. Check the updated files, then restore your custom files or merge your local edits individually from the backups.
+
+  Remove a project install with `npx --yes skills@1.10.0 remove b-end-design-system --yes`. For user scope, replace `--project` with `--global` when updating and add `--global` when removing.
+- **`gh skill`** Run `gh skill update b-end-design-system --dir .agents/skills --dry-run` to check for updates, then drop `--dry-run` and confirm in an interactive terminal. Use `.claude/skills` for Claude Code or the corresponding user-level parent directory above. Updates skip pins by default. Pass `--unpin` to drop the pin. To switch pins, rerun the install with `--pin` and the new SHA, then confirm the overwrite. With 2.106.0, run `gh skill list --scope project` (or `--scope user`), then delete the listed `b-end-design-system` directory you want to remove.
 
 ### Supported AI Clients
+
+Follow your client's guide to copy the complete bundle manually.
 
 *(Installation guides in `docs/` are currently authored in Chinese.)*
 
@@ -161,15 +247,15 @@ For all enterprise (B-end) interface design and code generation, strictly enforc
 
 ## Automated Design Rules Linter
 
-This repository includes a zero-dependency Python 3 linter ([`scripts/audit-design-rules.py`](./scripts/audit-design-rules.py)) that scans `.tsx`, `.jsx`, `.vue`, and `.html` files for common violations.
+This repository includes a zero-dependency Python 3 linter ([`scripts/audit-design-rules.py`](./skills/b-end-design-system/scripts/audit-design-rules.py)) that scans `.tsx`, `.jsx`, `.vue`, and `.html` files for common violations.
 
-Following [`SKILL.md`](./SKILL.md#自动化校验脚本-lint-script), run the script using absolute paths to both the installed Skill directory and your target source code:
+Following [`SKILL.md`](./skills/b-end-design-system/SKILL.md#自动化校验脚本-lint-script), run the script using absolute paths to both the installed Skill directory and your target source code:
 
 ```bash
 python3 "/absolute/path/to/b-end-design-system/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 25-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./references/07-design-system-audit-checklist.md).
+> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 25-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./skills/b-end-design-system/references/07-design-system-audit-checklist.md).
 
 **Exit Codes**:
 
@@ -204,12 +290,10 @@ python3 "/absolute/path/to/b-end-design-system/scripts/audit-design-rules.py" "/
 
 ```text
 jielv/
-├── SKILL.md                                  # Core execution engine, 6-step workflow & redlines (ZH)
 ├── README.md                                 # Simplified Chinese README
 ├── README.en.md                              # English README (this file)
 ├── CONTRIBUTING.md                           # Contribution workflow, local checks & rule syncing (ZH)
 ├── LICENSE                                   # MIT License
-├── components.manifest.json                  # Machine-readable component contract & avoidWhen rules
 ├── .cursorrules                              # Slim rules entry for Cursor
 ├── .windsurfrules                            # Slim rules entry for Windsurf
 │
@@ -224,30 +308,33 @@ jielv/
 │   └── cursor/
 │       └── b-end-design-system.mdc           # Optional modern Cursor .mdc rule
 │
-├── references/                               # Modular deep-dive design specifications (ZH)
-│   ├── 01-design-tokens-and-foundations.md   # Color, typography, 0.5px borders, concentric radius, flat UI
-│   ├── 02-primitive-components.md            # Button 6 states & hierarchy, Badge mapping, input rules
-│   ├── 03-overlays-dialog-drawer.md          # Modality decoupling, Modal vs Drawer decision tree & sizes
-│   ├── 04-composite-components.md            # DataGrid alignment & sticky columns, FilterPanel, DescriptionGrid
-│   ├── 05-page-templates-and-archetypes.md   # 6 page archetypes, query architecture & responsive breakpoints
-│   ├── 06-component-priority-and-anti-patterns.md # 7 negative criteria & 40+ enterprise anti-patterns
-│   └── 07-design-system-audit-checklist.md   # 25-item visual, interaction, i18n & a11y delivery checklist
+├── scripts/                                  # Legacy audit entry point and regression tests
 │
-├── templates/                                # Production-grade TSX reference components (not a standalone app)
-│   ├── README.md                             # Host app prerequisites & integration notes (ZH)
-│   ├── list-page-template.tsx                # Query table + bulk action bar + edit drawer + delete confirm
-│   ├── form-page-template.tsx                # Top-aligned labels + semantic groups + dirty-state guard
-│   ├── detail-page-template.tsx              # DetailHeader + DescriptionGrid + Tabs + audit timeline
-│   └── dashboard-page-template.tsx           # Workbench greeting + 4 KPI cards + native bar chart
-│
-└── scripts/                                  # Automated linter & regression tests
-    ├── audit-design-rules.py                 # Zero-dependency Python 3 design-rules linter
-    └── test_audit_design_rules.py            # Regression test suite for the linter
+└── skills/b-end-design-system/               # Self-contained installable bundle
+    ├── SKILL.md                                  # Core execution engine, 6-step workflow & redlines (ZH)
+    ├── LICENSE
+    ├── components.manifest.json                  # Machine-readable component contract & avoidWhen rules
+    ├── references/                               # Modular deep-dive design specifications (ZH)
+    │   ├── 01-design-tokens-and-foundations.md   # Color, typography, 0.5px borders, concentric radius, flat UI
+    │   ├── 02-primitive-components.md            # Button 6 states & hierarchy, Badge mapping, input rules
+    │   ├── 03-overlays-dialog-drawer.md          # Modality decoupling, Modal vs Drawer decision tree & sizes
+    │   ├── 04-composite-components.md            # DataGrid alignment & sticky columns, FilterPanel, DescriptionGrid
+    │   ├── 05-page-templates-and-archetypes.md   # 6 page archetypes, query architecture & responsive breakpoints
+    │   ├── 06-component-priority-and-anti-patterns.md # 7 negative criteria & 40+ enterprise anti-patterns
+    │   └── 07-design-system-audit-checklist.md   # 25-item visual, interaction, i18n & a11y delivery checklist
+    ├── templates/                                # Production-grade TSX reference components (not a standalone app)
+    │   ├── README.md                             # Host app prerequisites & integration notes (ZH)
+    │   ├── list-page-template.tsx                # Query table + bulk action bar + edit drawer + delete confirm
+    │   ├── form-page-template.tsx                # Top-aligned labels + semantic groups + dirty-state guard
+    │   ├── detail-page-template.tsx              # DetailHeader + DescriptionGrid + Tabs + audit timeline
+    │   └── dashboard-page-template.tsx           # Workbench greeting + 4 KPI cards + native bar chart
+    └── scripts/
+        └── audit-design-rules.py                 # Zero-dependency Python 3 design-rules linter
 ```
 
 ### Prerequisites
 
-- **TSX Reference Templates (`templates/`)**: These files are reference components, not a standalone frontend app or installable npm package. Using them requires an existing React + TypeScript application with `lucide-react` and Tailwind CSS configured—see [`templates/README.md`](./templates/README.md) *(ZH)*.
+- **TSX Reference Templates (`templates/`)**: These files are reference components, not a standalone frontend app or installable npm package. Using them requires an existing React + TypeScript application with `lucide-react` and Tailwind CSS configured—see [`templates/README.md`](./skills/b-end-design-system/templates/README.md) *(ZH)*.
 - **Automated Linter (`scripts/`)**: Requires Python 3 only (standard library, zero `pip` packages).
 
 ---
