@@ -1,0 +1,40 @@
+name: Native template acceptance
+on:
+  push:
+    branches: [verify/pr10-native-20261202]
+permissions:
+  contents: read
+env:
+  TARGET_SHA: 16c53fff35e2b1cba8311574688c58bdf4639ea6
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          persist-credentials: false
+      - name: Verify the checkout
+        run: test "$(git rev-parse HEAD)" = "$TARGET_SHA" && echo "Testing $TARGET_SHA"
+      - name: Install the documented GitHub CLI
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLo gh.tar.gz --retry 3 https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_linux_amd64.tar.gz
+          echo 'a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033  gh.tar.gz' | sha256sum -c -
+          tar xzf gh.tar.gz gh_2.106.0_linux_amd64/bin/gh
+          echo "$RUNNER_TEMP/gh_2.106.0_linux_amd64/bin" >> "$GITHUB_PATH"
+      - name: Run the complete unittest suite including both installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JIELV_INSTALL_REF: local
+        run: python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Install the public commit for Codex and Claude Code
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JIELV_INSTALL_REF: ${{ env.TARGET_SHA }}
+        run: python3 -B -m unittest discover -s scripts -p test_skill_install.py -v
+      - name: Validate the manifest and audit supported template formats
+        run: |
+          python3 -m json.tool skills/jielv/components.manifest.json > /dev/null
+          python3 scripts/audit-design-rules.py skills/jielv/templates
