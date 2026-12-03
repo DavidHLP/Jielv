@@ -26,6 +26,16 @@ REFERENCES = (
 TEMPLATES = ("dashboard", "detail", "form", "list")
 
 
+class EditorRuleTests(unittest.TestCase):
+    def test_standalone_rules_match(self):
+        cursor = ROOT / ".cursorrules"
+        windsurf = ROOT / ".windsurfrules"
+        for rules in (cursor, windsurf):
+            self.assertFalse(rules.is_symlink(), rules)
+            self.assertIn("异常与结果页", rules.read_text(encoding="utf-8"))
+        self.assertEqual(cursor.read_bytes(), windsurf.read_bytes())
+
+
 class SkillInstallTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory(prefix="jielv install ")
