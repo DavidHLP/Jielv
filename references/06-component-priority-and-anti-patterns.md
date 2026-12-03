@@ -1,1 +1,1 @@
-../skills/b-end-design-system/references/06-component-priority-and-anti-patterns.md
+../skills/jielv/references/06-component-priority-and-anti-patterns.md

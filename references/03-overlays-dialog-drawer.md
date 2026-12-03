@@ -1,1 +1,1 @@
-../skills/b-end-design-system/references/03-overlays-dialog-drawer.md
+../skills/jielv/references/03-overlays-dialog-drawer.md

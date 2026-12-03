@@ -1,1 +1,1 @@
-../skills/b-end-design-system/references/02-primitive-components.md
+../skills/jielv/references/02-primitive-components.md

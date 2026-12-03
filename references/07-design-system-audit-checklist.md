@@ -1,1 +1,1 @@
-../skills/b-end-design-system/references/07-design-system-audit-checklist.md
+../skills/jielv/references/07-design-system-audit-checklist.md

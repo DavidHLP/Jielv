@@ -1,1 +1,1 @@
-../skills/b-end-design-system/references/04-composite-components.md
+../skills/jielv/references/04-composite-components.md

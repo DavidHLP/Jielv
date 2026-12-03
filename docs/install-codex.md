@@ -1,6 +1,6 @@
 # 在 Codex 中安装
 
-本指南将完整 Skill 文件复制到本机 Codex 的发现目录。
+本指南将 Jielv（界律）的完整 Skill 文件复制到本机 Codex 的发现目录。
 仅输入提示词不会复制或安装文件。
 
 ## 环境与源码
@@ -14,19 +14,21 @@ TSX 模板要求项目已配置 React/TypeScript、`lucide-react` 和 Tailwind C
 在存放源码的目录中克隆本仓库：
 
 ```sh
-git clone https://github.com/DavidHLP/jielv.git jielv
+git clone https://github.com/DavidHLP/Jielv.git jielv
 cd jielv
 ```
 
-已有克隆时，进入仓库根目录，确认 [`skills/b-end-design-system/`](../skills/b-end-design-system) 中有 `SKILL.md`。
+已有克隆时，进入仓库根目录，确认 [`skills/jielv/`](../skills/jielv) 中有 `SKILL.md`。
 如果缺少该文件，请检出包含资源包的版本，或使用旧版本随附的安装指南。
+
+已有旧版安装时，请先按 [README 的旧版迁移](../README.md#旧版迁移) 备份并验证新入口后再移除旧目录。
 
 ## 选择范围并复制完整文件
 
 | 范围 | 目标目录 |
 | --- | --- |
-| 项目级 | `<consumer-project>/.agents/skills/b-end-design-system/` |
-| 用户级 | `~/.agents/skills/b-end-design-system/` |
+| 项目级 | `<consumer-project>/.agents/skills/jielv/` |
+| 用户级 | `~/.agents/skills/jielv/` |
 
 选择一个范围。将 `/absolute/path/to/your-project` 替换为使用该 Skill 的项目绝对路径；
 若需用户级安装，将 `skill_dir` 赋值替换为注释中的写法。不要重复安装同名 Skill。
@@ -34,14 +36,14 @@ cd jielv
 ```sh
 (
   set -eu
-  package_dir="skills/b-end-design-system"
+  package_dir="skills/jielv"
   if [ ! -f "$package_dir/SKILL.md" ]; then
     printf '%s\n' "找不到技能包中的 $package_dir/SKILL.md。" \
       '请从包含此文件的仓库根目录运行，或按旧版本随附的安装指南操作。' >&2
     exit 1
   fi
-  skill_dir="/absolute/path/to/your-project/.agents/skills/b-end-design-system"
-  # 用户级安装请改用： skill_dir="$HOME/.agents/skills/b-end-design-system"
+  skill_dir="/absolute/path/to/your-project/.agents/skills/jielv"
+  # 用户级安装请改用： skill_dir="$HOME/.agents/skills/jielv"
   mkdir -p "$(dirname "$skill_dir")"
   mkdir "$skill_dir"
   cp -R "$package_dir/." "$skill_dir/"
@@ -56,11 +58,11 @@ cd jielv
 ## 确认发现并调用
 
 在使用该 Skill 的项目中打开 Codex。CLI 或 IDE 扩展中运行 `/skills`，
-或输入 `$` 并选择 `b-end-design-system`；桌面应用中查看 Skills。
+或输入 `$` 并选择 `jielv`；桌面应用中查看 Skills。
 明确调用示例：
 
 ```text
-$b-end-design-system 请根据随附参考规范和检查清单审查客户列表页。
+$jielv 请根据随附参考规范和检查清单审查客户列表页。
 ```
 
 Codex 会自动检测 Skill 变化；未出现时重启 Codex。
@@ -74,11 +76,11 @@ Codex 会自动检测 Skill 变化；未出现时重启 Codex。
 ## 从使用项目运行可选审计
 
 进入使用该 Skill 的项目或任意工作目录，将 `skill_dir` 设为上方选定的绝对安装路径。
-用户级安装请改用 `skill_dir="$HOME/.agents/skills/b-end-design-system"`。
+用户级安装请改用 `skill_dir="$HOME/.agents/skills/jielv"`。
 将审计目标替换为真实存在的源码文件或目录：
 
 ```sh
-skill_dir="/absolute/path/to/your-project/.agents/skills/b-end-design-system"
+skill_dir="/absolute/path/to/your-project/.agents/skills/jielv"
 python3 "$skill_dir/scripts/audit-design-rules.py" "/absolute/path/to/your-project/src"
 ```
 
