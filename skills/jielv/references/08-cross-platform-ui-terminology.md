@@ -44,7 +44,7 @@
 
 ---
 
-## 3. 持续扩展词条约定
+## 3. 持续扩展词条约定与模板
 
 后续新增跨端界面零件拆解（如视频流、内容社区、桌面应用、iOS/Android/Web 原生控件）时，统一同步到本文件与 [`glossary.manifest.json`](../glossary.manifest.json)，每条至少明确：
 
@@ -52,3 +52,31 @@
 2. **适用端与触发方式**（Web / Mobile / Mini-Program / Desktop）；
 3. **何时使用 / 何时避免（`useWhen` / `avoidWhen`）**；
 4. **平台隐性红线**（防误触、显性可达、系统占位、无障碍边界）。
+
+### 词条扩展示例模板（可直接复制填写）
+
+Markdown 小节模板（写入本文件）：
+
+```markdown
+### x.x 零件中文名 (`Canonical English Name`)
+- **位置与触发**：说明所在界面区域、适用端与触发方式（点击/长按/右键/滑动）。
+- **适用边界**：何时使用，以及何时避免（`AvoidWhen`）。
+- **平台硬红线**：列出防误触、显性兜底、系统占位或无障碍约束（注明参考规范来源）。
+```
+
+JSON 词条模板（写入 [`glossary.manifest.json`](../glossary.manifest.json) 的 `entries`）：
+
+```json
+{
+  "id": "kebab-case-id",
+  "term": "零件中文名",
+  "english": "Canonical English Name",
+  "aliases": ["口语描述 1", "口语描述 2"],
+  "platforms": ["mobile", "web", "mini-program"],
+  "category": "overlay-menu",
+  "useWhen": ["明确适用场景"],
+  "avoidWhen": ["明确禁用场景"],
+  "rules": ["可执行硬红线 1", "可执行硬红线 2"],
+  "reference": "references/08-cross-platform-ui-terminology.md#x-x-零件中文名-canonical-english-name"
+}
+```

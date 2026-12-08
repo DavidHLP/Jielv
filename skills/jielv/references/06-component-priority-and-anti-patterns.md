@@ -44,7 +44,7 @@
 
 ---
 
-## 二、B 端高频反模式红线清单 (Anti-Patterns Redlines)
+## 二、高频前端与跨端交互反模式红线清单 (Anti-Patterns Redlines)
 
 在页面生成、审查和交付时，违反以下任一红线即判定为设计不合格：
 

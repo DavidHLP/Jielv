@@ -10,7 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](./LICENSE)
 [![AI Clients](https://img.shields.io/badge/Clients-Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Antigravity%20%7C%20Codex-059669?style=flat-square)](#快速开始与客户端安装)
-[![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-b-端六大经典页面骨架)
+[![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-六大经典业务页面骨架)
 [![Audit Gates](https://img.shields.io/badge/Audit%20Gates-32%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#自动化设计规则校验)
 
 [为什么需要](#为什么需要这个-skill) · [执行闭环](#执行闭环) · [核心能力](#核心能力) · [快速安装](#快速开始与客户端安装) · [自动化校验](#自动化设计规则校验) · [仓库结构](#仓库结构与使用前提)
@@ -27,7 +27,7 @@ AI 从来不缺写代码的能力，它真正缺少的是成体系的 **「设�
 
 | 典型 AI 生成痛点 | 接入本 Skill 后的确定性约束 |
 | :--- | :--- |
-| 粗暴堆砌 `Button + Input + Table`，缺乏业务骨架 | 从 **6 大 B 端经典页面骨架** 中唯一选型，按 `PageHeader → FilterPanel → DataSection → BulkActionBar` 组装 |
+| 粗暴堆砌 `Button + Input + Table`，缺乏页面结构与跨端零件共识 | 按场景对齐 **Web 10 区块 / 6 大经典业务骨架 / 移动与小程序容器规范**，并用 `glossary.manifest.json` 对齐零件术语 |
 | 查看列表详情直接弹出巨大模态框，遮死上下文 | 贯彻 **模态 ≠ 阻断**：查看与轻编辑首选侧边抽屉 (`Drawer`)，高危操作才使用 `ConfirmDialog` |
 | 表单填了一半，误点遮罩空白处静默关闭丢数据 | 录入与确认弹窗强制 `maskClosable={false}`，长表单内置脏检查离开拦截 |
 | 状态标签 (`Badge`) 红绿黄紫随机“彩虹配色”，刺眼难扫读 | 坚守 **Badge 80% 浅底深字法则** 与 6 大业务语义映射，严禁无语义乱配色 |
@@ -55,7 +55,7 @@ flowchart LR
 
 ## 核心能力
 
-### 1. B 端六大经典页面骨架
+### 1. 六大经典业务页面骨架
 
 补齐「组件库只讲零件」与「业务页面如何组织」之间的断层，覆盖常见后台高频场景（详见 [`references/05-page-templates-and-archetypes.md`](./skills/jielv/references/05-page-templates-and-archetypes.md)）：
 
@@ -103,7 +103,7 @@ flowchart LR
 
 - **Linear / Apple Notes 极简基准**：简单目的、简单架构、简单设计、简单实现；清除“这里展示了所有……”类占位废话与无意义眉标，低频说明按需折叠进 `Tooltip` / `Alert`。
 - **全局收敛与 4px 栅格**：全页单一强调色、字号 $\le 4$ 档；圆角与色彩收敛为全局 Token；间距严格遵循 4px 倍数与对称内边距。
-- **AI 协作防注意力稀释协议 (AX)**：用外置 `components.manifest.json`、规范手册与模板替代口头重复约定；同一问题反复修改超过 5 轮未果时，果断开新会话并仅投喂最小充分切片上下文。
+- **AI 协作防注意力稀释协议 (AX)**：用外置 `components.manifest.json`、`glossary.manifest.json`、规范手册与模板替代口头重复约定；同一问题反复修改超过 5 轮未果时，果断开新会话并仅投喂最小充分切片上下文。
 
 ### 6. 表单语义、视觉精微与语义区块契约 (EP25/27/28/29/30/32)
 
@@ -180,11 +180,14 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
   skill_dir="$PWD/.agents/skills/jielv"
   test -f "$skill_dir/SKILL.md"
   test -f "$skill_dir/references/05-page-templates-and-archetypes.md"
+  test -f "$skill_dir/references/08-cross-platform-ui-terminology.md"
+  test -f "$skill_dir/references/09-frontend-engineering-essentials.md"
   test -f "$skill_dir/templates/list-page-template.tsx"
   test -f "$skill_dir/templates/vue/list-page-template.vue"
   test -f "$skill_dir/templates/angular/list-page-template.component.ts"
   test -f "$skill_dir/templates/svelte/list-page-template.svelte"
   python3 -m json.tool "$skill_dir/components.manifest.json" >/dev/null
+  python3 -m json.tool "$skill_dir/glossary.manifest.json" >/dev/null
   sample=$(mktemp -d)
   trap 'rm -r -- "$sample"' EXIT
   printf '<main />\n' > "$sample/clean.tsx"
@@ -246,12 +249,12 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
 <summary>点击展开通用 Prompt</summary>
 
 ```markdown
-请你扮演一名资深高级 UI/UX 设计专家与前端工程架构师。
-在接下来的 B 端页面设计与前端代码生成中，你必须 100% 遵守以下设计系统硬门禁：
-1. 页面骨架：从查询列表、分组表单、高级详情、指标看板、系统设置、异常结果六大骨架中精准选型，杜绝组件乱堆；
-2. 浮层选型：查看详情与轻编辑首选侧边抽屉 (Drawer) 以保留背景上下文；高危删除才使用 ConfirmDialog，且含表单/确认弹窗必须设置 maskClosable={false}；
-3. 原子规范：一个独立操作区最多 1 个 Primary 按钮；审批通过/驳回保持中性样式；Badge 坚守 80% 浅底深字法则；数值金额列右对齐并启用 tabular-nums；按钮覆盖含 Loading 与 Focus-visible 在内的 6 种状态；
-4. 视觉与出海：页面默认纯平，使用 0.5px 精细微边框，内外容器遵循同心圆角 R_outer = R_inner + Padding；按钮禁止写死固定像素宽度，行高 >= 1.5；去除所有无意义占位废话。
+请你扮演一名资深前端工程架构师与跨端 UI/UX 设计专家。
+在接下来的前端页面设计与代码生成（Web / 移动端 / 小程序 / 落地页 / 管理后台）中，你必须严格遵守以下通用前端与设计系统硬门禁：
+1. 术语与页面结构：使用标准界面零件名与语义 HTML（`<header>`/`<nav>`/`<main>`/`<footer>`、Hero/CTA、Typing Indicator、Context Menu、Section Index、Capsule Button）；按场景选用 Web 10 区块、六大经典业务骨架或移动/小程序容器规范；
+2. 浮层、隐藏态与防丢数据：查看详情与轻编辑首选侧边抽屉 (Drawer)，移动端 Bottom Sheet 遵循 30%/60%/80% 三分屏；Context Menu 严禁独占入口；高危删除才使用 ConfirmDialog，且含表单/确认弹层必须 `maskClosable={false}`；
+3. 原子、跨端防误触与状态闭环：单操作区最多 1 个 Primary 按钮，审批二选一保持中性；按钮完整覆盖含 Loading（锁点击防重）与 Focus-visible 在内的 6 态；Switch 拨即生效禁入保存表单，Checkbox 联动 `<label>` 且支持 `indeterminate`，Radio 必设默认项；Badge 坚守 80% 浅底深字法则；带右侧字母索引条的列表行尾严禁放小箭头；小程序顶栏必须预留右上角胶囊占位并防抢点；实时输入提示空闲隐藏；
+4. 视觉、出海与工程安全：页面默认纯平，优先 0.5px 微边框与同心圆角，深色模式用深灰非纯黑、越靠前越亮；按钮禁写死固定像素宽，行高 >= 1.5，数值列右对齐启用 `tabular-nums`；动作 `<button>` 与跳转 `<a>` 分离，表单非提交按钮显式 `type="button"`，严禁未清洗 XSS 注入与前端硬编码密钥，外链带 `rel="noopener noreferrer"`。
 ```
 
 </details>
@@ -371,7 +374,7 @@ Jielv（界律）是 [Ludi-Herry/b-end-design-system-skill](https://github.com/L
 
 ## 贡献与开源协议
 
-欢迎提交 Issue 和 Pull Request，分享你在真实 B 端业务中总结的反模式、组件配方或审计规则！
+欢迎提交 Issue 和 Pull Request，分享你在真实前端业务与跨端交互场景中总结的界面零件、反模式、组件配方或审计规则！
 
 - 提交改动前请先阅读 [贡献指南 (`CONTRIBUTING.md`)](./CONTRIBUTING.md)，了解本地校验命令、跨文档规范同步与提交流程。
 - 本项目基于 [MIT License](./LICENSE) 开源，个人学习、团队规范建设与商业项目落地均可自由使用与二次定制；来源、上游链接与版权信息见[来源与归属](#来源与归属)。

@@ -134,22 +134,7 @@ class SkillInstallTests(unittest.TestCase):
         manifest = json.loads((installed / "components.manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], SKILL)
         self.assertTrue(manifest["components"])
-        glossary = json.loads((installed / "glossary.manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(glossary["name"], SKILL)
-        self.assertTrue(glossary["entries"])
-        seen_ids = set()
-        required_keys = {
-            "id", "term", "english", "aliases", "platforms",
-            "category", "useWhen", "avoidWhen", "rules", "reference",
-        }
-        for entry in glossary["entries"]:
-            self.assertTrue(required_keys.issubset(entry), entry)
-            self.assertNotIn(entry["id"], seen_ids)
-            seen_ids.add(entry["id"])
-            ref_file = entry["reference"].split("#", 1)[0]
-            self.assert_nonempty_file(installed / ref_file)
-        for expected_id in ("typing-indicator", "context-menu", "section-index", "capsule-button"):
-            self.assertIn(expected_id, seen_ids)
+        self.assert_glossary_manifest(installed)
         self.assertEqual((installed / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         clean = self.project / "clean.tsx"
         clean.write_text("<main />", encoding="utf-8")
@@ -165,6 +150,47 @@ class SkillInstallTests(unittest.TestCase):
         )
         output = self.run_command(sys.executable, "-B", str(audit), str(violation), expected_exit=1)
         self.assertIn("DS-001", output)
+
+    def assert_glossary_manifest(self, installed):
+        glossary = json.loads((installed / "glossary.manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(glossary["name"], SKILL)
+        self.assertTrue(isinstance(glossary.get("entries"), list) and glossary["entries"])
+        seen_ids = set()
+        str_fields = ("id", "term", "english", "category", "reference")
+        list_fields = ("aliases", "platforms", "useWhen", "avoidWhen", "rules")
+        heading_slugs_cache = {}
+        for entry in glossary["entries"]:
+            for key in str_fields:
+                value = entry.get(key)
+                self.assertIsInstance(value, str, f"{entry.get('id')}.{key}")
+                self.assertTrue(value.strip(), f"{entry.get('id')}.{key} is empty")
+            for key in list_fields:
+                value = entry.get(key)
+                self.assertIsInstance(value, list, f"{entry.get('id')}.{key}")
+                self.assertTrue(value, f"{entry.get('id')}.{key} is empty")
+                for item in value:
+                    self.assertIsInstance(item, str, f"{entry.get('id')}.{key}")
+                    self.assertTrue(item.strip(), f"{entry.get('id')}.{key} contains blank item")
+            self.assertNotIn(entry["id"], seen_ids)
+            seen_ids.add(entry["id"])
+            ref_parts = entry["reference"].split("#", 1)
+            ref_path = installed / ref_parts[0]
+            self.assert_nonempty_file(ref_path)
+            if len(ref_parts) == 2:
+                anchor = ref_parts[1]
+                if ref_path not in heading_slugs_cache:
+                    slugs = set()
+                    for line in ref_path.read_text(encoding="utf-8").splitlines():
+                        match = re.match(r"^#{1,6}\s+(.*)$", line)
+                        if match:
+                            heading = match.group(1).strip().lower()
+                            heading = re.sub(r"[^\w\s-]", "", heading)
+                            heading = heading.replace(" ", "-")
+                            slugs.add(heading)
+                    heading_slugs_cache[ref_path] = slugs
+                self.assertIn(anchor, heading_slugs_cache[ref_path], entry["reference"])
+        for expected_id in ("typing-indicator", "context-menu", "section-index", "capsule-button"):
+            self.assertIn(expected_id, seen_ids)
 
     def assert_gradient_palettes(self, installed, skill_text):
         css_path = installed / "templates/gradient-palettes/gradient-palettes.css"
