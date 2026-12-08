@@ -34,7 +34,7 @@ cd jielv
 
 目标已存在时，`mkdir` 会使复制流程停止，保留原有内容。如果复制中途失败，请先检查新建目录再重试。
 
-使用文件管理器时，同样先检查源包，再新建目标目录；若目标已存在则停止。复制整个包的内容，确保 `SKILL.md`、`LICENSE`、`components.manifest.json` 与 `references/`、`templates/`、`scripts/` 直接位于目标目录内。
+使用文件管理器时，同样先检查源包，再新建目标目录；若目标已存在则停止。复制整个包的内容，确保 `SKILL.md`、`LICENSE`、`components.manifest.json`、`glossary.manifest.json` 与 `references/`、`templates/`、`scripts/` 直接位于目标目录内。
 
 ## 验证安装
 

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "jielv",
   "version": "1.0.0",
-  "description": "B端设计系统、组件选型否定判据、页面模板与视觉门禁的机器可读契约",
+  "description": "全端通用前端设计系统、组件选型否定判据、页面模板与视觉门禁的机器可读契约",
   "components": [
     {
       "name": "Button",
@@ -86,6 +86,39 @@
       "doNot": [
         "不可缺少已选中数量的具体告知",
         "批量危险操作必须联动 ConfirmDialog"
+      ]
+    },
+    {
+      "name": "TypingIndicator",
+      "category": "primitive",
+      "layoutRole": "realtime-status-indicator",
+      "useWhen": ["即时通讯、协同会话等需要双向实时同步输入状态的顶部或状态行提示"],
+      "avoidWhen": ["异步工单留言、非实时评论等无实时连接场景", "无人输入时的常驻占位"],
+      "doNot": [
+        "严禁在无人打字时显示“对方未输入”等冗余占位内容，空闲时必须完全隐藏",
+        "严禁导致聊天顶栏反复抖动跳位"
+      ]
+    },
+    {
+      "name": "ContextMenu",
+      "category": "composite",
+      "layoutRole": "item-context-overlay",
+      "useWhen": ["聊天列表、目录或卡片项上通过长按或右键快速呼出与当前条目强相关的快捷操作"],
+      "avoidWhen": ["承载全局操作或跨模块跳转", "作为某项功能的唯一不可替代入口"],
+      "doNot": [
+        "严禁将核心功能做成上下文菜单独占入口，菜单内所有操作在显性界面也必须能找到",
+        "高危不可逆操作不可跳过 ConfirmDialog 二次确认"
+      ]
+    },
+    {
+      "name": "SectionIndex",
+      "category": "composite",
+      "layoutRole": "alphabetical-list-navigation",
+      "useWhen": ["通讯录、客户或城市目录等按首字母/拼音有序分组的长列表快速跳转"],
+      "avoidWhen": ["一屏内可扫完的短列表", "按时间或权重动态排序、无稳定分组锚点的列表"],
+      "doNot": [
+        "严禁在带右侧索引条的列表行尾再放置小箭头（Chevron）或其他可点击尾置控件，防止右侧边缘高频误触",
+        "严禁让索引条遮挡列表行尾文案或状态标签"
       ]
     }
   ],

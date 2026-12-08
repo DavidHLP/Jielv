@@ -2,22 +2,22 @@
 
 # Jielv · 界律
 
-**B 端设计系统的可执行规范。for AI agents.**
+**全局通用前端专业知识与跨端 UI/UX 设计系统底座。for AI agents.**
 
-让 AI 生成的企业级后台界面，拥有资深 UI/UX 设计师的克制、秩序与工程严谨度。
+让 AI 在 Web 官网、移动 App、微信小程序、即时通讯、SaaS 与企业后台中，稳定输出资深 UI/UX 设计师与前端架构师水准的界面与代码。
 
 **简体中文** · [English](./README.en.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](./LICENSE)
 [![AI Clients](https://img.shields.io/badge/Clients-Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Antigravity%20%7C%20Codex-059669?style=flat-square)](#快速开始与客户端安装)
 [![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-b-端六大经典页面骨架)
-[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-25%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#自动化设计规则校验)
+[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-32%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#自动化设计规则校验)
 
 [为什么需要](#为什么需要这个-skill) · [执行闭环](#执行闭环) · [核心能力](#核心能力) · [快速安装](#快速开始与客户端安装) · [自动化校验](#自动化设计规则校验) · [仓库结构](#仓库结构与使用前提)
 
 </div>
 
-> **Jielv（界律）** 是独立维护的 B 端设计系统 Skill；来源、许可与维护信息见[来源与归属](#来源与归属)，已有旧版安装时先阅读[旧版迁移](#旧版迁移)。
+> **Jielv（界律）** 已升级为**全局通用前端专业知识与跨端 UI/UX 设计系统底座**（覆盖 Web、移动端、小程序、落地页、聊天协作与管理后台，可供 AI Agent 与其他任意 Skill 共享获取）；来源、许可与维护信息见[来源与归属](#来源与归属)，已有旧版安装时先阅读[旧版迁移](#旧版迁移)。
 
 ---
 
@@ -34,21 +34,21 @@ AI 从来不缺写代码的能力，它真正缺少的是成体系的 **「设�
 | `1px solid #000` 粗黑线、卡片套卡片、大阴影滥用与裁切 | **页面默认平** + **0.5px 微边框** + **同心圆角** ($R_{outer} = R_{inner} + Padding$)，阴影仅留给真实浮层 |
 | 按钮写死 `w-20` 出海翻译撑爆布局，表格数字跳动不齐 | **短词膨胀防护** + 行高 $\ge 1.5$ 防音标削顶 + RTL 逻辑属性 + `tabular-nums` 等宽数字右对齐 |
 
-本仓库将企业级 B 端设计系统与交互法则转化为 **AI 可直接读取并执行的规则层、机器可读契约、多框架页面模板与自动化审计脚本**，适用于 Cursor、Windsurf、Claude Code、Google Antigravity、Codex 及任意主流大模型。
+本仓库将跨端 UI/UX 设计系统、界面零件术语、无障碍与通用前端工程规范转化为 **AI 可按需检索执行的全局知识底座、机器可读术语与组件契约、多框架页面模板与自动化审计脚本**，适用于 Cursor、Windsurf、Claude Code、Google Antigravity、Codex 及任意主流大模型。
 
 ---
 
 ## 执行闭环
 
-每次接收 B 端页面设计、实现或代码审查任务时，AI 按 `SKILL.md` 定义的 6 步工作流推进，确保从骨架选型到交付验收全程可控：
+每次接收前端界面设计、跨端交互实现或代码审查任务时，AI 先通过 `SKILL.md` 的**按需检索路由表**定位对应专题手册，再按 6 步工作流推进，确保从术语对齐、骨架选型到交付验收全程可控：
 
 ```mermaid
 flowchart LR
-    S1["1. 需求解构<br/>实体 / 角色 / 频次"] --> S2["2. 骨架匹配<br/>6 大页面原型"]
-    S2 --> S3["3. 布局组装<br/>Header / Filter / Data"]
-    S3 --> S4["4. 否定判据<br/>7 大 avoidWhen"]
-    S4 --> S5["5. 原子门禁<br/>6 态 / 微边框 / i18n"]
-    S5 --> S6["6. 闭环验收<br/>25 项走查 + 脚本审计"]
+    S1["1. 术语与需求对齐<br/>端侧 / 零件词典"] --> S2["2. 结构与骨架匹配<br/>10 区块 / 6 原型 / 容器"]
+    S2 --> S3["3. 否定判据<br/>7 大 avoidWhen"]
+    S3 --> S4["4. 原子与视觉<br/>6 态 / 深色 / 光学"]
+    S4 --> S5["5. 工程与 i18n<br/>语义 DOM / a11y / 安全"]
+    S5 --> S6["6. 闭环验收<br/>32 项走查 + 脚本审计"]
 ```
 
 ---
@@ -111,6 +111,11 @@ flowchart LR
 - **光学居中三处修正（EP27）**：播放三角按视觉重心居中，圆/方混排避免机械对齐，按钮文字用 CSS `text-box: trim-both cap alphabetic` 裁切上下余白。
 - **深色模式四铁律与阴影四参数（EP28/29）**：使用深灰而不是纯黑，越靠前的层级越亮，语义色单独配置暗色版本且对比度 $\ge 4.5:1$，白底图片在暗色模式下降亮度；浮层阴影统一采用顶部单光源（X=0, Y>0）、Blur > Y、Spread $\le 0$、单层纯黑不透明度 $\le 20\%$ 或用底色降明度。
 - **标准区块术语与加载/空态边界（EP30/32）**：对齐网页与产品页的 10 大标准区块和 HTML 语义标签，整页加载用骨架屏、局部加载用转圈，`< 1s` 不显示加载态，`> 10s` 使用进度条和取消出口，空状态禁止纯白留空。
+
+### 7. 跨端界面零件术语库与通用前端工程底线
+
+- **跨端界面零件词典（`glossary.manifest.json` + `references/08`）**：沉淀口语描述到专业零件名的机器可读映射与平台硬规则——覆盖聊天**输入状态提示**（双向推送、空闲隐藏）、**上下文菜单**（长按/右键仅放当前项操作，且所有操作须在显性界面可达）、通讯录**字母索引条**（有索引时行尾严禁再放小箭头防误触）以及小程序右上角**胶囊按钮**（不可改内容、仅切深浅色、必须预留占位并防邻近按钮抢点）。
+- **通用前端工程、无障碍与安全硬门禁（`references/09`）**：覆盖动作 `<button>` 与跳转 `<a>` 分离、`overflow` 防裁投影与破坏 `sticky`、异步提交幂等防重与 `AbortController` 竞态清理、Core Web Vitals 防 CLS 抖动、WCAG 2.1 AA 焦点与对比度，以及防 XSS 注入、外链隔离与零前端密钥硬编码。
 
 ---
 
@@ -263,7 +268,7 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
 python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 25 项完整人工走查。
+> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 32 项完整人工走查。
 
 **退出码语义**：
 
@@ -319,18 +324,21 @@ jielv/
 │
 ├── scripts/                                  # 回归测试与测试样例
 │
-└── skills/jielv/                             # 可独立安装的完整资源包
-    ├── SKILL.md                                  # 核心执行引擎、6 步工作流与底层红线
+└── skills/jielv/                             # 可独立安装的全局通用前端底座资源包
+    ├── SKILL.md                                  # 按需检索路由表、6 步工作流与全端底层红线
     ├── LICENSE
     ├── components.manifest.json                  # 机器可读组件清单、否定判据与页面原型契约
+    ├── glossary.manifest.json                    # 机器可读跨端界面零件与口语别名词典
     ├── references/                               # 模块化深度规范库（按需检索）
-    │   ├── 01-design-tokens-and-foundations.md   # 色彩、排版、0.5px 微边框、同心圆角、去 AI 味铁律
+    │   ├── 01-design-tokens-and-foundations.md   # 色彩、深色模式、0.5px 微边框、同心圆角、光学居中与排版
     │   ├── 02-primitive-components.md            # Button 6 态与层级、Badge 映射、输入控件否定判据
-    │   ├── 03-overlays-dialog-drawer.md          # 模态与阻断解耦、Modal vs Drawer 决策树与尺寸规范
-    │   ├── 04-composite-components.md            # DataGrid 对齐与冻结列、FilterPanel 三态、DescriptionGrid
-    │   ├── 05-page-templates-and-archetypes.md   # 六大页面骨架、数据查询架构与跨端断点
-    │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据与 40+ 条高频反模式红线
-    │   └── 07-design-system-audit-checklist.md   # 25 项视觉、交互、i18n 与无障碍交付硬门禁
+    │   ├── 03-overlays-dialog-drawer.md          # 模态与阻断解耦、Modal vs Drawer vs Bottom Sheet 决策树
+    │   ├── 04-composite-components.md            # DataGrid 对齐与横滚隔离、FilterPanel、五态与加载边界
+    │   ├── 05-page-templates-and-archetypes.md   # 六大业务页面骨架、数据查询架构、跨端断点与 Web 10 区块
+    │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据、高频反模式与出海 i18n/RTL 红线
+    │   ├── 07-design-system-audit-checklist.md   # 32 项跨端视觉、交互、i18n、无障碍与前端工程交付硬门禁
+    │   ├── 08-cross-platform-ui-terminology.md   # 微信/聊天/通讯录/小程序 4 零件、Web 10 区块与零件词典
+    │   └── 09-frontend-engineering-essentials.md # 语义 DOM、滚动/sticky 避坑、异步防重、CLS、WCAG 与安全底线
     ├── templates/                                # React、Vue、Angular、Svelte 参考组件与独立色板模板
     │   ├── README.md                             # 模板消费端依赖与接入前提
     │   ├── gradient-palettes/                    # 独立纯 CSS 渐变色板规范（20 款纹理渐变 + 10 款日式 UI 渐变）

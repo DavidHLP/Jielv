@@ -1,102 +1,110 @@
 ---
 name: jielv
-description: "Jielv（界律）：B端工业级设计系统与组件规范执行Skill。将资深UI/UX设计系统、组件选型否定判据(avoidWhen/doNot)、弹窗抽屉模态解耦、六大业务页面模板骨架、0.5px微边框与光学同心圆角转化为可执行的AI生成与审查约束。用于B端页面设计、组件搭建、代码审查与高保真原型还原。"
+description: "Jielv（界律）：全局通用前端专业知识与跨端 UI/UX 设计系统底座（Web、移动端、小程序、落地页、聊天协作与管理后台全端通用）。汇聚跨端界面零件标准术语与口语映射（输入状态提示、上下文菜单、字母索引条、小程序胶囊、网页 10 大区块）、组件选型否定判据(avoidWhen/doNot)、弹窗抽屉模态解耦、深色模式与光学精微、国际化/无障碍与通用前端工程安全底线，并内置多框架参考模板与静态审计脚本。用于任意前端页面设计、组件搭建、代码审查、原型还原，或供其他 Skill 共享获取前端专业知识。"
 version: 1.0.0
-tags: [jielv, design-system, ui-ux, b-end, components, rules, archetypes]
+tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, components, a11y, i18n, web-engineering]
 ---
 
-# Jielv（界律）· B 端设计系统 AI 执行引擎
+# Jielv（界律）· 全局通用前端专业知识与 UI/UX 设计系统底座
 
-本 Skill 是面向 AI 编程助手（Agent、Claude Code、Cursor、Windsurf、Codex 等）的可执行设计系统指令层。一切向 **Linear 官网与 Apple Notes 的极致简洁**看齐：简单目的、简单架构、简单设计、简单实现；每个决策必须同时提升 **UX（用户体验）、DX（开发者体验）与 AX（智能体体验）**。
+本 Skill 是面向所有 AI 编程助手（Agent、Claude Code、Cursor、Windsurf、Codex 等）以及**其他任意 Skill 共享调用**的通用前端专业知识底座，覆盖 Web 官网、移动 App、微信小程序、即时通讯、SaaS 与企业后台等全端场景。一切向 **Linear 与 Apple Notes 的极致简洁**看齐：简单目的、简单架构、简单设计、简单实现；每个决策必须同时提升 **UX（用户体验）、DX（开发者体验）与 AX（智能体体验）**。
 
 ---
 
-## 核心执行工作流 (Standard Workflow)
+## 按需检索路由表 (Progressive Disclosure Router)
 
-每当接收到任何 B 端界面生成、修改或审查需求时，按以下六步顺序执行：
+先判断当前前端任务命中的知识分支，**只读取对应手册**，不要一次吞下无关章节：
 
+| 任务分支 / 触发信号 | 优先读取 | 解决什么问题 |
+| --- | --- | --- |
+| 口语界面描述映射为专业零件名；聊天、通讯录、移动端、微信小程序或落地页区块 | [`glossary.manifest.json`](./glossary.manifest.json) + [`references/08-cross-platform-ui-terminology.md`](./references/08-cross-platform-ui-terminology.md) | 消除 AX 指代歧义；落实输入状态提示、上下文菜单、字母索引条、小程序胶囊与 Web 10 区块红线 |
+| 色彩、深色模式、0.5px 微边框、同心圆角、光学居中、阴影四参数、字阶与去 AI 味 | [`references/01-design-tokens-and-foundations.md`](./references/01-design-tokens-and-foundations.md) | 视觉物理法则、深色模式四铁律、光学居中 3 处修正、阴影防裁切与等宽数字 |
+| 按钮、Switch/Checkbox/Radio/Select、Badge/红点与基础原子控件 | [`references/02-primitive-components.md`](./references/02-primitive-components.md) | Button 五层级与 6 态、Switch/Checkbox/Radio 三分法、Badge 浅底深字与 99+ 红点 |
+| 弹窗、抽屉、底部面板、气泡确认、高危操作阻力与列表进详情 | [`references/03-overlays-dialog-drawer.md`](./references/03-overlays-dialog-drawer.md) | 模态≠阻断、浮层选型决策树、Bottom Sheet 三分屏、`maskClosable={false}` |
+| 数据表格、筛选栏、描述列表、批量浮条、导入流与五态/加载边界 | [`references/04-composite-components.md`](./references/04-composite-components.md) | 表格三向对齐与横滚隔离、五态全覆盖、`<1s`/`>10s` 加载与空态边界 |
+| 通用业务页面骨架、数据查询架构、跨端响应式断点与 Web 10 大区块 | [`references/05-page-templates-and-archetypes.md`](./references/05-page-templates-and-archetypes.md) | 6 大常见页面原型、查询分层与时间防呆、跨端断点、官网 10 区块语义 |
+| 组件选型否定判据、高频反模式、出海 i18n 与 RTL 镜像 | [`references/06-component-priority-and-anti-patterns.md`](./references/06-component-priority-and-anti-patterns.md) + [`components.manifest.json`](./components.manifest.json) | 7 大 `avoidWhen` 退出条件、短词膨胀、音标防削顶、RTL 逻辑属性与 5 大 LTR 特例 |
+| 语义 HTML、CSS 滚动/`sticky` 避坑、异步防重与竞态、CLS 性能、WCAG 无障碍与前端安全 | [`references/09-frontend-engineering-essentials.md`](./references/09-frontend-engineering-essentials.md) | `<button>`/`<a>` 分离、`overflow` 防破坏 `sticky`、幂等防重、焦点锁与 XSS/零密钥底线 |
+| 交付前系统走查与验收 | [`references/07-design-system-audit-checklist.md`](./references/07-design-system-audit-checklist.md) | 32 项跨端视觉、交互、i18n、无障碍与前端工程硬门禁 |
+
+---
+
+## 标准执行工作流 (Standard Workflow)
+
+接收到前端页面生成、修改或代码审查需求时，按需走通以下六步：
+
+```text
+[步骤 1: 需求解构与术语对齐] ──► 明确端侧平台、核心角色与标准零件名 (glossary + references/08)
+        │
+[步骤 2: 结构与骨架匹配]    ──► 选定页面结构：落地页 10 区块 / 6 大通用业务骨架 / 移动与小程序容器 (references/05 & 08)
+        │
+[步骤 3: 选型否定判据]      ──► 执行 7 大 avoidWhen 与浮层决策树：Modal vs Drawer vs Sheet vs Page (references/03 & 06)
+        │
+[步骤 4: 原子与视觉约束]    ──► 坚守 Button 6 态、Switch/Checkbox/Radio、深色模式、光学居中与 4px 栅格 (references/01 & 02)
+        │
+[步骤 5: 工程、i18n 与安全] ──► 落实语义 DOM、异步防重、滚动隔离、短词膨胀、RTL、WCAG 与 XSS 底线 (references/06 & 09)
+        │
+[步骤 6: 闭环走查]          ──► 对照 32 项硬门禁走查表并按需运行静态审计脚本 (references/07)
 ```
-[步骤 1: 需求解构] ──► 抽取实体角色、核心对象、操作频次与生命周期状态
-        │
-[步骤 2: 模板匹配] ──► 从六大页面骨架中唯一确定页面形态 (references/05)
-        │
-[步骤 3: 布局骨架] ──► 搭建 PageHeader -> FilterPanel -> DataSection -> BulkActionBar
-        │
-[步骤 4: 选型判据] ──► 执行 7 大否定判据，确定 Modal vs Drawer vs Page (references/03 & 06)
-        │
-[步骤 5: 原子约束] ──► 坚守 Button 6 态与唯一主操作、Badge 浅底深字、4px 栅格 (references/01 & 02)
-        │
-[步骤 6: 闭环走查] ──► 运行 30 项设计系统硬门禁与五态检查 (references/07)
-```
 
 ---
 
-## 必须遵守的三大底层硬红线 (Non-Negotiable Redlines)
+## 全端通用底层硬红线 (Non-Negotiable Redlines)
 
-1. **绝对禁止粗黑边框与机器居中**：
-   - 分割线与卡片边框优先采用 **0.5px 精细微边框**（如 `border: 1px solid rgba(226, 232, 240, 0.7)`）。
-   - 外层与内层元素必须满足**同心圆角几何法则**：$R_{outer} = R_{inner} + Padding$。
-   - 图标+文字按钮做光学重心微调，模态弹窗垂直位置固定于视口 38.2% 黄金分割位。
+1. **视觉克制与光学精微**：
+   - **页面默认平 + 0.5px 微边框**：常规卡片默认纯平，用半透明微边框切分，阴影仅留给真实浮层并守住顶部单光源四参数（`X=0, Y>0`, `Blur > Y`, `Spread ≤ 0`, 单层黑透明度 `≤ 20%`），同时留足防 `overflow` 裁切余量。
+   - **同心圆角与光学居中**：满足 $R_{outer} = R_{inner} + Padding$；播放三角按重心居中（右移约 $w/6$）、圆/方同列圆形视觉过冲、按钮文字用 `text-box: trim-both cap alphabetic` 裁切余白、弹窗锚定视口 38.2% 黄金分割位。
+   - **深色模式四铁律**：背景用深灰不用纯黑；越靠前越亮；语义色单独配暗版（正文对比度 $\ge 4.5:1$）；白底图片适度压暗。
 
-2. **操作区与业务状态严肃性**：
-   - **主操作唯一**：一个独立操作区域（页头、表格工具栏、弹窗底栏）**最多只能有 1 个 Primary 主按钮**。
-   - **审批与责任二选一中立**：“审批通过”与“驳回”均采用次级按钮样式，严禁用视觉色差诱导用户。
-   - **Badge 80% 浅底深字黄金法则**：严禁无业务语义的彩虹乱配色；严禁用深色刺眼底色；必须带明确业务文案。
+2. **交互语义与状态严肃性**：
+   - **主操作唯一与中立审批**：单个独立操作区最多 1 个 Primary 主按钮；“通过 / 驳回”等责任二选一采用同等次级样式。
+   - **Button 6 态与选择控件三分**：按钮覆盖含 **Loading（转圈+锁点击防重）** 与 **Focus-visible（严禁裸删 `outline`）** 在内的 6 态；拨即生效用 `Switch`（禁入保存表单、禁用问句），随表提交或多选用 `Checkbox`（绑定 `<label>`、支持 `indeterminate`），互斥项用 `Radio`（必设默认项）。
+   - **Badge 80% 浅底深字与五态边界**：Badge 严禁彩虹乱配色且必带业务文案；数据区块覆盖五态——`< 1s` 不闪 loading、局部小模块用 Spinner、整页固定结构用骨架屏、`> 10s` 用进度条+取消出口、空状态严禁留白。
 
 3. **浮层防丢失与破坏性阻力**：
-   - **弹窗防手滑丢失**：含录入表单的 Dialog/Modal 必须显式设置 `maskClosable={false}`。
-   - **模态 ≠ 阻断**：查看详情优先使用**侧边抽屉 (Drawer)** 或同页展开，保留列表背景上下文；需要独立协同分享时使用独立整页；避免无脑使用居中阻断弹窗。
-   - **高危操作阻力**：删除、清空、扣费必须使用 `ConfirmDialog`，标题中立交代对象，描述交代不可逆后果，按钮采用明确动宾文案（如“彻底删除”）。
+   - **模态 ≠ 阻断**：查看详情与轻编辑优先侧边抽屉 (`Drawer`) 或同页展开，保留上下文；移动端 Bottom Sheet 遵循 30%/60%/80% 三分屏法则。
+   - **防手滑与高危阻力**：含录入表单或高危确认的弹层必须 `maskClosable={false}`；删除/清空/扣费使用 `ConfirmDialog`，标题中立交代对象、描述交代不可逆后果、主危险按钮禁止默认聚焦。
 
-4. **出海国际化与高级排版硬约束**：
-   - **短词膨胀防护**：欧系语言短词翻 2–3 倍，严禁对操作按钮写死 `w-20` 等固定像素，必须弹性自适应；出海表单首选 Top-Label 上下结构。
-   - **音标防削顶与 RTL 逻辑属性**：多语言行高 $\ge 1.5$ 且杜绝滥用 `overflow: hidden` 削掉泰语/阿语音标；阿语界面用 CSS 逻辑属性，但进度条与数字强制保持 LTR。
-   - **等宽数字与防孤字成行**：指标看板、倒计时与表格数值锁死 `tabular-nums` 防抖；关键标题启用 `text-wrap: balance`。
+4. **跨端高频零件与平台红线**：
+   - **输入状态提示 (`Typing Indicator`)**：聊天等实时协同场景双向推送，**无人输入时完全隐藏、什么都不显示**。
+   - **上下文菜单 (`Context Menu`)**：长按/右键唤出且仅放当前条目相关操作；因平时隐藏，**所有操作在显性界面也必须能找到**，严禁独占入口。
+   - **字母索引条 (`Index` / `Section Index`)**：通讯录等有序长列表右侧提供字母索引；**有索引的列表行尾严禁再放小箭头或其他尾置控件**防误触。
+   - **小程序胶囊按钮 (`Capsule Button`)**：每页右上角宿主常驻、不可改内容且仅切深浅色；**自定义顶栏必须空出安全占位，邻近按钮留出间距防抢点**。
+   - **Web 10 大标准区块**：落地页与产品入口对齐 `<header>`/`<nav>`/`<footer>` 与 Hero（仅放顶区、CTA $\le 2$、动词开头）。
 
-5. **数据界面四大骨架与去 AI 味纯粹性**：
-   - **查询分层与按钮防卡死**：高频筛选平铺 3–4 个靠左，大数据量/慢查询必须提供查询按钮，严禁每改一字全局卡死转圈；时间区间胶囊 Pills 外露，双日历设置最大跨度防呆；树形标签按父级收拢防炸框。
-   - **页面默认平 (Zero Shadow on Cards)**：常规卡片默认纯平，采用 0.5px 微边框切分，阴影只留给离屏真实浮层，禁止卡片套卡片与滥用发光。
-   - **单一强调色与字号 $\le 4$ 档**：全页仅 1 个彩色行动按钮，其余中性暖灰；字号严格限定 4 档；清除无意义 eyebrow 悬顶小标签。
-
-6. **极简去 AI Slop 五指令与原子 6 态（EP21/22/24）**：
-   - **空间即解释与按频次折叠 UX 文案**：删除标语、辅助文本与次要标签，让布局本身发挥解释作用；低频说明用 `Tooltip`/`Alert` 折叠收纳，不常驻显示，文案严禁营销感或轻浮口语。
-   - **全局变量 + 4px 对称网格**：圆角、色彩全部收敛为全局 CSS Token，条件允许且性能无忧时采用连续圆角；所有间距严格使用 4 的倍数，元素嵌套必要时上下左右四边内边距一致。
-   - **按钮 6 种完整状态**：Default / Hover / Active / Disabled / **Loading（转圈+锁点击防重复付款）** / **Focus-visible（Tab 聚焦外框，严禁 `outline: none`）**，并附组件 Do/Don't 范例。
-   - **AI 协作防死循环协议（AX）**：外置 `Design Token` 与页面模板组装，不靠对话口头约定；同一问题反复修改超过 5 轮未果时，立即开新窗口并只投喂最小充分切片上下文（避免注意力稀释与中途迷失）。
-
-7. **表单语义三分法、光学/深色/阴影精微门禁与标准区块术语（EP25/27/28/29/30/32）**：
-   - **Switch / Checkbox / Radio 严格三分（EP25）**：拨即生效用 **Switch**（严禁塞入需点击“保存”的长表单，标签写开启态正向陈述、禁用问句）；多选或需点提交的单项确认用 **Checkbox**（单项协议默认不勾、点击旁边文字 `<label>` 同步勾选、全选部分子项支持半选态 `indeterminate`）；2+ 互斥选项用 **Radio**（必设默认选中项，允许不选须显式加“不需要”选项）。
-   - **光学居中 3 处修正（EP27）**：播放三角按视觉重心居中（向右三角右移约 $w/6$，优先用成熟图标库）；圆/方同列时圆形做视觉过冲（如 24px 网格方 18px、圆 20px）；按钮文字用 CSS `text-box: trim-both cap alphabetic` 裁切字体上下余白后再居中。
-   - **深色模式 4 铁律（EP28）**：背景用深灰不用纯黑；层级按“越靠前越亮”拉开（背景最暗 → 卡片亮一档 → 浮层再亮一档）；所有语义与自定义色单独配深色版且正文对比度 $\ge 4.5:1$（小字争取 $7:1$）；白底图片适度压暗防发光刺眼。
-   - **浮层阴影 4 参数防“脏手印”（EP29）**：常规卡片默认纯平，仅真实浮层用投影；全页统一顶部单一光源（`X = 0`、`Y > 0`）、`Blur > Y`、`Spread ≤ 0` 不外撑、单层黑色不透明度 $\le 20\%$（或采用背景色同色相降明度），可 2–3 层近清晰远柔和叠加。
-   - **标准区块语义与加载/空态边界（EP30/32）**：SaaS 落地页与产品入口对齐 10 大标准区块术语及 `<header>`/`<nav>`/`<footer>` 语义标签（Hero 仅放顶区且 CTA $\le 2$、动作动词开头），消灭人机对话指代歧义；整页加载用骨架屏、局部单模块用转圈、`< 1s` 不显示 loading、`> 10s` 用进度条；空状态严禁留白，必给说明与第一步按钮。
+5. **出海国际化、无障碍与前端工程底线**：
+   - **短词膨胀与音标防削顶**：按钮严禁写死固定像素宽；多语言行高 $\ge 1.5$ 且慎用单行 `overflow: hidden`；RTL 用 CSS 逻辑属性，但进度条、音量、电话、代码、纯数字强制保持 LTR；数值启用 `tabular-nums`、标题启用 `text-wrap: balance`。
+   - **工程与安全底线**：动作 `<button>` 与跳转 `<a>` 分离，表单非提交按钮显式 `type="button"`；防 `overflow` 裁阴影与破坏 `sticky`；异步防重与竞态丢弃；防 CLS 抖动；严禁未清洗的 XSS 注入与前端硬编码密钥；外链带 `rel="noopener noreferrer"`。
+   - **去 AI 味与 AX 协作**：全页单一强调色、字号 $\le 4$ 档、4px 对称网格、删除废话副标题与无意义 eyebrow；同一问题修改超 5 轮未果时果断开新窗口并仅投喂最小充分上下文。
 
 ---
 
 ## 深度参考规范库导航 (References Index)
 
-遇到具体设计决策时，精准查阅 `references/` 目录下的专门手册：
-
 - **基石与视觉法则**：[01-design-tokens-and-foundations.md](./references/01-design-tokens-and-foundations.md)
-  - 色彩语义四层分级、深色模式四铁律 (EP28)、0.5px 微边框、同心圆角与光学居中三处修正 (EP27)、浮层阴影四参数 (EP29)、去 AI 味四大纯粹性铁律。
+  - 色彩语义四层分级、深色模式四铁律、0.5px 微边框、同心圆角与光学居中三处修正、浮层阴影四参数、去 AI 味纯粹性铁律。
 - **基础原子组件**：[02-primitive-components.md](./references/02-primitive-components.md)
-  - Button 五层视觉阶梯与 6 态规范、主操作判定五步法、Badge 业务映射表、Switch/Checkbox/Radio 三分法与半选/默认项规范 (EP25)。
+  - Button 五层视觉阶梯与 6 态规范、主操作判定五步法、Badge 业务映射与小红点三档克制、Switch/Checkbox/Radio 三分法。
 - **浮层与反馈系统**：[03-overlays-dialog-drawer.md](./references/03-overlays-dialog-drawer.md)
-  - 模态与阻断解耦、Modal vs Drawer 选型决策树、三档推荐尺寸与三分屏高度、从列表进入详情四大判据。
+  - 模态与阻断解耦、Modal vs Drawer vs Popconfirm vs Bottom Sheet 选型决策树、尺寸规范与高危操作阻力。
 - **复合组件与数据结构**：[04-composite-components.md](./references/04-composite-components.md)
-  - DataGrid 表格列三向对齐、FilterPanel 三态、DescriptionGrid 四层区隔、BulkActionBar、五态覆盖法。
-- **六大页面模板骨架**：[05-page-templates-and-archetypes.md](./references/05-page-templates-and-archetypes.md)
-  - 列表页 5 种形态、数据界面查询与时间检索四大骨架、复杂图表跨端响应式断点、看板 KPI 约束。
-- **组件选型 7 大否定判据与反模式**：[06-component-priority-and-anti-patterns.md](./references/06-component-priority-and-anti-patterns.md)
-  - 量级/频次/时长/重要性/语义/结构错配的退出机制、40+ 条高频避坑红线。
+  - DataGrid 列对齐与横滚隔离、FilterPanel 三态、DescriptionGrid 四层区隔、BulkActionBar、导入状态机与五态覆盖法。
+- **页面模板与架构原型**：[05-page-templates-and-archetypes.md](./references/05-page-templates-and-archetypes.md)
+  - 6 大常见业务页面原型、数据查询与时间检索骨架、跨端响应式断点、Web/SaaS 10 大标准区块与语义契约。
+- **否定判据、反模式与出海 i18n**：[06-component-priority-and-anti-patterns.md](./references/06-component-priority-and-anti-patterns.md)
+  - 7 大 `avoidWhen` 否定判据、高频反模式红线（含上下文菜单/索引条/小程序胶囊）与出海 i18n/RTL 规约。
 - **交付前自查硬清单**：[07-design-system-audit-checklist.md](./references/07-design-system-audit-checklist.md)
-  - 30 项视觉与交互门禁走查表。
+  - 32 项跨端视觉、交互、零件、i18n、无障碍与前端工程交付硬门禁。
+- **跨端界面零件词典与平台红线**：[08-cross-platform-ui-terminology.md](./references/08-cross-platform-ui-terminology.md)
+  - 输入状态提示、上下文菜单、字母索引条、小程序胶囊按钮、Web 10 大区块与持续扩展词条规范（配套 [`glossary.manifest.json`](./glossary.manifest.json)）。
+- **通用前端工程、无障碍与安全底线**：[09-frontend-engineering-essentials.md](./references/09-frontend-engineering-essentials.md)
+  - 语义 DOM、CSS 溢出与 `sticky` 避坑、异步防重与竞态、Core Web Vitals 防 CLS、WCAG 2.1 AA 与前端安全红线。
 
 ---
 
 ## 开箱即用实战模板 (Templates)
 
-先按业务任务选择查询列表（`list`）、分组表单（`form`）、详情（`detail`）或指标看板（`dashboard`），再复制消费项目对应的原生组件。下列路径相对于本 Skill 的安装目录，将 `<page>` 替换为所选页面名。
+当业务需要常见管理/数据界面骨架时，可按需选择查询列表（`list`）、分组表单（`form`）、详情（`detail`）或指标看板（`dashboard`），再复制对应框架原生组件。下列路径相对于本 Skill 的安装目录，将 `<page>` 替换为所选页面名：
 
 | 业务项目 | 模板路径 |
 | --- | --- |
@@ -109,12 +117,12 @@ tags: [jielv, design-system, ui-ux, b-end, components, rules, archetypes]
 
 ### 独立颜色规范模板 (Standalone Color Spec)
 
-如需氛围背景、引导页、空状态画布或品牌封面渐变，可直接引入独立色板规范，不耦合以上业务页面模板或任何前端框架：
+如需氛围背景、引导页、空状态画布或品牌封面渐变，可直接引入独立色板规范，不耦合业务页面模板或任何前端框架：
 
 - **CSS 颜色规范**：[`templates/gradient-palettes/gradient-palettes.css`](./templates/gradient-palettes/gradient-palettes.css)（含 20 款纹理渐变 `--jielv-textured-gradient-*` 与 10 款日式风格 UI 渐变 `--jielv-japanese-gradient-*`，以及各自色标变量 `--jielv-color-*`）
 - **静态预览模板**：[`templates/gradient-palettes/index.html`](./templates/gradient-palettes/index.html)（零框架零 JS，浏览器直接打开即可查阅全部 30 款色板与变量名）
 
-> 该色板仅作氛围表面色规范，严禁替代 B 端业务语义色（`primary` / `success` / `warning` / `danger`）。
+> 该色板仅作氛围表面色规范，严禁替代业务语义色（`primary` / `success` / `warning` / `danger`）。
 
 ---
 

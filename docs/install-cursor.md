@@ -36,7 +36,7 @@ pwd
 
 复制失败时，先检查新建目录再重试；命令同样拒绝覆盖不完整的安装。项目原有 `.cursorrules` 不会被修改。
 
-确认完整资源包可用后，也可用文件管理器在目标项目中新建 `.cursor/skills/jielv` 目录，从 `skills/jielv/` 将 `SKILL.md`、`LICENSE`、`components.manifest.json` 和完整的 `references`、`templates`、`scripts` 目录复制进去。目标已存在时停止。
+确认完整资源包可用后，也可用文件管理器在目标项目中新建 `.cursor/skills/jielv` 目录，从 `skills/jielv/` 将 `SKILL.md`、`LICENSE`、`components.manifest.json`、`glossary.manifest.json` 和完整的 `references`、`templates`、`scripts` 目录复制进去。目标已存在时停止。
 
 如需用户级安装，将复制命令中的路径赋值替换为 `skill_dir="$HOME/.cursor/skills/jielv"`。选择一个安装范围即可，避免重复加载。下面的可选规则面向项目级安装，不能原样用于用户级路径。
 
@@ -44,7 +44,7 @@ pwd
 
 ## 可选：添加项目规则
 
-Cursor 可按任务相关性选用 Skill，也支持手动调用。如需持续提醒 Agent 在 B 端界面任务中使用该 Skill，可在完成项目级安装后添加随附的 `.mdc` 规则。规则模板存放在源码仓库的 `integrations/cursor/`，避免在尚未安装 Skill 的源码仓库中自动生效。
+Cursor 可按任务相关性选用 Skill，也支持手动调用。如需持续提醒 Agent 在前端界面与工程任务中使用该 Skill，可在完成项目级安装后添加随附的 `.mdc` 规则。规则模板存放在源码仓库的 `integrations/cursor/`，避免在尚未安装 Skill 的源码仓库中自动生效。
 
 ```sh
 (
@@ -61,7 +61,7 @@ Cursor 可按任务相关性选用 Skill，也支持手动调用。如需持续�
 )
 ```
 
-`set -C` 会拒绝已有规则文件；如有同名规则，请先检查其内容。规则使用 `alwaysApply: true`，正文将设计工作流限定于 B 端界面任务。现行 [Rules 文档](https://docs.grok.com/build/agents-window/rules#rule-file-structure)说明了 `.cursor/rules/` 中 `.mdc` 文件的 frontmatter。规则中的文件引用由 Agent 按需读取。
+`set -C` 会拒绝已有规则文件；如有同名规则，请先检查其内容。规则使用 `alwaysApply: true`，正文将工作流应用于前端界面设计、实现与审查任务。现行 [Rules 文档](https://docs.grok.com/build/agents-window/rules#rule-file-structure)说明了 `.cursor/rules/` 中 `.mdc` 文件的 frontmatter。规则中的文件引用由 Agent 按需读取。
 
 ## 在目标项目中验证
 

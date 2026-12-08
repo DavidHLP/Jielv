@@ -25,6 +25,8 @@ REFERENCES = (
     "05-page-templates-and-archetypes.md",
     "06-component-priority-and-anti-patterns.md",
     "07-design-system-audit-checklist.md",
+    "08-cross-platform-ui-terminology.md",
+    "09-frontend-engineering-essentials.md",
 )
 TEMPLATES = ("dashboard", "detail", "form", "list")
 TEXTURED_GRADIENTS = (
@@ -96,12 +98,21 @@ class SkillInstallTests(unittest.TestCase):
         self.assertFalse(installed.is_symlink(), installed)
         self.assertEqual(
             {entry.name for entry in installed.iterdir()},
-            {"SKILL.md", "LICENSE", "components.manifest.json", "references", "scripts", "templates"},
+            {
+                "SKILL.md",
+                "LICENSE",
+                "components.manifest.json",
+                "glossary.manifest.json",
+                "references",
+                "scripts",
+                "templates",
+            },
         )
         for entry in installed.rglob("*"):
             self.assertFalse(entry.is_symlink(), entry)
         skill_text = (installed / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn(f"name: {SKILL}", skill_text)
+        self.assertIn("(./glossary.manifest.json)", skill_text)
         for reference in REFERENCES:
             self.assertIn(f"(./references/{reference})", skill_text)
             self.assert_nonempty_file(installed / "references" / reference)
@@ -123,6 +134,22 @@ class SkillInstallTests(unittest.TestCase):
         manifest = json.loads((installed / "components.manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], SKILL)
         self.assertTrue(manifest["components"])
+        glossary = json.loads((installed / "glossary.manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(glossary["name"], SKILL)
+        self.assertTrue(glossary["entries"])
+        seen_ids = set()
+        required_keys = {
+            "id", "term", "english", "aliases", "platforms",
+            "category", "useWhen", "avoidWhen", "rules", "reference",
+        }
+        for entry in glossary["entries"]:
+            self.assertTrue(required_keys.issubset(entry), entry)
+            self.assertNotIn(entry["id"], seen_ids)
+            seen_ids.add(entry["id"])
+            ref_file = entry["reference"].split("#", 1)[0]
+            self.assert_nonempty_file(installed / ref_file)
+        for expected_id in ("typing-indicator", "context-menu", "section-index", "capsule-button"):
+            self.assertIn(expected_id, seen_ids)
         self.assertEqual((installed / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         clean = self.project / "clean.tsx"
         clean.write_text("<main />", encoding="utf-8")

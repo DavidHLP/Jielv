@@ -1,6 +1,6 @@
 # 贡献指南
 
-欢迎贡献 Jielv（界律）的 B 端设计规范、组件选型判据、页面模板、审计规则与安装文档。请围绕一个明确的问题提交改动，并提供可核查的验证结果。
+欢迎贡献 Jielv（界律）的全局通用前端专业知识、跨端 UI/UX 规范、组件选型判据、页面模板、审计规则与安装文档。请围绕一个明确的问题提交改动，并提供可核查的验证结果。
 
 本项目是 AI Skill 与设计系统参考资产，不是独立前端应用或可安装的组件库。贡献前先阅读 [README.md](README.md) 和 [SKILL.md](skills/jielv/SKILL.md)，了解规则如何被客户端读取、如何影响生成结果。安装、升级与旧版迁移见 README 的“快速开始与客户端安装”和“旧版迁移”。
 
@@ -8,9 +8,10 @@
 
 | 路径 | 内容与用途 |
 | --- | --- |
-| `skills/jielv/SKILL.md` | Skill 元信息、执行流程与规范导航 |
-| `skills/jielv/references/` | 设计基础、组件、浮层、页面骨架、反模式与人工走查清单 |
+| `skills/jielv/SKILL.md` | Skill 元信息、按需检索路由表、执行流程与规范导航 |
+| `skills/jielv/references/` | 设计基础、组件、浮层、页面骨架、跨端界面零件词典、通用前端工程底线、反模式与人工走查清单 |
 | `skills/jielv/components.manifest.json` | 机器可读的组件用途、否定判据与页面类型 |
+| `skills/jielv/glossary.manifest.json` | 机器可读的跨端界面零件术语、口语别名与平台红线词典 |
 | `skills/jielv/templates/` | React、Vue、Angular、Svelte 的列表、表单、详情与看板参考组件 |
 | `skills/jielv/scripts/audit-design-rules.py` | 基于正则的设计规则检查脚本 |
 | `scripts/` | 审计回归、Skill 安装检查与测试样例 |
