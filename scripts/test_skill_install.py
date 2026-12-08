@@ -25,6 +25,8 @@ REFERENCES = (
     "05-page-templates-and-archetypes.md",
     "06-component-priority-and-anti-patterns.md",
     "07-design-system-audit-checklist.md",
+    "08-cross-platform-ui-terminology.md",
+    "09-frontend-engineering-essentials.md",
 )
 TEMPLATES = ("dashboard", "detail", "form", "list")
 TEXTURED_GRADIENTS = (
@@ -96,12 +98,21 @@ class SkillInstallTests(unittest.TestCase):
         self.assertFalse(installed.is_symlink(), installed)
         self.assertEqual(
             {entry.name for entry in installed.iterdir()},
-            {"SKILL.md", "LICENSE", "components.manifest.json", "references", "scripts", "templates"},
+            {
+                "SKILL.md",
+                "LICENSE",
+                "components.manifest.json",
+                "glossary.manifest.json",
+                "references",
+                "scripts",
+                "templates",
+            },
         )
         for entry in installed.rglob("*"):
             self.assertFalse(entry.is_symlink(), entry)
         skill_text = (installed / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn(f"name: {SKILL}", skill_text)
+        self.assertIn("(./glossary.manifest.json)", skill_text)
         for reference in REFERENCES:
             self.assertIn(f"(./references/{reference})", skill_text)
             self.assert_nonempty_file(installed / "references" / reference)
@@ -123,6 +134,7 @@ class SkillInstallTests(unittest.TestCase):
         manifest = json.loads((installed / "components.manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], SKILL)
         self.assertTrue(manifest["components"])
+        self.assert_glossary_manifest(installed)
         self.assertEqual((installed / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         clean = self.project / "clean.tsx"
         clean.write_text("<main />", encoding="utf-8")
@@ -138,6 +150,47 @@ class SkillInstallTests(unittest.TestCase):
         )
         output = self.run_command(sys.executable, "-B", str(audit), str(violation), expected_exit=1)
         self.assertIn("DS-001", output)
+
+    def assert_glossary_manifest(self, installed):
+        glossary = json.loads((installed / "glossary.manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(glossary["name"], SKILL)
+        self.assertTrue(isinstance(glossary.get("entries"), list) and glossary["entries"])
+        seen_ids = set()
+        str_fields = ("id", "term", "english", "category", "reference")
+        list_fields = ("aliases", "platforms", "useWhen", "avoidWhen", "rules")
+        heading_slugs_cache = {}
+        for entry in glossary["entries"]:
+            for key in str_fields:
+                value = entry.get(key)
+                self.assertIsInstance(value, str, f"{entry.get('id')}.{key}")
+                self.assertTrue(value.strip(), f"{entry.get('id')}.{key} is empty")
+            for key in list_fields:
+                value = entry.get(key)
+                self.assertIsInstance(value, list, f"{entry.get('id')}.{key}")
+                self.assertTrue(value, f"{entry.get('id')}.{key} is empty")
+                for item in value:
+                    self.assertIsInstance(item, str, f"{entry.get('id')}.{key}")
+                    self.assertTrue(item.strip(), f"{entry.get('id')}.{key} contains blank item")
+            self.assertNotIn(entry["id"], seen_ids)
+            seen_ids.add(entry["id"])
+            ref_parts = entry["reference"].split("#", 1)
+            ref_path = installed / ref_parts[0]
+            self.assert_nonempty_file(ref_path)
+            if len(ref_parts) == 2:
+                anchor = ref_parts[1]
+                if ref_path not in heading_slugs_cache:
+                    slugs = set()
+                    for line in ref_path.read_text(encoding="utf-8").splitlines():
+                        match = re.match(r"^#{1,6}\s+(.*)$", line)
+                        if match:
+                            heading = match.group(1).strip().lower()
+                            heading = re.sub(r"[^\w\s-]", "", heading)
+                            heading = heading.replace(" ", "-")
+                            slugs.add(heading)
+                    heading_slugs_cache[ref_path] = slugs
+                self.assertIn(anchor, heading_slugs_cache[ref_path], entry["reference"])
+        for expected_id in ("typing-indicator", "context-menu", "section-index", "capsule-button"):
+            self.assertIn(expected_id, seen_ids)
 
     def assert_gradient_palettes(self, installed, skill_text):
         css_path = installed / "templates/gradient-palettes/gradient-palettes.css"

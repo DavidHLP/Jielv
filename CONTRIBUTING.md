@@ -1,6 +1,6 @@
 # 贡献指南
 
-欢迎贡献 Jielv（界律）的 B 端设计规范、组件选型判据、页面模板、审计规则与安装文档。请围绕一个明确的问题提交改动，并提供可核查的验证结果。
+欢迎贡献 Jielv（界律）的全局通用前端专业知识、跨端 UI/UX 规范、组件选型判据、页面模板、审计规则与安装文档。请围绕一个明确的问题提交改动，并提供可核查的验证结果。
 
 本项目是 AI Skill 与设计系统参考资产，不是独立前端应用或可安装的组件库。贡献前先阅读 [README.md](README.md) 和 [SKILL.md](skills/jielv/SKILL.md)，了解规则如何被客户端读取、如何影响生成结果。安装、升级与旧版迁移见 README 的“快速开始与客户端安装”和“旧版迁移”。
 
@@ -8,9 +8,10 @@
 
 | 路径 | 内容与用途 |
 | --- | --- |
-| `skills/jielv/SKILL.md` | Skill 元信息、执行流程与规范导航 |
-| `skills/jielv/references/` | 设计基础、组件、浮层、页面骨架、反模式与人工走查清单 |
+| `skills/jielv/SKILL.md` | Skill 元信息、按需检索路由表、执行流程与规范导航 |
+| `skills/jielv/references/` | 设计基础、组件、浮层、页面骨架、跨端界面零件词典、通用前端工程底线、反模式与人工走查清单 |
 | `skills/jielv/components.manifest.json` | 机器可读的组件用途、否定判据与页面类型 |
+| `skills/jielv/glossary.manifest.json` | 机器可读的跨端界面零件术语、口语别名与平台红线词典 |
 | `skills/jielv/templates/` | React、Vue、Angular、Svelte 的列表、表单、详情与看板参考组件 |
 | `skills/jielv/scripts/audit-design-rules.py` | 基于正则的设计规则检查脚本 |
 | `scripts/` | 审计回归、Skill 安装检查与测试样例 |
@@ -52,7 +53,7 @@ git switch -c docs/contributing-guide origin/main
 | 贡献类型 | 同时检查与同步 | 应提供的证据 |
 | --- | --- | --- |
 | 设计规范与反模式 | 包内 `references/`、`SKILL.md` 的流程或导航、受影响的清单与模板 | 适用场景、边界、Do/Don't 示例与人工走查结果 |
-| 组件或页面契约 | `components.manifest.json`、对应规范与模板 | 组件名称、字段及用途一致，解释调用方兼容性 |
+| 组件、术语或页面契约 | `components.manifest.json`、`glossary.manifest.json`、对应规范与模板 | 组件/词条名称、字段及引用路径一致，解释调用方兼容性 |
 | 页面模板 | 对应规范、组件清单、`templates/README.md` 中受影响的前提 | 消费端构建结果、交互步骤与必要截图 |
 | 审计脚本 | 规则说明、现有测试、`SKILL.md` 中的命令与退出码 | 最小违规及正常样例、回归测试、误报与漏报边界 |
 | 安装与客户端规则 | `docs/`、README 使用入口、`.cursorrules`、`.windsurfrules` 中相关引用 | 实际安装位置、资源完整性、客户端发现与加载结果 |
@@ -68,6 +69,7 @@ git switch -c docs/contributing-guide origin/main
 ```bash
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 python3 -m json.tool skills/jielv/components.manifest.json >/dev/null
+python3 -m json.tool skills/jielv/glossary.manifest.json >/dev/null
 ```
 
 单元测试覆盖审计命令的输入、退出码、违规与读文件等边界。JSON 命令只检查语法，不验证组件契约、字段语义或清单与正文的一致性。纯文档改动通常只需核对事实、链接、示例命令与 diff；不必为文案新增测试。

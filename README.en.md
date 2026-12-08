@@ -2,22 +2,22 @@
 
 # Jielv · 界律
 
-**Executable B-end design system rules for AI agents.**
+**Universal frontend professional knowledge & cross-platform UI/UX design system base for AI agents.**
 
-Bring senior UI/UX restraint, structural clarity, and engineering discipline to AI-generated enterprise dashboards and admin interfaces.
+Bring senior UI/UX restraint, cross-platform terminology precision, and frontend engineering discipline across Web sites, mobile apps, mini-programs, chat interfaces, SaaS, and admin consoles.
 
 [简体中文](./README.md) · **English**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](./LICENSE)
 [![AI Clients](https://img.shields.io/badge/Clients-Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Antigravity%20%7C%20Codex-059669?style=flat-square)](#quick-start--client-installation)
-[![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-six-enterprise-page-archetypes)
-[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-25%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#automated-design-rules-linter)
+[![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-six-core-business-page-archetypes)
+[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-32%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#automated-design-rules-linter)
 
 [Why This Skill](#why-this-skill) · [Execution Loop](#execution-loop) · [Core Capabilities](#core-capabilities) · [Quick Start](#quick-start--client-installation) · [Automated Linter](#automated-design-rules-linter) · [Repository Structure](#repository-structure--prerequisites)
 
 </div>
 
-> **Jielv** is an independently maintained B-end design system Skill. See [Provenance and Attribution](#provenance-and-attribution) for source, license, and maintenance details, and [Legacy migration](#legacy-migration) if you have an older install.
+> **Jielv** is a **universal frontend knowledge and cross-platform UI/UX design system Skill** covering Web, mobile, mini-program, landing-page, chat, and enterprise interfaces—designed for AI agents and reusable by any other skill. See [Provenance and Attribution](#provenance-and-attribution) for source, license, and maintenance details, and [Legacy migration](#legacy-migration) if you have an older install.
 
 ---
 
@@ -27,35 +27,35 @@ AI coding assistants rarely lack the ability to write UI code—what they lack i
 
 | Typical AI-Generated UI Failure | Deterministic Guardrail with This Skill |
 | :--- | :--- |
-| Arbitrary `Button + Input + Table` dumps without business hierarchy | Uniquely selects from **6 Enterprise Page Archetypes**, structured as `PageHeader → FilterPanel → DataSection → BulkActionBar` |
+| Arbitrary `Button + Input + Table` dumps without structural or cross-platform consensus | Matches each surface to **Web 10-Piece Anatomy, 6 Core Business Page Archetypes, or mobile/mini-program container rules**, grounded in `glossary.manifest.json` |
 | Giant blocking modals just to inspect a table row's details | **Modality ≠ Blocking**: prefers side `Drawer` to preserve list context; reserves `ConfirmDialog` for destructive actions |
 | Accidental backdrop clicks silently close half-filled form modals | Enforces `maskClosable={false}` on input/confirmation modals plus dirty-form exit protection |
 | Uncoordinated rainbow `Badge` colors with harsh saturated fills | Enforces the **80% Tinted-Background / Dark-Text Badge Rule** across 6 semantic status mappings |
 | Heavy `1px solid #000` borders, nested card boxes, clipped drop shadows | **Flat-by-default cards** + **0.5px hairline borders** + **Concentric Radius** ($R_{outer} = R_{inner} + Padding$); shadows reserved for true overlays |
 | Hardcoded `w-20` buttons break under localization; jittery numeric columns | **Short-word expansion protection**, diacritic-safe `line-height >= 1.5`, RTL logical properties, and right-aligned `tabular-nums` |
 
-This repository turns enterprise B-end design system principles into an **AI-executable rules layer, machine-readable component contract, native page templates for four frameworks, and a zero-dependency Python linter** for Cursor, Windsurf, Claude Code, Google Antigravity, Codex, and general LLMs.
+This repository turns cross-platform UI/UX craft, UI terminology, accessibility, internationalization, and frontend engineering guardrails into a **progressive-disclosure knowledge base, machine-readable component and glossary contracts, native templates for four frameworks, and a zero-dependency Python linter** for Cursor, Windsurf, Claude Code, Google Antigravity, Codex, and general LLMs.
 
 ---
 
 ## Execution Loop
 
-Whenever an AI agent designs, builds, or reviews an enterprise UI, it follows the 6-step workflow defined in [`SKILL.md`](./skills/jielv/SKILL.md) *(ZH)*:
+Whenever an AI agent designs, builds, or reviews any frontend interface, it uses the **Progressive Disclosure Router** in [`SKILL.md`](./skills/jielv/SKILL.md) *(ZH)* to load only the relevant manuals and follows the 6-step workflow:
 
 ```mermaid
 flowchart LR
-    S1["1. Deconstruct<br/>Entities / Roles / Frequency"] --> S2["2. Match Archetype<br/>6 Page Templates"]
-    S2 --> S3["3. Build Skeleton<br/>Header / Filter / Data"]
-    S3 --> S4["4. Apply AvoidWhen<br/>7 Negative Criteria"]
-    S4 --> S5["5. Enforce Craft<br/>6 States / Borders / i18n"]
-    S5 --> S6["6. Verify & Audit<br/>25 Gates + Python Linter"]
+    S1["1. Terminology & Scope<br/>Platform / Glossary"] --> S2["2. Structure & Archetype<br/>10 Sections / 6 Templates"]
+    S2 --> S3["3. Apply AvoidWhen<br/>7 Negative Criteria"]
+    S3 --> S4["4. Visual & Controls<br/>6 States / Dark / Optical"]
+    S4 --> S5["5. Engineering & i18n<br/>DOM / a11y / Security"]
+    S5 --> S6["6. Verify & Audit<br/>32 Gates + Python Linter"]
 ```
 
 ---
 
 ## Core Capabilities
 
-### 1. Six Enterprise Page Archetypes
+### 1. Six Core Business Page Archetypes
 
 Bridges the gap between isolated component documentation and full-page enterprise composition (see [`references/05-page-templates-and-archetypes.md`](./skills/jielv/references/05-page-templates-and-archetypes.md) *(ZH)*):
 
@@ -103,7 +103,7 @@ Encoded in [`references/06-component-priority-and-anti-patterns.md`](./skills/ji
 
 - **Linear / Apple Notes Benchmark**: Simple purpose, simple architecture, simple design, simple implementation. Strip redundant filler subtitles and decorative eyebrows so layout hierarchy speaks for itself; tuck low-frequency help into `Tooltip` or `Alert`.
 - **Single Accent & 4px Symmetrical Grid**: Limit each page to one brand accent and $\le 4$ type sizes; centralize colors and radii as global Design Tokens; keep all spacing on a 4px grid with symmetrical nested padding.
-- **AI Collaboration Anti-Drift Protocol (AX)**: Ground generation in externalized contracts (`components.manifest.json`, reference specs, and templates) rather than conversational repetition. If an issue stalls past 5 repair rounds, start a fresh session with only the minimal relevant context slice.
+- **AI Collaboration Anti-Drift Protocol (AX)**: Ground generation in externalized contracts (`components.manifest.json`, `glossary.manifest.json`, reference specs, and templates) rather than conversational repetition. If an issue stalls past 5 repair rounds, start a fresh session with only the minimal relevant context slice.
 
 ### 6. Form Semantics, Optical Detail & Semantic Regions (EP25/27/28/29/30/32)
 
@@ -111,6 +111,11 @@ Encoded in [`references/06-component-priority-and-anti-patterns.md`](./skills/ji
 - **Three Optical-Alignment Fixes (EP27)**: Center play triangles by their visual weight, compensate for mixed circular and square geometry, and use CSS `text-box: trim-both cap alphabetic` to remove excess space around button labels.
 - **Dark Mode & Shadow Constraints (EP28/29)**: Replace pure black backgrounds with dark gray, make nearer surfaces lighter, use separately tuned dark semantic colors with contrast $\ge 4.5:1$, and dim white-backed imagery. Overlay shadows use a single top light source: X=0, Y>0, Blur > Y, Spread $\le 0$, and no more than 20% black opacity per layer.
 - **Semantic Regions & Loading Boundaries (EP30/32)**: Align common web and product regions with their HTML semantic elements. Use page-level skeletons and local spinners, show no loader before `1s`, show progress and cancellation after `10s`, and never leave an empty state as an unexplained blank surface.
+
+### 7. Cross-Platform UI Glossary & Universal Frontend Engineering Essentials
+
+- **Cross-Platform UI Terminology (`glossary.manifest.json` + `references/08`)**: Maps colloquial descriptions to canonical UI parts and platform guardrails—covering real-time **Typing Indicator** (bidirectional push, completely hidden when idle), **Context Menu** (long-press/right-click item-scoped actions that must also remain discoverable elsewhere in the UI), alphabetical **Section Index** (never pair a right-edge index with trailing disclosure chevrons), and mini-program top-right **Capsule Button** (immutable host chrome with light/dark themes only; custom headers must reserve safe space and keep adjacent buttons clear).
+- **Frontend Engineering, a11y & Security Guardrails (`references/09`)**: Covers semantic `<button>` vs `<a>`, preventing `overflow` from breaking shadows or `position: sticky`, idempotent async submit locking & `AbortController` race handling, Core Web Vitals CLS prevention, WCAG 2.1 AA focus/contrast, and XSS/link/secret security baselines.
 
 ---
 
@@ -175,11 +180,14 @@ Start a new session in the consuming project. In Codex, type `$` and select `jie
   skill_dir="$PWD/.agents/skills/jielv"
   test -f "$skill_dir/SKILL.md"
   test -f "$skill_dir/references/05-page-templates-and-archetypes.md"
+  test -f "$skill_dir/references/08-cross-platform-ui-terminology.md"
+  test -f "$skill_dir/references/09-frontend-engineering-essentials.md"
   test -f "$skill_dir/templates/list-page-template.tsx"
   test -f "$skill_dir/templates/vue/list-page-template.vue"
   test -f "$skill_dir/templates/angular/list-page-template.component.ts"
   test -f "$skill_dir/templates/svelte/list-page-template.svelte"
   python3 -m json.tool "$skill_dir/components.manifest.json" >/dev/null
+  python3 -m json.tool "$skill_dir/glossary.manifest.json" >/dev/null
   sample=$(mktemp -d)
   trap 'rm -r -- "$sample"' EXIT
   printf '<main />\n' > "$sample/clean.tsx"
@@ -243,12 +251,12 @@ For general web chat tools (ChatGPT, Claude, DeepSeek, Kimi, etc.) without local
 <summary>Expand Universal Prompt</summary>
 
 ```markdown
-Act as a Principal UI/UX Designer and Frontend Architect.
-For all enterprise (B-end) interface design and code generation, strictly enforce these design system hard gates:
-1. Page Archetype: Choose cleanly from the 6 B-end archetypes (Query List, Sectioned Form, Standard Detail, Metric Dashboard, System Settings, Exception/Result). Never dump arbitrary components.
-2. Overlays & Safety: Prefer a side Drawer for viewing details and light edits to preserve list context. Reserve ConfirmDialog for destructive actions, and always set maskClosable={false} on forms and confirmation modals.
-3. Atomic & Semantic Rules: Maximum 1 Primary button per action zone; keep Approve/Reject decisions visually neutral; use 80% tinted-background / dark-text semantic Badges; right-align numeric/currency table columns with tabular-nums; implement all 6 button states including Loading (double-submit lock) and accessible Focus-visible rings.
-4. Visual Craft & i18n: Keep standard cards flat with 0.5px hairline borders (shadows only for true overlays); follow concentric radius (R_outer = R_inner + Padding); never hardcode fixed pixel widths on buttons; maintain line-height >= 1.5; remove all filler placeholder copy.
+Act as a Principal Frontend Architect and Cross-Platform UI/UX Designer.
+For all frontend interface design and code generation (Web, mobile, mini-program, landing pages, and admin consoles), strictly enforce these universal guardrails:
+1. Terminology & Structure: Use canonical UI part names and semantic HTML (`<header>`/`<nav>`/`<main>`/`<footer>`, Hero/CTA, Typing Indicator, Context Menu, Section Index, Capsule Button); choose the matching structure (Web 10-Piece Anatomy, 6 Core Business Archetypes, or mobile/mini-program container rules).
+2. Overlays, Discoverability & Safety: Prefer a side Drawer for viewing details and light edits; cap mobile Bottom Sheets at 30%/60%/80%. Never make Context Menu the sole entry point for an action. Reserve ConfirmDialog for destructive actions, and always set `maskClosable={false}` on forms and confirmation modals.
+3. Controls, Cross-Platform Touch & States: Maximum 1 Primary button per action zone; keep Approve/Reject neutral; implement all 6 button states including Loading (double-submit lock) and accessible Focus-visible rings; separate Switch (instant, no save-form), Checkbox (`<label>` + `indeterminate`), and Radio (default selected). Never pair a right-edge Section Index with trailing row chevrons; reserve top-right mini-program Capsule Button space and keep adjacent buttons clear; keep Typing Indicator completely hidden when idle.
+4. Visual Craft, i18n & Engineering Security: Keep standard cards flat with 0.5px borders and concentric radius; dark mode uses dark gray (not pure black) with lighter elevated surfaces; never hardcode fixed button widths; maintain `line-height >= 1.5` and `tabular-nums`; separate `<button>` actions from `<a>` links with explicit `type="button"` inside forms; prevent unsanitized XSS, add `rel="noopener noreferrer"` on external tabs, and never hardcode secrets in frontend code.
 ```
 
 </details>
@@ -265,7 +273,7 @@ Following [`SKILL.md`](./skills/jielv/SKILL.md#自动化校验脚本-lint-script
 python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 25-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md).
+> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 32-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md).
 
 **Exit Codes**:
 
@@ -321,18 +329,21 @@ jielv/
 │
 ├── scripts/                                  # Regression tests and fixtures
 │
-└── skills/jielv/                             # Self-contained installable bundle
-    ├── SKILL.md                                  # Core execution engine, 6-step workflow & redlines (ZH)
+└── skills/jielv/                             # Self-contained installable universal frontend base
+    ├── SKILL.md                                  # Progressive-disclosure router, 6-step workflow & guardrails (ZH)
     ├── LICENSE
     ├── components.manifest.json                  # Machine-readable component contract & avoidWhen rules
-    ├── references/                               # Modular deep-dive design specifications (ZH)
-    │   ├── 01-design-tokens-and-foundations.md   # Color, typography, 0.5px borders, concentric radius, flat UI
+    ├── glossary.manifest.json                    # Machine-readable cross-platform UI parts & alias dictionary
+    ├── references/                               # Modular deep-dive specifications loaded on demand (ZH)
+    │   ├── 01-design-tokens-and-foundations.md   # Color, dark mode, 0.5px borders, concentric radius, optical & typography
     │   ├── 02-primitive-components.md            # Button 6 states & hierarchy, Badge mapping, input rules
-    │   ├── 03-overlays-dialog-drawer.md          # Modality decoupling, Modal vs Drawer decision tree & sizes
-    │   ├── 04-composite-components.md            # DataGrid alignment & sticky columns, FilterPanel, DescriptionGrid
-    │   ├── 05-page-templates-and-archetypes.md   # 6 page archetypes, query architecture & responsive breakpoints
-    │   ├── 06-component-priority-and-anti-patterns.md # 7 negative criteria & 40+ enterprise anti-patterns
-    │   └── 07-design-system-audit-checklist.md   # 25-item visual, interaction, i18n & a11y delivery checklist
+    │   ├── 03-overlays-dialog-drawer.md          # Modality decoupling, Modal vs Drawer vs Bottom Sheet decision tree
+    │   ├── 04-composite-components.md            # DataGrid alignment & scroll isolation, FilterPanel, 5 states
+    │   ├── 05-page-templates-and-archetypes.md   # 6 business page archetypes, query architecture & Web 10-piece anatomy
+    │   ├── 06-component-priority-and-anti-patterns.md # 7 negative criteria, anti-patterns & i18n/RTL redlines
+    │   ├── 07-design-system-audit-checklist.md   # 32-item visual, interaction, i18n, a11y & engineering checklist
+    │   ├── 08-cross-platform-ui-terminology.md   # Mobile/chat/directory/mini-program parts, Web 10-piece glossary
+    │   └── 09-frontend-engineering-essentials.md # Semantic DOM, overflow/sticky, async safety, CLS, WCAG & security
     ├── templates/                                # React, Vue, Angular, Svelte templates & standalone palette spec
     │   ├── README.md                             # Host app prerequisites & integration notes (ZH)
     │   ├── gradient-palettes/                    # Standalone pure-CSS color spec (20 textured + 10 Japanese UI gradients)
@@ -365,7 +376,7 @@ For issues shared with the original project, see the [upstream issue tracker](ht
 
 ## Contributing & License
 
-Issues and Pull Requests are welcome—especially new real-world B-end anti-patterns, component recipes, template improvements, and linter rules.
+Issues and Pull Requests are welcome—especially new cross-platform UI parts, real-world anti-patterns, component recipes, template improvements, and linter rules.
 
 - Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) *(ZH)* before submitting changes for local verification commands, cross-asset synchronization rules, and Issue/PR guidelines.
 - Released under the [MIT License](./LICENSE). Free for personal study, internal team standards, and commercial projects. See [Provenance and Attribution](#provenance-and-attribution) for source and copyright details.

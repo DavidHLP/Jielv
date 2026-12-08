@@ -2,22 +2,22 @@
 
 # Jielv · 界律
 
-**B 端设计系统的可执行规范。for AI agents.**
+**全局通用前端专业知识与跨端 UI/UX 设计系统底座。for AI agents.**
 
-让 AI 生成的企业级后台界面，拥有资深 UI/UX 设计师的克制、秩序与工程严谨度。
+让 AI 在 Web 官网、移动 App、微信小程序、即时通讯、SaaS 与企业后台中，稳定输出资深 UI/UX 设计师与前端架构师水准的界面与代码。
 
 **简体中文** · [English](./README.en.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](./LICENSE)
 [![AI Clients](https://img.shields.io/badge/Clients-Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Antigravity%20%7C%20Codex-059669?style=flat-square)](#快速开始与客户端安装)
-[![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-b-端六大经典页面骨架)
-[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-25%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#自动化设计规则校验)
+[![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-六大经典业务页面骨架)
+[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-32%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#自动化设计规则校验)
 
 [为什么需要](#为什么需要这个-skill) · [执行闭环](#执行闭环) · [核心能力](#核心能力) · [快速安装](#快速开始与客户端安装) · [自动化校验](#自动化设计规则校验) · [仓库结构](#仓库结构与使用前提)
 
 </div>
 
-> **Jielv（界律）** 是独立维护的 B 端设计系统 Skill；来源、许可与维护信息见[来源与归属](#来源与归属)，已有旧版安装时先阅读[旧版迁移](#旧版迁移)。
+> **Jielv（界律）** 已升级为**全局通用前端专业知识与跨端 UI/UX 设计系统底座**（覆盖 Web、移动端、小程序、落地页、聊天协作与管理后台，可供 AI Agent 与其他任意 Skill 共享获取）；来源、许可与维护信息见[来源与归属](#来源与归属)，已有旧版安装时先阅读[旧版迁移](#旧版迁移)。
 
 ---
 
@@ -27,35 +27,35 @@ AI 从来不缺写代码的能力，它真正缺少的是成体系的 **「设�
 
 | 典型 AI 生成痛点 | 接入本 Skill 后的确定性约束 |
 | :--- | :--- |
-| 粗暴堆砌 `Button + Input + Table`，缺乏业务骨架 | 从 **6 大 B 端经典页面骨架** 中唯一选型，按 `PageHeader → FilterPanel → DataSection → BulkActionBar` 组装 |
+| 粗暴堆砌 `Button + Input + Table`，缺乏页面结构与跨端零件共识 | 按场景对齐 **Web 10 区块 / 6 大经典业务骨架 / 移动与小程序容器规范**，并用 `glossary.manifest.json` 对齐零件术语 |
 | 查看列表详情直接弹出巨大模态框，遮死上下文 | 贯彻 **模态 ≠ 阻断**：查看与轻编辑首选侧边抽屉 (`Drawer`)，高危操作才使用 `ConfirmDialog` |
 | 表单填了一半，误点遮罩空白处静默关闭丢数据 | 录入与确认弹窗强制 `maskClosable={false}`，长表单内置脏检查离开拦截 |
 | 状态标签 (`Badge`) 红绿黄紫随机“彩虹配色”，刺眼难扫读 | 坚守 **Badge 80% 浅底深字法则** 与 6 大业务语义映射，严禁无语义乱配色 |
 | `1px solid #000` 粗黑线、卡片套卡片、大阴影滥用与裁切 | **页面默认平** + **0.5px 微边框** + **同心圆角** ($R_{outer} = R_{inner} + Padding$)，阴影仅留给真实浮层 |
 | 按钮写死 `w-20` 出海翻译撑爆布局，表格数字跳动不齐 | **短词膨胀防护** + 行高 $\ge 1.5$ 防音标削顶 + RTL 逻辑属性 + `tabular-nums` 等宽数字右对齐 |
 
-本仓库将企业级 B 端设计系统与交互法则转化为 **AI 可直接读取并执行的规则层、机器可读契约、多框架页面模板与自动化审计脚本**，适用于 Cursor、Windsurf、Claude Code、Google Antigravity、Codex 及任意主流大模型。
+本仓库将跨端 UI/UX 设计系统、界面零件术语、无障碍与通用前端工程规范转化为 **AI 可按需检索执行的全局知识底座、机器可读术语与组件契约、多框架页面模板与自动化审计脚本**，适用于 Cursor、Windsurf、Claude Code、Google Antigravity、Codex 及任意主流大模型。
 
 ---
 
 ## 执行闭环
 
-每次接收 B 端页面设计、实现或代码审查任务时，AI 按 `SKILL.md` 定义的 6 步工作流推进，确保从骨架选型到交付验收全程可控：
+每次接收前端界面设计、跨端交互实现或代码审查任务时，AI 先通过 `SKILL.md` 的**按需检索路由表**定位对应专题手册，再按 6 步工作流推进，确保从术语对齐、骨架选型到交付验收全程可控：
 
 ```mermaid
 flowchart LR
-    S1["1. 需求解构<br/>实体 / 角色 / 频次"] --> S2["2. 骨架匹配<br/>6 大页面原型"]
-    S2 --> S3["3. 布局组装<br/>Header / Filter / Data"]
-    S3 --> S4["4. 否定判据<br/>7 大 avoidWhen"]
-    S4 --> S5["5. 原子门禁<br/>6 态 / 微边框 / i18n"]
-    S5 --> S6["6. 闭环验收<br/>25 项走查 + 脚本审计"]
+    S1["1. 术语与需求对齐<br/>端侧 / 零件词典"] --> S2["2. 结构与骨架匹配<br/>10 区块 / 6 原型 / 容器"]
+    S2 --> S3["3. 否定判据<br/>7 大 avoidWhen"]
+    S3 --> S4["4. 原子与视觉<br/>6 态 / 深色 / 光学"]
+    S4 --> S5["5. 工程与 i18n<br/>语义 DOM / a11y / 安全"]
+    S5 --> S6["6. 闭环验收<br/>32 项走查 + 脚本审计"]
 ```
 
 ---
 
 ## 核心能力
 
-### 1. B 端六大经典页面骨架
+### 1. 六大经典业务页面骨架
 
 补齐「组件库只讲零件」与「业务页面如何组织」之间的断层，覆盖常见后台高频场景（详见 [`references/05-page-templates-and-archetypes.md`](./skills/jielv/references/05-page-templates-and-archetypes.md)）：
 
@@ -103,7 +103,7 @@ flowchart LR
 
 - **Linear / Apple Notes 极简基准**：简单目的、简单架构、简单设计、简单实现；清除“这里展示了所有……”类占位废话与无意义眉标，低频说明按需折叠进 `Tooltip` / `Alert`。
 - **全局收敛与 4px 栅格**：全页单一强调色、字号 $\le 4$ 档；圆角与色彩收敛为全局 Token；间距严格遵循 4px 倍数与对称内边距。
-- **AI 协作防注意力稀释协议 (AX)**：用外置 `components.manifest.json`、规范手册与模板替代口头重复约定；同一问题反复修改超过 5 轮未果时，果断开新会话并仅投喂最小充分切片上下文。
+- **AI 协作防注意力稀释协议 (AX)**：用外置 `components.manifest.json`、`glossary.manifest.json`、规范手册与模板替代口头重复约定；同一问题反复修改超过 5 轮未果时，果断开新会话并仅投喂最小充分切片上下文。
 
 ### 6. 表单语义、视觉精微与语义区块契约 (EP25/27/28/29/30/32)
 
@@ -111,6 +111,11 @@ flowchart LR
 - **光学居中三处修正（EP27）**：播放三角按视觉重心居中，圆/方混排避免机械对齐，按钮文字用 CSS `text-box: trim-both cap alphabetic` 裁切上下余白。
 - **深色模式四铁律与阴影四参数（EP28/29）**：使用深灰而不是纯黑，越靠前的层级越亮，语义色单独配置暗色版本且对比度 $\ge 4.5:1$，白底图片在暗色模式下降亮度；浮层阴影统一采用顶部单光源（X=0, Y>0）、Blur > Y、Spread $\le 0$、单层纯黑不透明度 $\le 20\%$ 或用底色降明度。
 - **标准区块术语与加载/空态边界（EP30/32）**：对齐网页与产品页的 10 大标准区块和 HTML 语义标签，整页加载用骨架屏、局部加载用转圈，`< 1s` 不显示加载态，`> 10s` 使用进度条和取消出口，空状态禁止纯白留空。
+
+### 7. 跨端界面零件术语库与通用前端工程底线
+
+- **跨端界面零件词典（`glossary.manifest.json` + `references/08`）**：沉淀口语描述到专业零件名的机器可读映射与平台硬规则——覆盖聊天**输入状态提示**（双向推送、空闲隐藏）、**上下文菜单**（长按/右键仅放当前项操作，且所有操作须在显性界面可达）、通讯录**字母索引条**（有索引时行尾严禁再放小箭头防误触）以及小程序右上角**胶囊按钮**（不可改内容、仅切深浅色、必须预留占位并防邻近按钮抢点）。
+- **通用前端工程、无障碍与安全硬门禁（`references/09`）**：覆盖动作 `<button>` 与跳转 `<a>` 分离、`overflow` 防裁投影与破坏 `sticky`、异步提交幂等防重与 `AbortController` 竞态清理、Core Web Vitals 防 CLS 抖动、WCAG 2.1 AA 焦点与对比度，以及防 XSS 注入、外链隔离与零前端密钥硬编码。
 
 ---
 
@@ -175,11 +180,14 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
   skill_dir="$PWD/.agents/skills/jielv"
   test -f "$skill_dir/SKILL.md"
   test -f "$skill_dir/references/05-page-templates-and-archetypes.md"
+  test -f "$skill_dir/references/08-cross-platform-ui-terminology.md"
+  test -f "$skill_dir/references/09-frontend-engineering-essentials.md"
   test -f "$skill_dir/templates/list-page-template.tsx"
   test -f "$skill_dir/templates/vue/list-page-template.vue"
   test -f "$skill_dir/templates/angular/list-page-template.component.ts"
   test -f "$skill_dir/templates/svelte/list-page-template.svelte"
   python3 -m json.tool "$skill_dir/components.manifest.json" >/dev/null
+  python3 -m json.tool "$skill_dir/glossary.manifest.json" >/dev/null
   sample=$(mktemp -d)
   trap 'rm -r -- "$sample"' EXIT
   printf '<main />\n' > "$sample/clean.tsx"
@@ -241,12 +249,12 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
 <summary>点击展开通用 Prompt</summary>
 
 ```markdown
-请你扮演一名资深高级 UI/UX 设计专家与前端工程架构师。
-在接下来的 B 端页面设计与前端代码生成中，你必须 100% 遵守以下设计系统硬门禁：
-1. 页面骨架：从查询列表、分组表单、高级详情、指标看板、系统设置、异常结果六大骨架中精准选型，杜绝组件乱堆；
-2. 浮层选型：查看详情与轻编辑首选侧边抽屉 (Drawer) 以保留背景上下文；高危删除才使用 ConfirmDialog，且含表单/确认弹窗必须设置 maskClosable={false}；
-3. 原子规范：一个独立操作区最多 1 个 Primary 按钮；审批通过/驳回保持中性样式；Badge 坚守 80% 浅底深字法则；数值金额列右对齐并启用 tabular-nums；按钮覆盖含 Loading 与 Focus-visible 在内的 6 种状态；
-4. 视觉与出海：页面默认纯平，使用 0.5px 精细微边框，内外容器遵循同心圆角 R_outer = R_inner + Padding；按钮禁止写死固定像素宽度，行高 >= 1.5；去除所有无意义占位废话。
+请你扮演一名资深前端工程架构师与跨端 UI/UX 设计专家。
+在接下来的前端页面设计与代码生成（Web / 移动端 / 小程序 / 落地页 / 管理后台）中，你必须严格遵守以下通用前端与设计系统硬门禁：
+1. 术语与页面结构：使用标准界面零件名与语义 HTML（`<header>`/`<nav>`/`<main>`/`<footer>`、Hero/CTA、Typing Indicator、Context Menu、Section Index、Capsule Button）；按场景选用 Web 10 区块、六大经典业务骨架或移动/小程序容器规范；
+2. 浮层、隐藏态与防丢数据：查看详情与轻编辑首选侧边抽屉 (Drawer)，移动端 Bottom Sheet 遵循 30%/60%/80% 三分屏；Context Menu 严禁独占入口；高危删除才使用 ConfirmDialog，且含表单/确认弹层必须 `maskClosable={false}`；
+3. 原子、跨端防误触与状态闭环：单操作区最多 1 个 Primary 按钮，审批二选一保持中性；按钮完整覆盖含 Loading（锁点击防重）与 Focus-visible 在内的 6 态；Switch 拨即生效禁入保存表单，Checkbox 联动 `<label>` 且支持 `indeterminate`，Radio 必设默认项；Badge 坚守 80% 浅底深字法则；带右侧字母索引条的列表行尾严禁放小箭头；小程序顶栏必须预留右上角胶囊占位并防抢点；实时输入提示空闲隐藏；
+4. 视觉、出海与工程安全：页面默认纯平，优先 0.5px 微边框与同心圆角，深色模式用深灰非纯黑、越靠前越亮；按钮禁写死固定像素宽，行高 >= 1.5，数值列右对齐启用 `tabular-nums`；动作 `<button>` 与跳转 `<a>` 分离，表单非提交按钮显式 `type="button"`，严禁未清洗 XSS 注入与前端硬编码密钥，外链带 `rel="noopener noreferrer"`。
 ```
 
 </details>
@@ -263,7 +271,7 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
 python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 25 项完整人工走查。
+> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 32 项完整人工走查。
 
 **退出码语义**：
 
@@ -319,18 +327,21 @@ jielv/
 │
 ├── scripts/                                  # 回归测试与测试样例
 │
-└── skills/jielv/                             # 可独立安装的完整资源包
-    ├── SKILL.md                                  # 核心执行引擎、6 步工作流与底层红线
+└── skills/jielv/                             # 可独立安装的全局通用前端底座资源包
+    ├── SKILL.md                                  # 按需检索路由表、6 步工作流与全端底层红线
     ├── LICENSE
     ├── components.manifest.json                  # 机器可读组件清单、否定判据与页面原型契约
+    ├── glossary.manifest.json                    # 机器可读跨端界面零件与口语别名词典
     ├── references/                               # 模块化深度规范库（按需检索）
-    │   ├── 01-design-tokens-and-foundations.md   # 色彩、排版、0.5px 微边框、同心圆角、去 AI 味铁律
+    │   ├── 01-design-tokens-and-foundations.md   # 色彩、深色模式、0.5px 微边框、同心圆角、光学居中与排版
     │   ├── 02-primitive-components.md            # Button 6 态与层级、Badge 映射、输入控件否定判据
-    │   ├── 03-overlays-dialog-drawer.md          # 模态与阻断解耦、Modal vs Drawer 决策树与尺寸规范
-    │   ├── 04-composite-components.md            # DataGrid 对齐与冻结列、FilterPanel 三态、DescriptionGrid
-    │   ├── 05-page-templates-and-archetypes.md   # 六大页面骨架、数据查询架构与跨端断点
-    │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据与 40+ 条高频反模式红线
-    │   └── 07-design-system-audit-checklist.md   # 25 项视觉、交互、i18n 与无障碍交付硬门禁
+    │   ├── 03-overlays-dialog-drawer.md          # 模态与阻断解耦、Modal vs Drawer vs Bottom Sheet 决策树
+    │   ├── 04-composite-components.md            # DataGrid 对齐与横滚隔离、FilterPanel、五态与加载边界
+    │   ├── 05-page-templates-and-archetypes.md   # 六大业务页面骨架、数据查询架构、跨端断点与 Web 10 区块
+    │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据、高频反模式与出海 i18n/RTL 红线
+    │   ├── 07-design-system-audit-checklist.md   # 32 项跨端视觉、交互、i18n、无障碍与前端工程交付硬门禁
+    │   ├── 08-cross-platform-ui-terminology.md   # 微信/聊天/通讯录/小程序 4 零件、Web 10 区块与零件词典
+    │   └── 09-frontend-engineering-essentials.md # 语义 DOM、滚动/sticky 避坑、异步防重、CLS、WCAG 与安全底线
     ├── templates/                                # React、Vue、Angular、Svelte 参考组件与独立色板模板
     │   ├── README.md                             # 模板消费端依赖与接入前提
     │   ├── gradient-palettes/                    # 独立纯 CSS 渐变色板规范（20 款纹理渐变 + 10 款日式 UI 渐变）
@@ -363,7 +374,7 @@ Jielv（界律）是 [Ludi-Herry/b-end-design-system-skill](https://github.com/L
 
 ## 贡献与开源协议
 
-欢迎提交 Issue 和 Pull Request，分享你在真实 B 端业务中总结的反模式、组件配方或审计规则！
+欢迎提交 Issue 和 Pull Request，分享你在真实前端业务与跨端交互场景中总结的界面零件、反模式、组件配方或审计规则！
 
 - 提交改动前请先阅读 [贡献指南 (`CONTRIBUTING.md`)](./CONTRIBUTING.md)，了解本地校验命令、跨文档规范同步与提交流程。
 - 本项目基于 [MIT License](./LICENSE) 开源，个人学习、团队规范建设与商业项目落地均可自由使用与二次定制；来源、上游链接与版权信息见[来源与归属](#来源与归属)。

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "jielv",
+  "version": "1.0.0",
+  "description": "跨端通用前端界面零件与专业术语机器可读词典，供 AI Agent 与其他 Skill 快速完成口语映射、选型判定与避坑核查",
+  "entries": [
+    {
+      "id": "typing-indicator",
+      "term": "输入状态提示",
+      "english": "Typing Indicator",
+      "aliases": ["对方正在输入", "聊天顶上正在打字那一行", "打字状态提示"],
+      "platforms": ["mobile", "web", "mini-program", "im"],
+      "category": "realtime-status",
+      "useWhen": ["即时通讯或实时协同会话中，向对端反馈当前正在输入"],
+      "avoidWhen": ["异步工单留言、非实时评论等无实时连接场景", "无人输入时的常驻占位"],
+      "rules": [
+        "双向实时推送：本地键入即发送输入态事件给对端",
+        "空闲静默：无人打字时完全隐藏、什么都不显示，严禁展示“对方未输入”等冗余占位",
+        "预留稳定容器高度或平滑过渡，避免聊天顶栏抖动"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#11-输入状态提示-typing-indicator"
+    },
+    {
+      "id": "context-menu",
+      "term": "上下文菜单",
+      "english": "Context Menu",
+      "aliases": ["长按菜单", "右键菜单", "列表长按弹出的小菜单"],
+      "platforms": ["mobile", "desktop", "web", "mini-program"],
+      "category": "overlay-menu",
+      "useWhen": ["移动端长按或桌面端右键某一条目时，快速呼出与当前条目强相关的快捷动作"],
+      "avoidWhen": ["承载全局操作或跨页面导航", "作为某项功能的唯一不可替代入口"],
+      "rules": [
+        "作用域单一（Android 规范）：仅放置与当前被选中项直接相关的操作（置顶、标为未读、复制、删除等）",
+        "显性兜底（Apple HIG）：上下文菜单平时隐藏，严禁独占任何功能；菜单内所有操作在界面的其他显性位置也必须能找到",
+        "高危不可逆操作仍须二次确认"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#12-上下文菜单-context-menu"
+    },
+    {
+      "id": "section-index",
+      "term": "索引（字母索引条）",
+      "english": "Index / Section Index",
+      "aliases": ["通讯录右边那一竖排字母", "字母导航条", "右侧首字母索引"],
+      "platforms": ["mobile", "mini-program", "web"],
+      "category": "list-navigation",
+      "useWhen": ["通讯录、客户名录、城市列表等按首字母或拼音有序分组的长列表快速跳转"],
+      "avoidWhen": ["一屏可扫完的短列表", "按时间或算法动态排序、无稳定分组锚点的列表"],
+      "rules": [
+        "右侧防误触红线（Apple HIG）：带右侧索引条的列表，行尾严禁再放展开小箭头（Chevron）或其他可点击尾置控件",
+        "列表行右侧须为索引条预留安全内边距，防止文字或状态标签被遮挡"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#13-索引--字母索引条-index--section-index"
+    },
+    {
+      "id": "capsule-button",
+      "term": "胶囊按钮",
+      "english": "Capsule Button / Menu Button",
+      "aliases": ["小程序右上角小胶囊", "微信右上角胶囊", "小程序关闭更多胶囊"],
+      "platforms": ["mini-program"],
+      "category": "host-chrome",
+      "useWhen": ["在微信等小程序生态中设计自定义导航栏、顶栏搜索或右上角操作区时作为系统占位边界参考"],
+      "avoidWhen": ["试图由业务代码隐藏、重写或覆盖其内部图标与交互"],
+      "rules": [
+        "宿主常驻且内容不可篡改：每个小程序每一页右上角都有，开发者改不了内部内容",
+        "仅可切换主题：只能按顶栏明暗选择深色或浅色样式保证对比度",
+        "必须预留安全占位：自定义顶栏须依据系统胶囊坐标空出右上角空间，严禁重叠",
+        "相邻按钮防抢点：附近放置自定义按钮时须留足安全间距，避免与胶囊热区冲突误触"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#14-胶囊按钮-capsule-button--menu-button"
+    },
+    {
+      "id": "web-10-piece-anatomy",
+      "term": "网页 10 大标准区块",
+      "english": "Web 10-Piece Anatomy (Logo, Header, Navbar, Hero, CTA, Social Proof, Testimonials, Pricing, FAQ, Footer)",
+      "aliases": ["落地页标准结构", "官网区块术语", "首屏 Hero 与页头页脚"],
+      "platforms": ["web"],
+      "category": "page-anatomy",
+      "useWhen": ["构建官网、产品入口页、定价页、落地页及在 AI 协作中精准指代页面区块"],
+      "avoidWhen": ["用无语义 div 混编或把 Hero 放在页面中部/底部"],
+      "rules": [
+        "顶区严格使用 <header> / <nav> 语义地标，底区使用 <footer>",
+        "Hero 仅置于页面顶部且 CTA 最多 2 个，CTA 文案必须以具体动作动词开头",
+        "Footer 至少包含联系方式、隐私政策、使用条款与版权声明"
+      ],
+      "reference": "references/05-page-templates-and-archetypes.md"
+    },
+    {
+      "id": "button",
+      "term": "按钮",
+      "english": "Button",
+      "aliases": ["行动按键", "主按钮", "次级按钮"],
+      "platforms": ["web", "mobile", "mini-program", "desktop"],
+      "category": "primitive-control",
+      "useWhen": ["在当前页触发动作、提交表单、主次动作分流或发起二次确认"],
+      "avoidWhen": ["纯跨路由页面跳转或外链（用 <a> / NavLink）", "纯状态展示（用 Badge）"],
+      "rules": [
+        "一个独立操作区最多 1 个 Primary 主按钮；审批/严肃二选一保持中性次级样式",
+        "必须完整覆盖 6 态：Default / Hover / Active / Disabled / Loading（转圈+锁点击防重）/ Focus-visible",
+        "严禁写死固定像素宽度（防出海短词膨胀）"
+      ],
+      "reference": "references/02-primitive-components.md"
+    },
+    {
+      "id": "switch",
+      "term": "开关",
+      "english": "Switch",
+      "aliases": ["拨动开关", "即时开关"],
+      "platforms": ["web", "mobile", "mini-program", "desktop"],
+      "category": "primitive-control",
+      "useWhen": ["布尔设置改变后立即生效且无需点击“保存”的场景"],
+      "avoidWhen": ["需要随长表单统一点击“保存/提交”才生效的配置项（改用 Checkbox）"],
+      "rules": [
+        "绝不混入需显式点“保存”的长表单",
+        "标签写开启态正向陈述（如“邮件通知”），严禁写成问句"
+      ],
+      "reference": "references/02-primitive-components.md"
+    },
+    {
+      "id": "checkbox",
+      "term": "复选框",
+      "english": "Checkbox",
+      "aliases": ["勾选框", "多选框"],
+      "platforms": ["web", "mobile", "mini-program", "desktop"],
+      "category": "primitive-control",
+      "useWhen": ["多项独立勾选，或需随表单提交才生效的单项协议确认"],
+      "avoidWhen": ["互斥单选（改用 Radio）", "改动立即生效的偏好开关（改用 Switch）"],
+      "rules": [
+        "独立协议项默认不勾选",
+        "必须用 <label> 绑定文字区域，点击文字同步勾选",
+        "父子级全选场景必须支持半选态 indeterminate"
+      ],
+      "reference": "references/02-primitive-components.md"
+    },
+    {
+      "id": "radio",
+      "term": "单选框",
+      "english": "Radio",
+      "aliases": ["单选按钮组"],
+      "platforms": ["web", "mobile", "mini-program", "desktop"],
+      "category": "primitive-control",
+      "useWhen": ["2–5 个互斥选项的直观平铺单选"],
+      "avoidWhen": ["选项超过 5 个（改用 Select，超过 10 项带搜索）"],
+      "rules": [
+        "至少 2 项且必须有 1 个默认选中项",
+        "若允许用户不选，必须显式提供“不需要 / 无”选项"
+      ],
+      "reference": "references/02-primitive-components.md"
+    },
+    {
+      "id": "badge-and-red-dot",
+      "term": "状态徽标与小红点",
+      "english": "Badge / Notification Dot",
+      "aliases": ["状态标签", "未读红点", "数字角标"],
+      "platforms": ["web", "mobile", "mini-program", "desktop"],
+      "category": "status-indicator",
+      "useWhen": ["表达客观系统状态（Badge）或未读提醒（小红点/数字角标）"],
+      "avoidWhen": ["用户可增删的主观分类（改用 Tag）", "营销推广滥挂红点"],
+      "rules": [
+        "Badge 坚守 80% 浅底深字法则并附明确业务文案，严禁彩虹配色",
+        "红点三档克制：强待办用数字、弱更新用 6–8px 纯圆点、营销严禁挂红点",
+        "角标锚定右上角并向左单向膨胀，超过 99 收敛为 99+"
+      ],
+      "reference": "references/02-primitive-components.md"
+    },
+    {
+      "id": "overlays-and-sheets",
+      "term": "浮层体系（Modal / Drawer / Bottom Sheet / Popconfirm）",
+      "english": "Modal / Drawer / Bottom Sheet / Popconfirm",
+      "aliases": ["弹窗", "对话框", "侧边抽屉", "底部弹出层", "气泡确认"],
+      "platforms": ["web", "mobile", "mini-program", "desktop"],
+      "category": "overlay",
+      "useWhen": ["按任务体量、上下文保留诉求与风险等级选择对应浮层"],
+      "avoidWhen": ["查看复杂详情却用居中大 Modal 遮死上下文", "高危删除用轻量 Popconfirm 阻力不足"],
+      "rules": [
+        "模态（层级）≠ 阻断（流程）",
+        "含录入表单或高危确认的弹层严禁开启点击遮罩关闭（maskClosable=false），危险主按钮不默认聚焦",
+        "移动端 Bottom Sheet 遵循 30% / 60% / 80% 三分屏法则（顶部留白 20% 防误触状态栏）"
+      ],
+      "reference": "references/03-overlays-dialog-drawer.md"
+    },
+    {
+      "id": "loading-and-empty-states",
+      "term": "加载态与空状态",
+      "english": "Loading States (Skeleton / Spinner / Progress) & Empty State",
+      "aliases": ["骨架屏", "转圈加载", "进度条", "缺省页"],
+      "platforms": ["web", "mobile", "mini-program", "desktop"],
+      "category": "feedback-state",
+      "useWhen": ["任何异步数据区、列表、搜索结果与长耗时任务的状态反馈"],
+      "avoidWhen": ["耗时小于 1 秒时闪烁骨架屏", "空列表只留纯白空白或死表头"],
+      "rules": [
+        "耗时 < 1s 不显示 loading；局部小模块用 Spinner；整页固定结构用 Skeleton；> 10s 用进度条并提供取消/后台出口",
+        "空状态严禁纯白留空，必须说明原因并提供第一步行动按钮"
+      ],
+      "reference": "references/04-composite-components.md"
+    }
+  ]
+}
