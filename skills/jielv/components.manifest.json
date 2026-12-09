@@ -120,6 +120,78 @@
         "严禁在带右侧索引条的列表行尾再放置小箭头（Chevron）或其他可点击尾置控件，防止右侧边缘高频误触",
         "严禁让索引条遮挡列表行尾文案或状态标签"
       ]
+    },
+    {
+      "name": "Skeleton",
+      "category": "feedback",
+      "layoutRole": "loading-placeholder",
+      "useWhen": ["整页或结构稳定的大区块加载数据前，按终态排版占位并用 shimmer 扫光提示仍在加载"],
+      "avoidWhen": [
+        "仅单个小模块局部加载（用 Spinner 转圈）",
+        "加载耗时 < 1 秒（直接呈现，避免闪烁）",
+        "高度动态不定的瀑布流或长文本（改用局部 Spinner）",
+        "耗时 > 10 秒的长任务（改用带进度与取消出口的进度条）"
+      ],
+      "doNot": [
+        "占位骨架结构严禁与终态布局相差过大导致加载完成后页面剧烈跳动",
+        "严禁缺失扫光等动态加载提示让用户误以为页面卡死"
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "category": "feedback",
+      "layoutRole": "empty-placeholder",
+      "useWhen": ["列表尚无数据、收藏夹为空、搜索或筛选无结果时解释当前状态并引导用户迈出第一步"],
+      "avoidWhen": ["数据仍在请求加载中（用 Skeleton 或 Spinner）", "接口报错或网络异常（用错误状态并提供重试）"],
+      "doNot": [
+        "严禁只留一片纯白空白或空表头，使用户分不清仍在加载、出错还是本来就没有数据",
+        "严禁只放插图不写清原因说明，必须配一句话说明及明确的下一步行动按钮（如立即创建或清空筛选）"
+      ]
+    },
+    {
+      "name": "PullToRefresh",
+      "category": "composite",
+      "layoutRole": "manual-list-refresh",
+      "useWhen": ["可滚动信息流或列表视图的辅助手动刷新入口，满足用户主动确认的掌控感"],
+      "avoidWhen": ["静态页面、表单页或数据几乎不变动的视图", "替代自动定时或后台静默更新机制"],
+      "doNot": [
+        "严禁将下拉刷新作为唯一的数据更新方式并迫使用户每次手动下拉（Apple HIG：内容应优先自动定时更新）"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "category": "composite",
+      "layoutRole": "in-page-content-switcher",
+      "useWhen": ["同一层级内多组清晰分类、互不依赖的并列内容切换（如顶部“关注/推荐”或详情页多视角切分）"],
+      "avoidWhen": [
+        "跨应用顶层大板块跳转（移动端用 TabBar，桌面端用 SideNav/Navbar）",
+        "用户需要同时横向比对的多组数据（改为垂直平铺）"
+      ],
+      "doNot": [
+        "严禁与 TabBar 混用职责",
+        "严禁在同一页面嵌套三层及以上横向标签页"
+      ]
+    },
+    {
+      "name": "TabBar",
+      "category": "composite",
+      "layoutRole": "app-top-level-navigation",
+      "useWhen": ["移动端或 App 一级顶层大板块之间切换（如底部“首页/消息/我”）"],
+      "avoidWhen": ["同一页面或模块内部的子内容切换（用 Tabs）"],
+      "doNot": [
+        "严禁随意隐藏 TabBar，顶层导航必须常驻可见，避免用户失去当前位置感（Apple HIG）"
+      ]
+    },
+    {
+      "name": "PageControl",
+      "category": "primitive",
+      "layoutRole": "paged-dot-indicator",
+      "useWhen": ["多页图文轮播或平级滑动视图底部，用一排小圆点指示总页数并以实心点标示当前页"],
+      "avoidWhen": ["页数超过约 10 页（圆点过多一眼数不过来，改用数字页码如 3/18 或缩略图条）"],
+      "doNot": [
+        "严禁堆砌超过约 10 个圆点（Apple HIG）",
+        "严禁缺少当前页实心高亮区分，导致无法分辨正在浏览哪一页"
+      ]
     }
   ],
   "pageArchetypes": [

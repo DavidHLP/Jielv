@@ -11,7 +11,7 @@ Bring senior UI/UX restraint, cross-platform terminology precision, and frontend
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](./LICENSE)
 [![AI Clients](https://img.shields.io/badge/Clients-Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Antigravity%20%7C%20Codex-059669?style=flat-square)](#quick-start--client-installation)
 [![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-six-core-business-page-archetypes)
-[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-32%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#automated-design-rules-linter)
+[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-33%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#automated-design-rules-linter)
 
 [Why This Skill](#why-this-skill) · [Execution Loop](#execution-loop) · [Core Capabilities](#core-capabilities) · [Quick Start](#quick-start--client-installation) · [Automated Linter](#automated-design-rules-linter) · [Repository Structure](#repository-structure--prerequisites)
 
@@ -48,7 +48,7 @@ flowchart LR
     S2 --> S3["3. Apply AvoidWhen<br/>7 Negative Criteria"]
     S3 --> S4["4. Visual & Controls<br/>6 States / Dark / Optical"]
     S4 --> S5["5. Engineering & i18n<br/>DOM / a11y / Security"]
-    S5 --> S6["6. Verify & Audit<br/>32 Gates + Python Linter"]
+    S5 --> S6["6. Verify & Audit<br/>33 Gates + Python Linter"]
 ```
 
 ---
@@ -114,7 +114,7 @@ Encoded in [`references/06-component-priority-and-anti-patterns.md`](./skills/ji
 
 ### 7. Cross-Platform UI Glossary & Universal Frontend Engineering Essentials
 
-- **Cross-Platform UI Terminology (`glossary.manifest.json` + `references/08`)**: Maps colloquial descriptions to canonical UI parts and platform guardrails—covering real-time **Typing Indicator** (bidirectional push, completely hidden when idle), **Context Menu** (long-press/right-click item-scoped actions that must also remain discoverable elsewhere in the UI), alphabetical **Section Index** (never pair a right-edge index with trailing disclosure chevrons), and mini-program top-right **Capsule Button** (immutable host chrome with light/dark themes only; custom headers must reserve safe space and keep adjacent buttons clear).
+- **Cross-Platform UI Terminology (`glossary.manifest.json` + `references/08`)**: Maps colloquial descriptions to canonical UI parts and platform guardrails—covering real-time **Typing Indicator** (bidirectional push, completely hidden when idle), **Context Menu** (long-press/right-click item-scoped actions that must also remain discoverable elsewhere in the UI), alphabetical **Section Index** (never pair a right-edge index with trailing disclosure chevrons), mini-program top-right **Capsule Button** (immutable host chrome with light/dark themes only; custom headers must reserve safe space and keep adjacent buttons clear), and 6 feed/mobile patterns (**Skeleton** placeholders, auto-update-first **Pull to Refresh**, in-page **Tabs**, persistently visible **Tab Bar**, $\le 10$-dot **Page Control**, and actionable **Empty State**).
 - **Frontend Engineering, a11y & Security Guardrails (`references/09`)**: Covers semantic `<button>` vs `<a>`, preventing `overflow` from breaking shadows or `position: sticky`, idempotent async submit locking & `AbortController` race handling, Core Web Vitals CLS prevention, WCAG 2.1 AA focus/contrast, and XSS/link/secret security baselines.
 
 ---
@@ -253,9 +253,9 @@ For general web chat tools (ChatGPT, Claude, DeepSeek, Kimi, etc.) without local
 ```markdown
 Act as a Principal Frontend Architect and Cross-Platform UI/UX Designer.
 For all frontend interface design and code generation (Web, mobile, mini-program, landing pages, and admin consoles), strictly enforce these universal guardrails:
-1. Terminology & Structure: Use canonical UI part names and semantic HTML (`<header>`/`<nav>`/`<main>`/`<footer>`, Hero/CTA, Typing Indicator, Context Menu, Section Index, Capsule Button); choose the matching structure (Web 10-Piece Anatomy, 6 Core Business Archetypes, or mobile/mini-program container rules).
+1. Terminology & Structure: Use canonical UI part names and semantic HTML (`<header>`/`<nav>`/`<main>`/`<footer>`, Hero/CTA, Typing Indicator, Context Menu, Section Index, Capsule Button, Skeleton, Pull to Refresh, Tabs/Tab Bar, Page Control, Empty State); choose the matching structure (Web 10-Piece Anatomy, 6 Core Business Archetypes, or mobile/mini-program container rules).
 2. Overlays, Discoverability & Safety: Prefer a side Drawer for viewing details and light edits; cap mobile Bottom Sheets at 30%/60%/80%. Never make Context Menu the sole entry point for an action. Reserve ConfirmDialog for destructive actions, and always set `maskClosable={false}` on forms and confirmation modals.
-3. Controls, Cross-Platform Touch & States: Maximum 1 Primary button per action zone; keep Approve/Reject neutral; implement all 6 button states including Loading (double-submit lock) and accessible Focus-visible rings; separate Switch (instant, no save-form), Checkbox (`<label>` + `indeterminate`), and Radio (default selected). Never pair a right-edge Section Index with trailing row chevrons; reserve top-right mini-program Capsule Button space and keep adjacent buttons clear; keep Typing Indicator completely hidden when idle.
+3. Controls, Cross-Platform Touch & States: Maximum 1 Primary button per action zone; keep Approve/Reject neutral; implement all 6 button states including Loading (double-submit lock) and accessible Focus-visible rings; separate Switch (instant, no save-form), Checkbox (`<label>` + `indeterminate`), and Radio (default selected). Never pair a right-edge Section Index with trailing row chevrons; reserve top-right mini-program Capsule Button space and keep adjacent buttons clear; keep Typing Indicator completely hidden when idle; keep top-level Tab Bar persistently visible (distinct from in-page Tabs), switch Page Control to numeric pagination past ~10 pages, and rely on automatic updates first with Pull to Refresh as an auxiliary control.
 4. Visual Craft, i18n & Engineering Security: Keep standard cards flat with 0.5px borders and concentric radius; dark mode uses dark gray (not pure black) with lighter elevated surfaces; never hardcode fixed button widths; maintain `line-height >= 1.5` and `tabular-nums`; separate `<button>` actions from `<a>` links with explicit `type="button"` inside forms; prevent unsanitized XSS, add `rel="noopener noreferrer"` on external tabs, and never hardcode secrets in frontend code.
 ```
 
@@ -273,7 +273,7 @@ Following [`SKILL.md`](./skills/jielv/SKILL.md#自动化校验脚本-lint-script
 python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 32-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md).
+> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 33-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md).
 
 **Exit Codes**:
 
@@ -341,8 +341,8 @@ jielv/
     │   ├── 04-composite-components.md            # DataGrid alignment & scroll isolation, FilterPanel, 5 states
     │   ├── 05-page-templates-and-archetypes.md   # 6 business page archetypes, query architecture & Web 10-piece anatomy
     │   ├── 06-component-priority-and-anti-patterns.md # 7 negative criteria, anti-patterns & i18n/RTL redlines
-    │   ├── 07-design-system-audit-checklist.md   # 32-item visual, interaction, i18n, a11y & engineering checklist
-    │   ├── 08-cross-platform-ui-terminology.md   # Mobile/chat/directory/mini-program parts, Web 10-piece glossary
+    │   ├── 07-design-system-audit-checklist.md   # 33-item visual, interaction, i18n, a11y & engineering checklist
+    │   ├── 08-cross-platform-ui-terminology.md   # Chat/mini-program/feed & mobile UI parts, Web 10-piece glossary
     │   └── 09-frontend-engineering-essentials.md # Semantic DOM, overflow/sticky, async safety, CLS, WCAG & security
     ├── templates/                                # React, Vue, Angular, Svelte templates & standalone palette spec
     │   ├── README.md                             # Host app prerequisites & integration notes (ZH)

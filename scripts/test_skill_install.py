@@ -189,7 +189,18 @@ class SkillInstallTests(unittest.TestCase):
                             slugs.add(heading)
                     heading_slugs_cache[ref_path] = slugs
                 self.assertIn(anchor, heading_slugs_cache[ref_path], entry["reference"])
-        for expected_id in ("typing-indicator", "context-menu", "section-index", "capsule-button"):
+        for expected_id in (
+            "typing-indicator",
+            "context-menu",
+            "section-index",
+            "capsule-button",
+            "skeleton",
+            "pull-to-refresh",
+            "tabs",
+            "tab-bar",
+            "page-control",
+            "empty-state",
+        ):
             self.assertIn(expected_id, seen_ids)
 
     def assert_gradient_palettes(self, installed, skill_text):

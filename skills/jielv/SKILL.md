@@ -1,6 +1,6 @@
 ---
 name: jielv
-description: "Jielv（界律）：全局通用前端专业知识与跨端 UI/UX 设计系统底座（Web、移动端、小程序、落地页、聊天协作与管理后台全端通用）。汇聚跨端界面零件标准术语与口语映射（输入状态提示、上下文菜单、字母索引条、小程序胶囊、网页 10 大区块）、组件选型否定判据(avoidWhen/doNot)、弹窗抽屉模态解耦、深色模式与光学精微、国际化/无障碍与通用前端工程安全底线，并内置多框架参考模板与静态审计脚本。用于任意前端页面设计、组件搭建、代码审查、原型还原，或供其他 Skill 共享获取前端专业知识。"
+description: "Jielv（界律）：全局通用前端专业知识与跨端 UI/UX 设计系统底座（Web、移动端、小程序、落地页、聊天协作与管理后台全端通用）。汇聚跨端界面零件标准术语与口语映射（输入状态提示、上下文菜单、字母索引条、小程序胶囊、骨架屏、下拉刷新、标签页/标签栏、页面指示器、空状态与网页 10 大区块）、组件选型否定判据(avoidWhen/doNot)、弹窗抽屉模态解耦、深色模式与光学精微、国际化/无障碍与通用前端工程安全底线，并内置多框架参考模板与静态审计脚本。用于任意前端页面设计、组件搭建、代码审查、原型还原，或供其他 Skill 共享获取前端专业知识。"
 version: 1.0.0
 tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, components, a11y, i18n, web-engineering]
 ---
@@ -17,7 +17,7 @@ tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, compo
 
 | 任务分支 / 触发信号 | 优先读取 | 解决什么问题 |
 | --- | --- | --- |
-| 口语界面描述映射为专业零件名；聊天、通讯录、移动端、微信小程序或落地页区块 | [`glossary.manifest.json`](./glossary.manifest.json) + [`references/08-cross-platform-ui-terminology.md`](./references/08-cross-platform-ui-terminology.md) | 消除 AX 指代歧义；落实输入状态提示、上下文菜单、字母索引条、小程序胶囊与 Web 10 区块红线 |
+| 口语界面描述映射为专业零件名；聊天、通讯录、信息流、移动端、微信小程序或落地页区块 | [`glossary.manifest.json`](./glossary.manifest.json) + [`references/08-cross-platform-ui-terminology.md`](./references/08-cross-platform-ui-terminology.md) | 消除 AX 指代歧义；落实输入状态提示、上下文菜单、字母索引条、小程序胶囊、骨架屏/下拉刷新/Tabs/Tab Bar/Page Control/空状态与 Web 10 区块红线 |
 | 色彩、深色模式、0.5px 微边框、同心圆角、光学居中、阴影四参数、字阶与去 AI 味 | [`references/01-design-tokens-and-foundations.md`](./references/01-design-tokens-and-foundations.md) | 视觉物理法则、深色模式四铁律、光学居中 3 处修正、阴影防裁切与等宽数字 |
 | 按钮、Switch/Checkbox/Radio/Select、Badge/红点与基础原子控件 | [`references/02-primitive-components.md`](./references/02-primitive-components.md) | Button 五层级与 6 态、Switch/Checkbox/Radio 三分法、Badge 浅底深字与 99+ 红点 |
 | 弹窗、抽屉、底部面板、气泡确认、高危操作阻力与列表进详情 | [`references/03-overlays-dialog-drawer.md`](./references/03-overlays-dialog-drawer.md) | 模态≠阻断、浮层选型决策树、Bottom Sheet 三分屏、`maskClosable={false}` |
@@ -25,7 +25,7 @@ tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, compo
 | 通用业务页面骨架、数据查询架构、跨端响应式断点与 Web 10 大区块 | [`references/05-page-templates-and-archetypes.md`](./references/05-page-templates-and-archetypes.md) | 6 大常见页面原型、查询分层与时间防呆、跨端断点、官网 10 区块语义 |
 | 组件选型否定判据、高频反模式、出海 i18n 与 RTL 镜像 | [`references/06-component-priority-and-anti-patterns.md`](./references/06-component-priority-and-anti-patterns.md) + [`components.manifest.json`](./components.manifest.json) | 7 大 `avoidWhen` 退出条件、短词膨胀、音标防削顶、RTL 逻辑属性与 5 大 LTR 特例 |
 | 语义 HTML、CSS 滚动/`sticky` 避坑、异步防重与竞态、CLS 性能、WCAG 无障碍与前端安全 | [`references/09-frontend-engineering-essentials.md`](./references/09-frontend-engineering-essentials.md) | `<button>`/`<a>` 分离、`overflow` 防破坏 `sticky`、幂等防重、焦点锁与 XSS/零密钥底线 |
-| 交付前系统走查与验收 | [`references/07-design-system-audit-checklist.md`](./references/07-design-system-audit-checklist.md) | 32 项跨端视觉、交互、i18n、无障碍与前端工程硬门禁 |
+| 交付前系统走查与验收 | [`references/07-design-system-audit-checklist.md`](./references/07-design-system-audit-checklist.md) | 33 项跨端视觉、交互、i18n、无障碍与前端工程硬门禁 |
 
 ---
 
@@ -44,7 +44,7 @@ tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, compo
         │
 [步骤 5: 工程、i18n 与安全] ──► 落实语义 DOM、异步防重、滚动隔离、短词膨胀、RTL、WCAG 与 XSS 底线 (references/06 & 09)
         │
-[步骤 6: 闭环走查]          ──► 对照 32 项硬门禁走查表并按需运行静态审计脚本 (references/07)
+[步骤 6: 闭环走查]          ──► 对照 33 项硬门禁走查表并按需运行静态审计脚本 (references/07)
 ```
 
 ---
@@ -70,6 +70,7 @@ tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, compo
    - **上下文菜单 (`Context Menu`)**：长按/右键唤出且仅放当前条目相关操作；因平时隐藏，**所有操作在显性界面也必须能找到**，严禁独占入口。
    - **字母索引条 (`Index` / `Section Index`)**：通讯录等有序长列表右侧提供字母索引；**有索引的列表行尾严禁再放小箭头或其他尾置控件**防误触。
    - **小程序胶囊按钮 (`Capsule Button`)**：每页右上角宿主常驻、不可改内容且仅切深浅色；**自定义顶栏必须空出安全占位，邻近按钮留出间距防抢点**。
+   - **信息流与移动端高频零件 (`Skeleton` / `Pull to Refresh` / `Tabs` vs `Tab Bar` / `Page Control` / `Empty State`)**：整页加载用骨架屏占位+扫光、局部用 Spinner；内容优先自动定时更新，下拉刷新仅作辅助掌控感入口；严格区分同层切换的 `Tabs`（标签页）与顶层常驻不可隐藏的 `Tab Bar`（标签栏）；`Page Control` 实心点标当前页且超过约 10 点改用数字页码；空状态必给一句话说明与第一步按钮。
    - **Web 10 大标准区块**：落地页与产品入口对齐 `<header>`/`<nav>`/`<footer>` 与 Hero（仅放顶区、CTA $\le 2$、动词开头）。
 
 5. **出海国际化、无障碍与前端工程底线**：
@@ -92,11 +93,11 @@ tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, compo
 - **页面模板与架构原型**：[05-page-templates-and-archetypes.md](./references/05-page-templates-and-archetypes.md)
   - 6 大常见业务页面原型、数据查询与时间检索骨架、跨端响应式断点、Web/SaaS 10 大标准区块与语义契约。
 - **否定判据、反模式与出海 i18n**：[06-component-priority-and-anti-patterns.md](./references/06-component-priority-and-anti-patterns.md)
-  - 7 大 `avoidWhen` 否定判据、高频反模式红线（含上下文菜单/索引条/小程序胶囊）与出海 i18n/RTL 规约。
+  - 7 大 `avoidWhen` 否定判据、高频反模式红线（含上下文菜单/索引条/小程序胶囊/Tab Bar/Page Control/下拉刷新）与出海 i18n/RTL 规约。
 - **交付前自查硬清单**：[07-design-system-audit-checklist.md](./references/07-design-system-audit-checklist.md)
-  - 32 项跨端视觉、交互、零件、i18n、无障碍与前端工程交付硬门禁。
+  - 33 项跨端视觉、交互、零件、i18n、无障碍与前端工程交付硬门禁。
 - **跨端界面零件词典与平台红线**：[08-cross-platform-ui-terminology.md](./references/08-cross-platform-ui-terminology.md)
-  - 输入状态提示、上下文菜单、字母索引条、小程序胶囊按钮、Web 10 大区块与持续扩展词条规范（配套 [`glossary.manifest.json`](./glossary.manifest.json)）。
+  - 输入状态提示、上下文菜单、字母索引条、小程序胶囊按钮、信息流/移动端 6 大零件（Skeleton/Pull to Refresh/Tabs/Tab Bar/Page Control/Empty State）、Web 10 大区块与持续扩展词条规范（配套 [`glossary.manifest.json`](./glossary.manifest.json)）。
 - **通用前端工程、无障碍与安全底线**：[09-frontend-engineering-essentials.md](./references/09-frontend-engineering-essentials.md)
   - 语义 DOM、CSS 溢出与 `sticky` 避坑、异步防重与竞态、Core Web Vitals 防 CLS、WCAG 2.1 AA 与前端安全红线。
 
