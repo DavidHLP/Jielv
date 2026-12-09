@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](./LICENSE)
 [![AI Clients](https://img.shields.io/badge/Clients-Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Antigravity%20%7C%20Codex-059669?style=flat-square)](#快速开始与客户端安装)
 [![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-六大经典业务页面骨架)
-[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-33%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#自动化设计规则校验)
+[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-36%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#自动化设计规则校验)
 
 [为什么需要](#为什么需要这个-skill) · [执行闭环](#执行闭环) · [核心能力](#核心能力) · [快速安装](#快速开始与客户端安装) · [自动化校验](#自动化设计规则校验) · [仓库结构](#仓库结构与使用前提)
 
@@ -48,7 +48,7 @@ flowchart LR
     S2 --> S3["3. 否定判据<br/>7 大 avoidWhen"]
     S3 --> S4["4. 原子与视觉<br/>6 态 / 深色 / 光学"]
     S4 --> S5["5. 工程与 i18n<br/>语义 DOM / a11y / 安全"]
-    S5 --> S6["6. 闭环验收<br/>33 项走查 + 脚本审计"]
+    S5 --> S6["6. 闭环验收<br/>36 项走查 + 脚本审计"]
 ```
 
 ---
@@ -64,7 +64,7 @@ flowchart LR
 | **查询列表页** (`QueryTableListPage`) | 独立 `PageHeader`、筛选栏三态与慢查询防卡死、独立表格横滚容器、勾选浮出 `BulkActionBar`、抽屉轻编辑 | [React](./skills/jielv/templates/list-page-template.tsx) · [Vue](./skills/jielv/templates/vue/list-page-template.vue) · [Angular](./skills/jielv/templates/angular/list-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/list-page-template.svelte) |
 | **分步 / 分组表单页** (`SectionedFormPage`) | Top-aligned 置顶标签、语义分组卡片、失焦即时校验、离开防丢脏检查 | [React](./skills/jielv/templates/form-page-template.tsx) · [Vue](./skills/jielv/templates/vue/form-page-template.vue) · [Angular](./skills/jielv/templates/angular/form-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/form-page-template.svelte) |
 | **单据 / 高级详情页** (`StandardDetailPage`) | `DetailHeader`、`DescriptionGrid` 四层亲密度区隔、协同 `Tabs` 与审计时间线 | [React](./skills/jielv/templates/detail-page-template.tsx) · [Vue](./skills/jielv/templates/vue/detail-page-template.vue) · [Angular](./skills/jielv/templates/angular/detail-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/detail-page-template.svelte) |
-| **指标工作台与看板** (`MetricDashboardWorkbench`) | 3–4 个核心 KPI 控制、统一时间口径与快捷时间胶囊、轻量趋势图、等宽数值 | [React](./skills/jielv/templates/dashboard-page-template.tsx) · [Vue](./skills/jielv/templates/vue/dashboard-page-template.vue) · [Angular](./skills/jielv/templates/angular/dashboard-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/dashboard-page-template.svelte) |
+| **指标工作台与看板** (`MetricDashboardWorkbench`) | 3–4 个核心 KPI 卡（含涨跌与迷你走势线）、图表联动与带面包屑的下钻退回、更新时间与口径说明、等宽数值 | [React](./skills/jielv/templates/dashboard-page-template.tsx) · [Vue](./skills/jielv/templates/vue/dashboard-page-template.vue) · [Angular](./skills/jielv/templates/angular/dashboard-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/dashboard-page-template.svelte) |
 | **系统设置页** (`SystemSettingsPage`) | 区分自服务即时生效（`Switch`）与规则配置显式提交（`Checkbox` + 保存） | 规范见 `references/05` |
 | **异常与结果页** (`ExceptionResultPage`) | 五态全覆盖（理想 / 空 / 加载 / 错误 / 受限），403 / 404 / 500 四要素配齐 | 规范见 `references/05` |
 
@@ -86,8 +86,8 @@ flowchart LR
 
 ### 3. 视觉微调与美学硬门禁
 
-- **0.5px 精细微边框与页面默认平**：常规卡片默认纯平，使用半透明微边框（如 `border-slate-200/70`）切分层次；阴影仅留给真实离屏浮层（`Modal` / `Popover` / `Drawer`），严禁卡片套卡片与多重发光。
-- **光学同心圆角与视觉重心**：严格满足 $R_{outer} = R_{inner} + Padding$ 消除挤角；模态弹窗垂直锚定在视口 **38.2% 黄金分割位**，拒绝机械死板居中。
+- **0.5px 精细微边框与页面默认平**：常规卡片默认纯平，去除按钮发光与装饰性毛玻璃，使用半透明微边框（如 `border-slate-200/70`）切分层次；阴影仅留给真实离屏浮层（`Modal` / `Popover` / `Drawer`），严禁卡片套卡片。
+- **光学同心/连续曲率圆角、视觉重心与弹簧动效**：严格满足 $R_{outer} = R_{inner} + Padding$ 并支持渐进增强 `corner-shape: squircle` / `.continuous`；模态弹窗垂直锚定视口 **38.2% 黄金分割位**；手势拖拽与浮层优先弹簧物理动画（默认 `dampingRatio = 1`、传递松手初速度、边界回弹并适配 `prefers-reduced-motion`）。
 - **主操作唯一性与审批中立**：同一独立操作区最多 **1 个 Primary 按钮**；审批“通过 / 驳回”等责任二选一采用同等次级样式，禁止色差诱导。
 - **Badge 80% 浅底深字法则**：柔和浅色调底色配高对比深色文字，严格遵循 6 大语义映射且必须携带可读业务文案。
 - **按钮 6 态完整实现**：完整覆盖 `Default` / `Hover` / `Active` / `Disabled` / **`Loading`（转圈 + 防重锁）** / **`Focus-visible`（键盘 Tab 聚焦环，禁止裸写 `outline-none`）**。
@@ -102,8 +102,8 @@ flowchart LR
 ### 5. 去 AI Slop 极简哲学与 UX × DX × AX 协同
 
 - **Linear / Apple Notes 极简基准**：简单目的、简单架构、简单设计、简单实现；清除“这里展示了所有……”类占位废话与无意义眉标，低频说明按需折叠进 `Tooltip` / `Alert`。
-- **全局收敛与 4px 栅格**：全页单一强调色、字号 $\le 4$ 档；圆角与色彩收敛为全局 Token；间距严格遵循 4px 倍数与对称内边距。
-- **AI 协作防注意力稀释协议 (AX)**：用外置 `components.manifest.json`、`glossary.manifest.json`、规范手册与模板替代口头重复约定；同一问题反复修改超过 5 轮未果时，果断开新会话并仅投喂最小充分切片上下文。
+- **全局收敛与样式克制**：全页单一强调色、字号 $\le 4$ 档、禁用全大写小标题与斜体常规说明、`font-mono` 仅用于数字与代码；圆角与色彩收敛为全局 Token；间距严格遵循 4px 倍数与对称内边距。
+- **AI 协作防退化与三把刀排障协议 (AX)**：用外置 `components.manifest.json`、`glossary.manifest.json`、规范手册与模板替代口头重复约定；3 轮不对味并行出 3 版重置；同一 UI 问题反复修改超 5 轮未果即开新窗口，以 DevTools 实测坐标与计算样式替代模糊形容词。
 
 ### 6. 表单语义、视觉精微与语义区块契约 (EP25/27/28/29/30/32)
 
@@ -114,8 +114,8 @@ flowchart LR
 
 ### 7. 跨端界面零件术语库与通用前端工程底线
 
-- **跨端界面零件词典（`glossary.manifest.json` + `references/08`）**：沉淀口语描述到专业零件名的机器可读映射与平台硬规则——覆盖聊天**输入状态提示**（双向推送、空闲隐藏）、**上下文菜单**（长按/右键仅放当前项操作，且所有操作须在显性界面可达）、通讯录**字母索引条**（有索引时行尾严禁再放小箭头防误触）、小程序右上角**胶囊按钮**（不可改内容、仅切深浅色、必须预留占位并防邻近按钮抢点），以及信息流/移动端 6 大高频零件（**骨架屏 `Skeleton`**、优先自动更新的**下拉刷新 `Pull to Refresh`**、同层切换的**标签页 `Tabs`**、底部常驻不可隐藏的**标签栏 `Tab Bar`**、$\le 10$ 点上限的**页面指示器 `Page Control`** 与一句话说明+第一步按钮的**空状态 `Empty State`**）。
-- **通用前端工程、无障碍与安全硬门禁（`references/09`）**：覆盖动作 `<button>` 与跳转 `<a>` 分离、`overflow` 防裁投影与破坏 `sticky`、异步提交幂等防重与 `AbortController` 竞态清理、Core Web Vitals 防 CLS 抖动、WCAG 2.1 AA 焦点与对比度，以及防 XSS 注入、外链隔离与零前端密钥硬编码。
+- **跨端界面零件词典（`glossary.manifest.json` + `references/08`）**：沉淀口语描述到专业零件名的机器可读映射与平台硬规则——覆盖聊天**输入状态提示**（双向推送、空闲隐藏）、**上下文菜单**（长按/右键仅放当前项操作，且所有操作须在显性界面可达）、通讯录**字母索引条**（有索引时行尾严禁再放小箭头防误触）、小程序右上角**胶囊按钮**（不可改内容、仅切深浅色、必须预留占位并防邻近按钮抢点），以及信息流/移动端高频零件（**骨架屏 `Skeleton`**、优先自动更新的**下拉刷新 `Pull to Refresh`**、同层切换的**标签页 `Tabs`**、底部常驻不可隐藏的**标签栏 `Tab Bar`**、$\le 10$ 点上限的**页面指示器 `Page Control`**、一句话说明+第一步按钮的**空状态 `Empty State`** 与视觉小热区大/消灭死区/防手势打架的**触控热区 `Touch Target`**）。
+- **通用前端工程、无障碍、安全与 AX 排障（`references/09`）**：覆盖动作 `<button>` 与跳转 `<a>` 分离、`overflow` 防裁投影与破坏 `sticky`、层叠上下文陷阱与 Flex `min-w-0` 防撑爆、异步提交幂等防重与 `AbortController` 竞态清理、Core Web Vitals 防 CLS 抖动、WCAG 2.1 AA 焦点与对比度、防 XSS 注入与零前端密钥硬编码，以及 AI 协作防上下文退化三把刀排障协议。
 
 ---
 
@@ -271,7 +271,7 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
 python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 33 项完整人工走查。
+> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 36 项完整人工走查。
 
 **退出码语义**：
 
@@ -333,15 +333,15 @@ jielv/
     ├── components.manifest.json                  # 机器可读组件清单、否定判据与页面原型契约
     ├── glossary.manifest.json                    # 机器可读跨端界面零件与口语别名词典
     ├── references/                               # 模块化深度规范库（按需检索）
-    │   ├── 01-design-tokens-and-foundations.md   # 色彩、深色模式、0.5px 微边框、同心圆角、光学居中与排版
-    │   ├── 02-primitive-components.md            # Button 6 态与层级、Badge 映射、输入控件否定判据
+    │   ├── 01-design-tokens-and-foundations.md   # 色彩、深色模式、0.5px 微边框、连续曲率圆角、光学居中、动效物理与排版
+    │   ├── 02-primitive-components.md            # Button 6 态与层级、Badge 与红点、输入控件判据、移动端触控热区与触觉
     │   ├── 03-overlays-dialog-drawer.md          # 模态与阻断解耦、Modal vs Drawer vs Bottom Sheet 决策树
     │   ├── 04-composite-components.md            # DataGrid 对齐与横滚隔离、FilterPanel、五态与加载边界
-    │   ├── 05-page-templates-and-archetypes.md   # 六大业务页面骨架、数据查询架构、跨端断点与 Web 10 区块
+    │   ├── 05-page-templates-and-archetypes.md   # 六大业务页面骨架、查询与看板闭环、跨端断点与 Web 10 区块
     │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据、高频反模式与出海 i18n/RTL 红线
-    │   ├── 07-design-system-audit-checklist.md   # 33 项跨端视觉、交互、i18n、无障碍与前端工程交付硬门禁
-    │   ├── 08-cross-platform-ui-terminology.md   # 即时通讯/小程序/信息流与移动端高频零件、Web 10 区块与零件词典
-    │   └── 09-frontend-engineering-essentials.md # 语义 DOM、滚动/sticky 避坑、异步防重、CLS、WCAG 与安全底线
+    │   ├── 07-design-system-audit-checklist.md   # 36 项跨端视觉、触控、动效、看板、i18n、无障碍与前端工程交付硬门禁
+    │   ├── 08-cross-platform-ui-terminology.md   # 即时通讯/小程序/信息流与移动端高频零件、触控热区与 Web 10 区块词典
+    │   └── 09-frontend-engineering-essentials.md # 语义 DOM、溢出/sticky/层叠上下文/min-w-0、异步防重、CLS、WCAG、安全与 AX 排障
     ├── templates/                                # React、Vue、Angular、Svelte 参考组件与独立色板模板
     │   ├── README.md                             # 模板消费端依赖与接入前提
     │   ├── gradient-palettes/                    # 独立纯 CSS 渐变色板规范（20 款纹理渐变 + 10 款日式 UI 渐变）

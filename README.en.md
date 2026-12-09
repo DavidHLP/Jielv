@@ -11,7 +11,7 @@ Bring senior UI/UX restraint, cross-platform terminology precision, and frontend
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](./LICENSE)
 [![AI Clients](https://img.shields.io/badge/Clients-Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Antigravity%20%7C%20Codex-059669?style=flat-square)](#quick-start--client-installation)
 [![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-six-core-business-page-archetypes)
-[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-33%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#automated-design-rules-linter)
+[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-36%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#automated-design-rules-linter)
 
 [Why This Skill](#why-this-skill) · [Execution Loop](#execution-loop) · [Core Capabilities](#core-capabilities) · [Quick Start](#quick-start--client-installation) · [Automated Linter](#automated-design-rules-linter) · [Repository Structure](#repository-structure--prerequisites)
 
@@ -48,7 +48,7 @@ flowchart LR
     S2 --> S3["3. Apply AvoidWhen<br/>7 Negative Criteria"]
     S3 --> S4["4. Visual & Controls<br/>6 States / Dark / Optical"]
     S4 --> S5["5. Engineering & i18n<br/>DOM / a11y / Security"]
-    S5 --> S6["6. Verify & Audit<br/>33 Gates + Python Linter"]
+    S5 --> S6["6. Verify & Audit<br/>36 Gates + Python Linter"]
 ```
 
 ---
@@ -64,7 +64,7 @@ Bridges the gap between isolated component documentation and full-page enterpris
 | **Query List Page** (`QueryTableListPage`) | Standalone `PageHeader`, 3-state `FilterPanel` with anti-stall query triggers, isolated horizontal table scroll, floating `BulkActionBar`, side-drawer quick edit | [React](./skills/jielv/templates/list-page-template.tsx) · [Vue](./skills/jielv/templates/vue/list-page-template.vue) · [Angular](./skills/jielv/templates/angular/list-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/list-page-template.svelte) |
 | **Sectioned Form Page** (`SectionedFormPage`) | Top-aligned labels, semantic card grouping, on-blur validation, unsaved dirty-state exit guard | [React](./skills/jielv/templates/form-page-template.tsx) · [Vue](./skills/jielv/templates/vue/form-page-template.vue) · [Angular](./skills/jielv/templates/angular/form-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/form-page-template.svelte) |
 | **Standard Detail Page** (`StandardDetailPage`) | `DetailHeader`, 4-tier proximity `DescriptionGrid`, collaborative `Tabs`, and audit timeline | [React](./skills/jielv/templates/detail-page-template.tsx) · [Vue](./skills/jielv/templates/vue/detail-page-template.vue) · [Angular](./skills/jielv/templates/angular/detail-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/detail-page-template.svelte) |
-| **Metric Dashboard Workbench** (`MetricDashboardWorkbench`) | 3–4 core KPI cards, aligned time scopes with quick range pills, lightweight native charts, `tabular-nums` | [React](./skills/jielv/templates/dashboard-page-template.tsx) · [Vue](./skills/jielv/templates/vue/dashboard-page-template.vue) · [Angular](./skills/jielv/templates/angular/dashboard-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/dashboard-page-template.svelte) |
+| **Metric Dashboard Workbench** (`MetricDashboardWorkbench`) | 3–4 core KPI cards (trend arrows + sparklines), cross-filtering & breadcrumb drill-down, data freshness & metric formulas, `tabular-nums` | [React](./skills/jielv/templates/dashboard-page-template.tsx) · [Vue](./skills/jielv/templates/vue/dashboard-page-template.vue) · [Angular](./skills/jielv/templates/angular/dashboard-page-template.component.ts) · [Svelte](./skills/jielv/templates/svelte/dashboard-page-template.svelte) |
 | **System Settings Page** (`SystemSettingsPage`) | Clear split between instant self-service toggles (`Switch`) and explicit form submission (`Checkbox` + Save) | Spec in `references/05` |
 | **Exception & Result Page** (`ExceptionResultPage`) | Complete 5-state coverage (Ideal / Empty / Loading / Error / Restricted) and structured 403 / 404 / 500 pages | Spec in `references/05` |
 
@@ -86,8 +86,8 @@ Encoded in [`references/06-component-priority-and-anti-patterns.md`](./skills/ji
 
 ### 3. Visual Craft & Non-Negotiable Hard Gates
 
-- **0.5px Hairline Borders & Flat-by-Default Cards**: Standard content cards stay flat and separated by subtle translucent borders (e.g., `border-slate-200/70`). Drop shadows are reserved for true elevated overlays (`Modal` / `Popover` / `Drawer`)—no nested cards-in-cards or decorative glows.
-- **Concentric Corner Radius & Optical Balance**: Enforce $R_{outer} = R_{inner} + Padding$ to prevent pinched inner corners. Anchor modal dialogs at the **38.2% vertical golden ratio** rather than rigid geometric centering.
+- **0.5px Hairline Borders & Flat-by-Default Cards**: Standard content cards stay flat and separated by subtle translucent borders (e.g., `border-slate-200/70`), with no decorative button glows, gratuitous glassmorphism, or nested cards-in-cards. Drop shadows are reserved for true elevated overlays (`Modal` / `Popover` / `Drawer`).
+- **Concentric / Continuous Curvature Radius, Optical Balance & Spring Physics**: Enforce $R_{outer} = R_{inner} + Padding$ with progressive enhancement to `corner-shape: squircle` / `.continuous`; anchor modal dialogs at the **38.2% vertical golden ratio**; use spring physics (`dampingRatio = 1` default, velocity preservation, rubber-band bounce, and `prefers-reduced-motion` fallback) for gesture-driven and spatial transitions.
 - **Single Primary Action & Neutral Approvals**: Never place more than **1 Primary button** in any independent action zone. Serious binary decisions (e.g., Approve / Reject) use equal-weight secondary styles with zero visual nudging.
 - **80% Tinted-Background / Dark-Text Badges**: Soft tinted backgrounds paired with high-contrast text across 6 semantic business states—always accompanied by clear labels.
 - **Complete 6-State Buttons**: Every interactive button covers `Default`, `Hover`, `Active`, `Disabled`, **`Loading` (spinner + double-submit lock)**, and **`Focus-visible` (accessible keyboard focus ring; never bare `outline-none`)**.
@@ -102,8 +102,8 @@ Encoded in [`references/06-component-priority-and-anti-patterns.md`](./skills/ji
 ### 5. Anti-AI Slop Minimalism & UX × DX × AX Synergy
 
 - **Linear / Apple Notes Benchmark**: Simple purpose, simple architecture, simple design, simple implementation. Strip redundant filler subtitles and decorative eyebrows so layout hierarchy speaks for itself; tuck low-frequency help into `Tooltip` or `Alert`.
-- **Single Accent & 4px Symmetrical Grid**: Limit each page to one brand accent and $\le 4$ type sizes; centralize colors and radii as global Design Tokens; keep all spacing on a 4px grid with symmetrical nested padding.
-- **AI Collaboration Anti-Drift Protocol (AX)**: Ground generation in externalized contracts (`components.manifest.json`, `glossary.manifest.json`, reference specs, and templates) rather than conversational repetition. If an issue stalls past 5 repair rounds, start a fresh session with only the minimal relevant context slice.
+- **Single Accent, Style Restraint & 4px Symmetrical Grid**: Limit each page to one brand accent and $\le 4$ type sizes; ban ALL-CAPS subheadings and italic body copy, reserving `font-mono` for numbers and code; centralize colors and radii as global Design Tokens; keep all spacing on a 4px grid with symmetrical nested padding.
+- **AI Collaboration Anti-Drift & 3-Blade Debugging Protocol (AX)**: Ground generation in externalized contracts (`components.manifest.json`, `glossary.manifest.json`, reference specs, and templates) rather than conversational repetition; reset with 3 structurally distinct variants if visual tweaks stall past 3 rounds; open a fresh window past 5 repair rounds and supply measured DevTools geometry (`getBoundingClientRect` / `getComputedStyle`) instead of vague adjectives.
 
 ### 6. Form Semantics, Optical Detail & Semantic Regions (EP25/27/28/29/30/32)
 
@@ -114,8 +114,8 @@ Encoded in [`references/06-component-priority-and-anti-patterns.md`](./skills/ji
 
 ### 7. Cross-Platform UI Glossary & Universal Frontend Engineering Essentials
 
-- **Cross-Platform UI Terminology (`glossary.manifest.json` + `references/08`)**: Maps colloquial descriptions to canonical UI parts and platform guardrails—covering real-time **Typing Indicator** (bidirectional push, completely hidden when idle), **Context Menu** (long-press/right-click item-scoped actions that must also remain discoverable elsewhere in the UI), alphabetical **Section Index** (never pair a right-edge index with trailing disclosure chevrons), mini-program top-right **Capsule Button** (immutable host chrome with light/dark themes only; custom headers must reserve safe space and keep adjacent buttons clear), and 6 feed/mobile patterns (**Skeleton** placeholders, auto-update-first **Pull to Refresh**, in-page **Tabs**, persistently visible **Tab Bar**, $\le 10$-dot **Page Control**, and actionable **Empty State**).
-- **Frontend Engineering, a11y & Security Guardrails (`references/09`)**: Covers semantic `<button>` vs `<a>`, preventing `overflow` from breaking shadows or `position: sticky`, idempotent async submit locking & `AbortController` race handling, Core Web Vitals CLS prevention, WCAG 2.1 AA focus/contrast, and XSS/link/secret security baselines.
+- **Cross-Platform UI Terminology (`glossary.manifest.json` + `references/08`)**: Maps colloquial descriptions to canonical UI parts and platform guardrails—covering real-time **Typing Indicator** (bidirectional push, completely hidden when idle), **Context Menu** (long-press/right-click item-scoped actions that must also remain discoverable elsewhere in the UI), alphabetical **Section Index** (never pair a right-edge index with trailing disclosure chevrons), mini-program top-right **Capsule Button** (immutable host chrome with light/dark themes only; custom headers must reserve safe space and keep adjacent buttons clear), and feed/mobile patterns (**Skeleton** placeholders, auto-update-first **Pull to Refresh**, in-page **Tabs**, persistently visible **Tab Bar**, $\le 10$-dot **Page Control**, actionable **Empty State**, and **Touch Target / Hit Slop** ergonomics with $\ge 40\text{px}$ hit targets, merged dead zones, ~20dp edge gesture buffers, and restrained haptics).
+- **Frontend Engineering, a11y, Security & AX Debugging (`references/09`)**: Covers semantic `<button>` vs `<a>`, preventing `overflow` from breaking shadows or `position: sticky`, CSS stacking context (`z-index`) & Flex `min-w-0` traps, idempotent async submit locking & `AbortController` race handling, Core Web Vitals CLS prevention, WCAG 2.1 AA focus/contrast, XSS/link/secret security baselines, and the AX 3-blade UI debugging protocol.
 
 ---
 
@@ -273,7 +273,7 @@ Following [`SKILL.md`](./skills/jielv/SKILL.md#自动化校验脚本-lint-script
 python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 33-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md).
+> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 36-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md).
 
 **Exit Codes**:
 
@@ -335,15 +335,15 @@ jielv/
     ├── components.manifest.json                  # Machine-readable component contract & avoidWhen rules
     ├── glossary.manifest.json                    # Machine-readable cross-platform UI parts & alias dictionary
     ├── references/                               # Modular deep-dive specifications loaded on demand (ZH)
-    │   ├── 01-design-tokens-and-foundations.md   # Color, dark mode, 0.5px borders, concentric radius, optical & typography
-    │   ├── 02-primitive-components.md            # Button 6 states & hierarchy, Badge mapping, input rules
+    │   ├── 01-design-tokens-and-foundations.md   # Color, dark mode, 0.5px borders, squircle, optical, spring motion & typography
+    │   ├── 02-primitive-components.md            # Button 6 states & hierarchy, Badge/red-dot rules, inputs & mobile touch targets
     │   ├── 03-overlays-dialog-drawer.md          # Modality decoupling, Modal vs Drawer vs Bottom Sheet decision tree
     │   ├── 04-composite-components.md            # DataGrid alignment & scroll isolation, FilterPanel, 5 states
-    │   ├── 05-page-templates-and-archetypes.md   # 6 business page archetypes, query architecture & Web 10-piece anatomy
+    │   ├── 05-page-templates-and-archetypes.md   # 6 business page archetypes, query/dashboard loop & Web 10-piece anatomy
     │   ├── 06-component-priority-and-anti-patterns.md # 7 negative criteria, anti-patterns & i18n/RTL redlines
-    │   ├── 07-design-system-audit-checklist.md   # 33-item visual, interaction, i18n, a11y & engineering checklist
-    │   ├── 08-cross-platform-ui-terminology.md   # Chat/mini-program/feed & mobile UI parts, Web 10-piece glossary
-    │   └── 09-frontend-engineering-essentials.md # Semantic DOM, overflow/sticky, async safety, CLS, WCAG & security
+    │   ├── 07-design-system-audit-checklist.md   # 36-item visual, touch, motion, dashboard, i18n, a11y & engineering checklist
+    │   ├── 08-cross-platform-ui-terminology.md   # Chat/mini-program/feed & mobile UI parts, touch targets & Web 10-piece glossary
+    │   └── 09-frontend-engineering-essentials.md # Semantic DOM, overflow/sticky/stacking/min-w-0, async, CLS, WCAG, security & AX
     ├── templates/                                # React, Vue, Angular, Svelte templates & standalone palette spec
     │   ├── README.md                             # Host app prerequisites & integration notes (ZH)
     │   ├── gradient-palettes/                    # Standalone pure-CSS color spec (20 textured + 10 Japanese UI gradients)
