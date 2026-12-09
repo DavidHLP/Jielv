@@ -25,32 +25,32 @@ interface MetricCardProps {
   title: string;
   value: string;
   trend: number;
+  lowerIsBetter?: boolean;
   timeRange: string;
   icon: React.ReactNode;
 }
 
-const MetricCard: React.FC<MetricCardProps> = ({ title, value, trend, timeRange, icon }) => {
-  const isPositive = trend >= 0;
+const MetricCard: React.FC<MetricCardProps> = ({ title, value, trend, lowerIsBetter = false, timeRange, icon }) => {
+  const isImprovement = lowerIsBetter ? trend < 0 : trend > 0;
+  const trendColor = trend === 0 ? "text-slate-600" : isImprovement ? "text-emerald-700" : "text-rose-700";
   return (
-    <div className="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm hover:shadow-md transition-shadow duration-200">
+    <div className="bg-white p-5 rounded-2xl border border-slate-200/70">
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-slate-500">{title}</span>
         <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600">
           {icon}
         </div>
       </div>
-      <div className="mt-3 flex items-baseline justify-between">
-        <h3 className="text-2xl font-bold tracking-tight text-slate-900">{value}</h3>
-        <span
-          className={`inline-flex items-center text-xs font-semibold ${
-            isPositive ? "text-emerald-600" : "text-rose-600"
-          }`}
-        >
-          {isPositive ? <TrendingUp className="w-3.5 h-3.5 mr-0.5" /> : <TrendingDown className="w-3.5 h-3.5 mr-0.5" />}
-          {isPositive ? `+${trend}%` : `${trend}%`}
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-2">
+        <h3 className="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{value}</h3>
+        <span className={`inline-flex items-center text-xs font-semibold tabular-nums ${trendColor}`}>
+          {trend > 0 && <TrendingUp aria-hidden="true" className="w-3.5 h-3.5 mr-0.5" />}
+          {trend < 0 && <TrendingDown aria-hidden="true" className="w-3.5 h-3.5 mr-0.5" />}
+          {trend > 0 ? "+" : ""}{trend}%
+          <span className="ml-1">{trend === 0 ? "持平" : isImprovement ? "改善" : "恶化"}</span>
         </span>
       </div>
-      <p className="text-[11px] text-slate-400 mt-1">{timeRange}</p>
+      <p className="text-[11px] text-slate-400 mt-1 tabular-nums">{timeRange}</p>
     </div>
   );
 };
@@ -60,7 +60,7 @@ export const DashboardPageTemplate: React.FC = () => {
     <div className="min-h-screen bg-slate-50/60 text-slate-900 p-6">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* 一、问候与今日概览 (Workbench Header) */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200/70 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <h1 className="text-xl font-bold tracking-tight text-slate-900">早安，Jielv</h1>
@@ -75,10 +75,10 @@ export const DashboardPageTemplate: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <button className="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-sm">
+            <button className="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition">
               查看待办列表
             </button>
-            <button className="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition shadow-sm">
+            <button className="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition">
               创建业务工单
             </button>
           </div>
@@ -104,13 +104,15 @@ export const DashboardPageTemplate: React.FC = () => {
             title="待交付履约单"
             value="38 笔"
             trend={-4.5}
-            timeRange="交付准时率 98.2%"
+            lowerIsBetter
+            timeRange="交付准时率 98.2%（待交付越少越好）"
             icon={<Activity className="w-4 h-4" />}
           />
           <MetricCard
             title="平均流转耗时"
             value="4.2 小时"
             trend={-12.0}
+            lowerIsBetter
             timeRange="流程提效明显 (越低越好)"
             icon={<Clock className="w-4 h-4" />}
           />
@@ -119,7 +121,7 @@ export const DashboardPageTemplate: React.FC = () => {
         {/* 三、中间核心看板区：趋势图表 + 快捷入口 */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* 左侧 2 栏：主营收趋势柱状图 (轻量原生 CSS 表现) */}
-          <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+          <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-semibold text-slate-900">近 6 个月业务流转与营收趋势</h2>
@@ -147,7 +149,7 @@ export const DashboardPageTemplate: React.FC = () => {
                       className="relative w-full max-w-[42px] bg-blue-500 rounded-t-lg group-hover:bg-blue-600 transition-colors"
                       style={{ height: `${item.val}%` }}
                     >
-                      <span className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 text-[10px] font-semibold text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 text-[10px] font-semibold text-slate-600 tabular-nums opacity-0 group-hover:opacity-100 transition-opacity">
                         {item.val}w
                       </span>
                     </div>
@@ -159,14 +161,14 @@ export const DashboardPageTemplate: React.FC = () => {
           </div>
 
           {/* 右侧 1 栏：快捷入口与服务状态 */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
             <h2 className="text-sm font-semibold text-slate-900">高频业务直通</h2>
             <div className="grid grid-cols-2 gap-3 pt-1">
               {[
-                { title: "新建客户合同", desc: "电子签章流转", color: "bg-blue-50 text-blue-600" },
-                { title: "开具对公发票", desc: "税务自动开具", color: "bg-emerald-50 text-emerald-600" },
-                { title: "企业准入认证", desc: "资质三要素核验", color: "bg-purple-50 text-purple-600" },
-                { title: "数据对账报表", desc: "财务月结导出", color: "bg-amber-50 text-amber-600" },
+                { title: "新建客户合同", desc: "电子签章流转" },
+                { title: "开具对公发票", desc: "税务自动开具" },
+                { title: "企业准入认证", desc: "资质三要素核验" },
+                { title: "数据对账报表", desc: "财务月结导出" },
               ].map((act, idx) => (
                 <button
                   key={idx}
@@ -193,7 +195,7 @@ export const DashboardPageTemplate: React.FC = () => {
         </div>
 
         {/* 四、底部动态列表 (Recent Activities) */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-900">最新系统审计流水</h2>
             <button className="text-xs font-medium text-blue-600 hover:text-blue-700 flex items-center gap-0.5">
@@ -224,9 +226,9 @@ export const DashboardPageTemplate: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
                   <span className="font-semibold text-slate-800">{row.entity}</span>
-                  <span className="text-slate-500">{row.action}</span>
+                  <span className="text-slate-500 tabular-nums">{row.action}</span>
                 </div>
-                <span className="text-slate-400 whitespace-nowrap">{row.time}</span>
+                <span className="text-slate-400 whitespace-nowrap tabular-nums">{row.time}</span>
               </div>
             ))}
           </div>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, nextTick, ref } from "vue";
 import {
   Search,
   Plus,
@@ -66,7 +66,10 @@ const selectedIds = ref<string[]>([]);
 const isLoading = ref(false);
 const drawerOpen = ref(false);
 const activeItem = ref<CustomerItem | null>(null);
-const deleteConfirmOpen = ref(false);
+const deleteIds = ref<string[]>([]);
+const drawer = ref<HTMLDialogElement | null>(null);
+const deleteDialog = ref<HTMLDialogElement | null>(null);
+const searchInput = ref<HTMLInputElement | null>(null);
 
 const filteredData = computed(() => {
   const query = searchQuery.value.toLowerCase();
@@ -81,8 +84,13 @@ const isAllSelected = computed(
     filteredData.value.every((item) => selectedIds.value.includes(item.id))
 );
 
-function toggleSelectAll() {
+const isSomeSelected = computed(
+  () => !isAllSelected.value && filteredData.value.some((item) => selectedIds.value.includes(item.id))
+);
+
+function toggleSelectAll(event: Event) {
   selectedIds.value = isAllSelected.value ? [] : filteredData.value.map((item) => item.id);
+  (event.currentTarget as HTMLInputElement).checked = isAllSelected.value;
 }
 
 function toggleSelectOne(id: string) {
@@ -98,29 +106,51 @@ function refresh() {
   }, 600);
 }
 
-function openDrawer(item: CustomerItem | null = null) {
+async function openDrawer(event: MouseEvent, item: CustomerItem | null) {
+  (event.currentTarget as HTMLButtonElement).focus();
   activeItem.value = item;
   drawerOpen.value = true;
+  await nextTick();
+  drawer.value?.showModal();
+}
+
+function closeDrawer() {
+  drawer.value?.close();
+  drawerOpen.value = false;
+}
+
+function cancelDrawer() {
+  const fields = drawer.value?.querySelectorAll("input") ?? [];
+  const isDirty = Array.from(fields).some((field) => field.value !== field.defaultValue || field.validity.badInput);
+  if (!isDirty || window.confirm("放弃未保存的修改？")) closeDrawer();
 }
 
 function saveInformation() {
   window.alert("保存成功");
-  drawerOpen.value = false;
+  closeDrawer();
 }
 
 function exportSelected() {
   window.alert(`已批量导出 ${selectedIds.value.length} 条数据`);
 }
 
-function confirmRowDelete(id: string) {
-  selectedIds.value = [id];
-  deleteConfirmOpen.value = true;
+async function openDelete(event: MouseEvent, ids: string[]) {
+  (event.currentTarget as HTMLButtonElement).focus();
+  deleteIds.value = [...ids];
+  await nextTick();
+  deleteDialog.value?.showModal();
 }
 
-function handleBatchDelete() {
-  data.value = data.value.filter((item) => !selectedIds.value.includes(item.id));
-  selectedIds.value = [];
-  deleteConfirmOpen.value = false;
+function closeDelete() {
+  deleteDialog.value?.close();
+  deleteIds.value = [];
+}
+
+function confirmDelete() {
+  data.value = data.value.filter((item) => !deleteIds.value.includes(item.id));
+  selectedIds.value = selectedIds.value.filter((id) => !deleteIds.value.includes(id));
+  closeDelete();
+  searchInput.value?.focus();
 }
 </script>
 
@@ -138,19 +168,19 @@ function handleBatchDelete() {
         <div class="flex items-center gap-3">
           <button
             @click="refresh"
-            class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200/80 rounded-md hover:bg-slate-50 transition shadow-sm"
+            class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200/80 rounded-md hover:bg-slate-50 transition"
           >
             <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': isLoading }" />
             刷新
           </button>
-          <button class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200/80 rounded-md hover:bg-slate-50 transition shadow-sm">
+          <button class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200/80 rounded-md hover:bg-slate-50 transition">
             <Download class="w-4 h-4 text-slate-500" />
             导出
           </button>
           <!-- 唯一的主操作按钮 (Primary Action) -->
           <button
-            @click="openDrawer()"
-            class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            @click="openDrawer($event, null)"
+            class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
           >
             <Plus class="w-4 h-4" />
             新增客户
@@ -159,11 +189,13 @@ function handleBatchDelete() {
       </div>
 
       <!-- 二、筛选栏 (FilterPanel) -->
-      <div class="bg-white p-4 rounded-xl border border-slate-200/70 shadow-sm flex flex-col md:flex-row md:items-center gap-3 justify-between">
+      <div class="bg-white p-4 rounded-xl border border-slate-200/70 flex flex-col md:flex-row md:items-center gap-3 justify-between">
         <div class="relative flex-1 max-w-md">
           <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
+            aria-label="搜索客户编号或企业全称"
+            ref="searchInput"
             placeholder="搜索客户编号或企业全称..."
             :value="searchQuery"
             @input="searchQuery = ($event.target as HTMLInputElement).value"
@@ -186,7 +218,7 @@ function handleBatchDelete() {
       </div>
 
       <!-- 三、数据表格主容器 (DataSection & DataGrid) -->
-      <div class="bg-white rounded-xl border border-slate-200/70 shadow-sm overflow-hidden">
+      <div class="bg-white rounded-xl border border-slate-200/70 overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full min-w-[58rem] text-left border-collapse">
             <thead>
@@ -194,7 +226,9 @@ function handleBatchDelete() {
                 <th class="py-3.5 px-4 w-12 text-center">
                   <input
                     type="checkbox"
+                    aria-label="选择全部筛选结果"
                     :checked="isAllSelected"
+                    :indeterminate.prop="isSomeSelected"
                     @change="toggleSelectAll"
                     class="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                   />
@@ -204,7 +238,7 @@ function handleBatchDelete() {
                 <th class="py-3.5 px-4">状态</th>
                 <th class="py-3.5 px-4">联系人</th>
                 <th class="py-3.5 px-4 text-right">年签约额</th>
-                <th class="py-3.5 px-4">更新时间</th>
+                <th class="py-3.5 px-4 text-right">更新时间</th>
                 <th class="py-3.5 px-4 text-right">操作</th>
               </tr>
             </thead>
@@ -239,6 +273,7 @@ function handleBatchDelete() {
                   <td class="py-3.5 px-4 text-center">
                     <input
                       type="checkbox"
+                      :aria-label="`选择 ${item.name}`"
                       :checked="selectedIds.includes(item.id)"
                       @change="toggleSelectOne(item.id)"
                       class="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
@@ -247,7 +282,7 @@ function handleBatchDelete() {
                   <td class="py-3.5 px-4 font-mono text-xs text-slate-500">{{ item.code }}</td>
                   <td class="py-3.5 px-4 font-medium text-slate-900">
                     <button
-                      @click="openDrawer(item)"
+                      @click="openDrawer($event, item)"
                       class="hover:text-blue-600 text-left transition"
                     >
                       {{ item.name }}
@@ -264,20 +299,20 @@ function handleBatchDelete() {
                   </td>
                   <td class="py-3.5 px-4 text-slate-600">{{ item.contactPerson }}</td>
                   <!-- 金额数值绝对右对齐 -->
-                  <td class="py-3.5 px-4 text-right font-medium text-slate-900">
+                  <td class="py-3.5 px-4 text-right tabular-nums font-medium text-slate-900">
                     ¥{{ item.annualRevenue.toLocaleString() }}
                   </td>
-                  <td class="py-3.5 px-4 text-xs text-slate-500">{{ item.updatedAt }}</td>
+                  <td class="py-3.5 px-4 text-right tabular-nums text-xs text-slate-500">{{ item.updatedAt }}</td>
                   <!-- 操作列采用轻量 ghost 文本按钮 -->
                   <td class="py-3.5 px-4 text-right space-x-2">
                     <button
-                      @click="openDrawer(item)"
+                      @click="openDrawer($event, item)"
                       class="text-xs font-medium text-blue-600 hover:text-blue-800 transition"
                     >
                       查看
                     </button>
                     <button
-                      @click="confirmRowDelete(item.id)"
+                      @click="openDelete($event, [item.id])"
                       class="text-xs font-medium text-rose-600 hover:text-rose-800 transition"
                     >
                       删除
@@ -290,13 +325,13 @@ function handleBatchDelete() {
         </div>
 
         <!-- 表格底部与分页 -->
-        <div class="py-3 px-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 bg-slate-50/30">
+        <div class="py-3 px-4 border-t border-slate-100 flex items-center justify-between text-xs tabular-nums text-slate-500 bg-slate-50/30">
           <span>共 {{ filteredData.length }} 条记录</span>
           <div class="flex items-center gap-1">
             <button disabled class="px-2.5 py-1 rounded border border-slate-200 bg-white text-slate-300">
               上一页
             </button>
-            <span class="px-2 font-medium text-slate-700">1 / 1</span>
+            <span class="px-2 tabular-nums font-medium text-slate-700">1 / 1</span>
             <button disabled class="px-2.5 py-1 rounded border border-slate-200 bg-white text-slate-300">
               下一页
             </button>
@@ -306,9 +341,9 @@ function handleBatchDelete() {
     </div>
 
     <!-- 四、批量操作浮动条 (BulkActionBar) -->
-    <div v-if="selectedIds.length > 0" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-max max-w-[calc(100vw-2rem)] bg-slate-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-2xl flex flex-wrap items-center justify-center gap-x-4 gap-y-2 z-40 border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200 whitespace-nowrap">
+    <div v-if="selectedIds.length > 0" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-max max-w-[calc(100vw-2rem)] bg-slate-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-[0_20px_25px_-5px_rgba(15,23,42,0.10),0_8px_10px_-6px_rgba(15,23,42,0.06)] flex flex-wrap items-center justify-center gap-x-4 gap-y-2 z-40 border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200 whitespace-nowrap">
       <span class="text-xs font-medium text-slate-300">
-        已选中 <strong class="text-white font-semibold">{{ selectedIds.length }}</strong> 项
+        已选中 <strong class="text-white tabular-nums font-semibold">{{ selectedIds.length }}</strong> 项
       </span>
       <div class="h-4 w-px bg-slate-700" />
       <button
@@ -318,129 +353,135 @@ function handleBatchDelete() {
         批量导出
       </button>
       <button
-        @click="deleteConfirmOpen = true"
+        @click="openDelete($event, selectedIds)"
         class="text-xs font-medium text-rose-400 hover:text-rose-300 transition"
       >
         批量删除
       </button>
       <button
+        aria-label="清除选择"
         @click="selectedIds = []"
-        class="p-1 hover:bg-slate-800 rounded-md text-slate-400 hover:text-white transition ml-2"
+        class="inline-grid min-h-[28px] min-w-[28px] place-items-center hover:bg-slate-800 rounded-md text-slate-400 hover:text-white transition ml-2"
       >
         <X class="w-3.5 h-3.5" />
       </button>
     </div>
 
     <!-- 五、侧边抽屉 (Drawer: 详情与轻编辑) -->
-    <div v-if="drawerOpen" class="fixed inset-0 z-50 overflow-hidden">
-      <!-- 遮罩背景 -->
-      <div
-        class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity"
-        @click="drawerOpen = false"
-      />
-      <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div class="w-screen max-w-md bg-white shadow-2xl border-l border-slate-200 flex flex-col">
-          <!-- 抽屉头部 -->
-          <div class="py-4 px-6 border-b border-slate-100 flex items-center justify-between">
-            <div>
-              <h2 class="text-base font-semibold text-slate-900">
-                {{ activeItem ? "客户详情" : "录入新客户" }}
-              </h2>
-              <p class="text-xs text-slate-500 mt-0.5">
-                {{ activeItem ? activeItem.code : "请完善下方企业核心档案" }}
-              </p>
-            </div>
-            <button
-              @click="drawerOpen = false"
-              class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
-            >
-              <X class="w-5 h-5" />
-            </button>
-          </div>
-
-          <!-- 抽屉内容区 -->
-          <div class="flex-1 overflow-y-auto p-6 space-y-4 text-sm">
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">企业全称</label>
-              <input
-                type="text"
-                :value.attr="activeItem?.name || ''"
-                placeholder="如：杭州智联矩阵信息技术有限公司"
-                class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">联系人姓名</label>
-              <input
-                type="text"
-                :value.attr="activeItem?.contactPerson || ''"
-                placeholder="业务负责人"
-                class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">预估签约金额 (元)</label>
-              <input
-                type="number"
-                :value.attr="activeItem?.annualRevenue || ''"
-                placeholder="0.00"
-                class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-          </div>
-
-          <!-- 抽屉底部操作栏 -->
-          <div class="py-3 px-6 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end gap-3">
-            <button
-              @click="drawerOpen = false"
-              class="px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-white transition"
-            >
-              取消
-            </button>
-            <button
-              @click="saveInformation"
-              class="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition"
-            >
-              保存信息
-            </button>
-          </div>
+    <dialog
+      ref="drawer"
+      :aria-label="activeItem ? '客户详情' : '录入新客户'"
+      @cancel.prevent="cancelDrawer"
+      class="fixed inset-y-0 left-auto right-0 m-0 h-[100dvh] max-h-none w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-[0_20px_25px_-5px_rgba(15,23,42,0.10),0_8px_10px_-6px_rgba(15,23,42,0.06)] open:flex backdrop:bg-slate-900/40 backdrop:backdrop-blur-[4px]"
+    >
+      <!-- 抽屉头部 -->
+      <div class="py-4 px-6 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">
+            {{ activeItem ? "客户详情" : "录入新客户" }}
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            {{ activeItem ? activeItem.code : "请完善下方企业核心档案" }}
+          </p>
         </div>
+        <button
+          type="button"
+          aria-label="关闭抽屉"
+          @click="cancelDrawer"
+          class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
+          <X class="w-5 h-5" />
+        </button>
       </div>
-    </div>
+
+      <!-- 抽屉内容区 -->
+      <div v-if="drawerOpen" class="flex-1 overflow-y-auto p-6 space-y-4 text-sm">
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-700 mb-1">企业全称</span>
+          <input
+            type="text"
+            :value.attr="activeItem?.name || ''"
+            placeholder="如：杭州智联矩阵信息技术有限公司"
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </label>
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-700 mb-1">联系人姓名</span>
+          <input
+            type="text"
+            :value.attr="activeItem?.contactPerson || ''"
+            placeholder="业务负责人"
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </label>
+        <label class="block">
+          <span class="block text-xs font-medium text-slate-700 mb-1">预估签约金额 (元)</span>
+          <input
+            type="number"
+            :value.attr="activeItem?.annualRevenue ?? ''"
+            step="any"
+            placeholder="0.00"
+            class="w-full text-right tabular-nums px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </label>
+      </div>
+
+      <!-- 抽屉底部操作栏 -->
+      <div class="py-3 px-6 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end gap-3">
+        <button
+          type="button"
+          @click="cancelDrawer"
+          class="px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
+          取消
+        </button>
+        <button
+          type="button"
+          @click="saveInformation"
+          class="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
+          保存信息
+        </button>
+      </div>
+    </dialog>
 
     <!-- 六、高危删除确认弹窗 (ConfirmDialog) -->
-    <div v-if="deleteConfirmOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" />
-      <div class="relative bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
-        <div class="flex items-start gap-3">
-          <div class="p-2 rounded-full bg-rose-50 text-rose-600">
-            <TriangleExclamationPoint class="w-5 h-5" />
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-slate-900">
-              确认删除选中的 {{ selectedIds.length }} 个客户？
-            </h3>
-            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              该操作将彻底解除与这些企业的系统绑定关系并归档历史流水。此操作不可逆，请谨慎核对。
-            </p>
-          </div>
+    <dialog
+      ref="deleteDialog"
+      :aria-label="`确认删除 ${deleteIds.length} 个客户？`"
+      @cancel.prevent="closeDelete"
+      class="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-sm space-y-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-[0_20px_25px_-5px_rgba(15,23,42,0.10),0_8px_10px_-6px_rgba(15,23,42,0.06)] backdrop:bg-slate-900/50 backdrop:backdrop-blur-[4px]"
+    >
+      <div class="flex items-start gap-3">
+        <div class="p-2 rounded-full bg-rose-50 text-rose-600">
+          <TriangleExclamationPoint class="w-5 h-5" />
         </div>
-
-        <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button
-            @click="deleteConfirmOpen = false"
-            class="px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 transition"
-          >
-            取消
-          </button>
-          <button
-            @click="handleBatchDelete"
-            class="px-4 py-2 text-xs font-medium text-white bg-rose-600 rounded-lg hover:bg-rose-700 transition shadow-sm"
-          >
-            彻底删除
-          </button>
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">
+            确认删除 {{ deleteIds.length }} 个客户？
+          </h2>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+            确认后，这些客户将从本页的示例列表中移除。
+          </p>
         </div>
       </div>
-    </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button
+          type="button"
+          @click="closeDelete"
+          class="px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
+          取消
+        </button>
+        <button
+          type="button"
+          @click="confirmDelete"
+          class="px-4 py-2 text-xs font-medium text-white bg-rose-600 rounded-lg hover:bg-rose-700 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
+          删除 {{ deleteIds.length }} 个客户
+        </button>
+      </div>
+    </dialog>
   </div>
 </template>

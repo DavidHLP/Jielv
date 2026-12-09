@@ -12,11 +12,14 @@ import {
 } from "@lucide/vue";
 
 const metrics = [
-  { title: "本月累计营收", value: "¥ 1,428,900", trend: 14.8, timeRange: "较上月同一周期 (+¥18.2w)", icon: CreditCard },
-  { title: "活跃企业客户", value: "1,248 家", trend: 8.2, timeRange: "近30天内有登录协同", icon: Users },
-  { title: "待交付履约单", value: "38 笔", trend: -4.5, timeRange: "交付准时率 98.2%", icon: Activity },
-  { title: "平均流转耗时", value: "4.2 小时", trend: -12.0, timeRange: "流程提效明显 (越低越好)", icon: Clock },
-];
+  { title: "本月累计营收", value: "¥ 1,428,900", trend: 14.8, lowerIsBetter: false, timeRange: "较上月同一周期 (+¥18.2w)", icon: CreditCard },
+  { title: "活跃企业客户", value: "1,248 家", trend: 8.2, lowerIsBetter: false, timeRange: "近30天内有登录协同", icon: Users },
+  { title: "待交付履约单", value: "38 笔", trend: -4.5, lowerIsBetter: true, timeRange: "交付准时率 98.2%（待交付越少越好）", icon: Activity },
+  { title: "平均流转耗时", value: "4.2 小时", trend: -12.0, lowerIsBetter: true, timeRange: "流程提效明显 (越低越好)", icon: Clock },
+].map((metric) => ({
+  ...metric,
+  isImprovement: metric.lowerIsBetter ? metric.trend < 0 : metric.trend > 0,
+}));
 
 const monthlyRevenue = [
   { month: "5月", val: 65 },
@@ -57,7 +60,7 @@ const recentActivity = [
   <div class="min-h-screen bg-slate-50/60 text-slate-900 p-6">
     <div class="max-w-7xl mx-auto space-y-6">
       <!-- 一、问候与今日概览 (Workbench Header) -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/70 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-1">
           <div class="flex items-center gap-2">
             <h1 class="text-xl font-bold tracking-tight text-slate-900">早安，Jielv</h1>
@@ -72,10 +75,10 @@ const recentActivity = [
         </div>
 
         <div class="flex items-center gap-2.5">
-          <button class="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-sm">
+          <button class="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition">
             查看待办列表
           </button>
-          <button class="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition shadow-sm">
+          <button class="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition">
             创建业务工单
           </button>
         </div>
@@ -86,7 +89,7 @@ const recentActivity = [
         <div
           v-for="metric in metrics"
           :key="metric.title"
-          class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm hover:shadow-md transition-shadow duration-200"
+          class="bg-white p-5 rounded-2xl border border-slate-200/70"
         >
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-500">{{ metric.title }}</span>
@@ -94,25 +97,26 @@ const recentActivity = [
               <component :is="metric.icon" class="w-4 h-4" />
             </div>
           </div>
-          <div class="mt-3 flex items-baseline justify-between">
-            <h3 class="text-2xl font-bold tracking-tight text-slate-900">{{ metric.value }}</h3>
+          <div class="mt-3 flex flex-wrap items-baseline justify-between gap-x-2">
+            <h3 class="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{{ metric.value }}</h3>
             <span
-              class="inline-flex items-center text-xs font-semibold"
-              :class="metric.trend >= 0 ? 'text-emerald-600' : 'text-rose-600'"
+              class="inline-flex items-center text-xs font-semibold tabular-nums"
+              :class="metric.trend === 0 ? 'text-slate-600' : metric.isImprovement ? 'text-emerald-700' : 'text-rose-700'"
             >
-              <TrendingUp v-if="metric.trend >= 0" class="w-3.5 h-3.5 mr-0.5" />
-              <TrendingDown v-else class="w-3.5 h-3.5 mr-0.5" />
-              {{ metric.trend >= 0 ? '+' : '' }}{{ metric.trend }}%
+              <TrendingUp v-if="metric.trend > 0" aria-hidden="true" class="w-3.5 h-3.5 mr-0.5" />
+              <TrendingDown v-else-if="metric.trend < 0" aria-hidden="true" class="w-3.5 h-3.5 mr-0.5" />
+              {{ metric.trend > 0 ? '+' : '' }}{{ metric.trend }}%
+              <span class="ml-1">{{ metric.trend === 0 ? '持平' : metric.isImprovement ? '改善' : '恶化' }}</span>
             </span>
           </div>
-          <p class="text-[11px] text-slate-400 mt-1">{{ metric.timeRange }}</p>
+          <p class="text-[11px] text-slate-400 mt-1 tabular-nums">{{ metric.timeRange }}</p>
         </div>
       </div>
 
       <!-- 三、中间核心看板区：趋势图表 + 快捷入口 -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- 左侧 2 栏：主营收趋势柱状图 (轻量原生 CSS 表现) -->
-        <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+        <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
           <div class="flex items-center justify-between">
             <div>
               <h2 class="text-sm font-semibold text-slate-900">近 6 个月业务流转与营收趋势</h2>
@@ -132,7 +136,7 @@ const recentActivity = [
                   class="relative w-full max-w-[42px] bg-blue-500 rounded-t-lg group-hover:bg-blue-600 transition-colors"
                   :style="{ height: item.val + '%' }"
                 >
-                  <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 text-[10px] font-semibold text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 text-[10px] font-semibold text-slate-600 tabular-nums opacity-0 group-hover:opacity-100 transition-opacity">
                     {{ item.val }}w
                   </span>
                 </div>
@@ -143,7 +147,7 @@ const recentActivity = [
         </div>
 
         <!-- 右侧 1 栏：快捷入口与服务状态 -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
           <h2 class="text-sm font-semibold text-slate-900">高频业务直通</h2>
           <div class="grid grid-cols-2 gap-3 pt-1">
             <button
@@ -171,7 +175,7 @@ const recentActivity = [
       </div>
 
       <!-- 四、底部动态列表 (Recent Activities) -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-semibold text-slate-900">最新系统审计流水</h2>
           <button class="text-xs font-medium text-blue-600 hover:text-blue-700 flex items-center gap-0.5">
@@ -185,9 +189,9 @@ const recentActivity = [
             <div class="flex items-center gap-3">
               <span class="w-1.5 h-1.5 rounded-full bg-blue-500" />
               <span class="font-semibold text-slate-800">{{ row.entity }}</span>
-              <span class="text-slate-500">{{ row.action }}</span>
+              <span class="text-slate-500 tabular-nums">{{ row.action }}</span>
             </div>
-            <span class="text-slate-400 whitespace-nowrap">{{ row.time }}</span>
+            <span class="text-slate-400 whitespace-nowrap tabular-nums">{{ row.time }}</span>
           </div>
         </div>
       </div>
