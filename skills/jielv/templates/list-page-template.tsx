@@ -1,12 +1,9 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useLayoutEffect, useRef } from "react";
 import {
   Search,
   Plus,
   RefreshCw,
   Download,
-  Trash2,
-  MoreHorizontal,
-  ChevronDown,
   X,
   AlertTriangle,
   SlidersHorizontal,
@@ -95,7 +92,20 @@ export const ListPageTemplate: React.FC = () => {
   // 浮层状态
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeItem, setActiveItem] = useState<CustomerItem | null>(null);
-  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [deleteIds, setDeleteIds] = useState<string[]>([]);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const deleteDialog = useRef<HTMLDialogElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+
+  useLayoutEffect(() => {
+    if (drawerOpen && drawer.current && !drawer.current.open) drawer.current.showModal();
+  }, [drawerOpen]);
+
+  useLayoutEffect(() => {
+    if (deleteIds.length && deleteDialog.current && !deleteDialog.current.open) {
+      deleteDialog.current.showModal();
+    }
+  }, [deleteIds]);
 
   // 过滤逻辑
   const filteredData = useMemo(() => {
@@ -109,6 +119,7 @@ export const ListPageTemplate: React.FC = () => {
   // 行选择逻辑
   const isAllSelected =
     filteredData.length > 0 && filteredData.every((item) => selectedIds.includes(item.id));
+  const isSomeSelected = !isAllSelected && filteredData.some((item) => selectedIds.includes(item.id));
   const toggleSelectAll = () => {
     if (isAllSelected) setSelectedIds([]);
     else setSelectedIds(filteredData.map((d) => d.id));
@@ -117,11 +128,38 @@ export const ListPageTemplate: React.FC = () => {
     setSelectedIds((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
   };
 
-  // 批量删除
-  const handleBatchDelete = () => {
-    setData((prev) => prev.filter((item) => !selectedIds.includes(item.id)));
-    setSelectedIds([]);
-    setDeleteConfirmOpen(false);
+  const openDrawer = (trigger: HTMLButtonElement, item: CustomerItem | null) => {
+    trigger.focus();
+    setActiveItem(item);
+    setDrawerOpen(true);
+  };
+
+  const closeDrawer = () => {
+    drawer.current?.close();
+    setDrawerOpen(false);
+  };
+
+  const cancelDrawer = () => {
+    const fields = drawer.current?.querySelectorAll("input") ?? [];
+    const isDirty = Array.from(fields).some((field) => field.value !== field.defaultValue || field.validity.badInput);
+    if (!isDirty || window.confirm("放弃未保存的修改？")) closeDrawer();
+  };
+
+  const openDelete = (trigger: HTMLButtonElement, ids: string[]) => {
+    trigger.focus();
+    setDeleteIds([...ids]);
+  };
+
+  const closeDelete = () => {
+    deleteDialog.current?.close();
+    setDeleteIds([]);
+  };
+
+  const confirmDelete = () => {
+    setData((prev) => prev.filter((item) => !deleteIds.includes(item.id)));
+    setSelectedIds((prev) => prev.filter((id) => !deleteIds.includes(id)));
+    closeDelete();
+    searchInput.current?.focus();
   };
 
   return (
@@ -141,22 +179,19 @@ export const ListPageTemplate: React.FC = () => {
                 setIsLoading(true);
                 setTimeout(() => setIsLoading(false), 600);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200/80 rounded-md hover:bg-slate-50 transition shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200/80 rounded-md hover:bg-slate-50 transition"
             >
               <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
               刷新
             </button>
-            <button className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200/80 rounded-md hover:bg-slate-50 transition shadow-sm">
+            <button className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200/80 rounded-md hover:bg-slate-50 transition">
               <Download className="w-4 h-4 text-slate-500" />
               导出
             </button>
             {/* 唯一的主操作按钮 (Primary Action) */}
             <button
-              onClick={() => {
-                setActiveItem(null);
-                setDrawerOpen(true);
-              }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              onClick={(event) => openDrawer(event.currentTarget, null)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
             >
               <Plus className="w-4 h-4" />
               新增客户
@@ -165,11 +200,13 @@ export const ListPageTemplate: React.FC = () => {
         </div>
 
         {/* 二、筛选栏 (FilterPanel) */}
-        <div className="bg-white p-4 rounded-xl border border-slate-200/70 shadow-sm flex flex-col md:flex-row md:items-center gap-3 justify-between">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/70 flex flex-col md:flex-row md:items-center gap-3 justify-between">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
+              aria-label="搜索客户编号或企业全称"
+              ref={searchInput}
               placeholder="搜索客户编号或企业全称..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -193,7 +230,7 @@ export const ListPageTemplate: React.FC = () => {
         </div>
 
         {/* 三、数据表格主容器 (DataSection & DataGrid) */}
-        <div className="bg-white rounded-xl border border-slate-200/70 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-xl border border-slate-200/70 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[58rem] text-left border-collapse">
               <thead>
@@ -201,7 +238,11 @@ export const ListPageTemplate: React.FC = () => {
                   <th className="py-3.5 px-4 w-12 text-center">
                     <input
                       type="checkbox"
+                      aria-label="选择全部筛选结果"
                       checked={isAllSelected}
+                      ref={(input) => {
+                        if (input) input.indeterminate = isSomeSelected;
+                      }}
                       onChange={toggleSelectAll}
                       className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                     />
@@ -211,7 +252,7 @@ export const ListPageTemplate: React.FC = () => {
                   <th className="py-3.5 px-4">状态</th>
                   <th className="py-3.5 px-4">联系人</th>
                   <th className="py-3.5 px-4 text-right">年签约额</th>
-                  <th className="py-3.5 px-4">更新时间</th>
+                  <th className="py-3.5 px-4 text-right">更新时间</th>
                   <th className="py-3.5 px-4 text-right">操作</th>
                 </tr>
               </thead>
@@ -249,6 +290,7 @@ export const ListPageTemplate: React.FC = () => {
                         <td className="py-3.5 px-4 text-center">
                           <input
                             type="checkbox"
+                            aria-label={`选择 ${item.name}`}
                             checked={isSelected}
                             onChange={() => toggleSelectOne(item.id)}
                             className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
@@ -257,10 +299,7 @@ export const ListPageTemplate: React.FC = () => {
                         <td className="py-3.5 px-4 font-mono text-xs text-slate-500">{item.code}</td>
                         <td className="py-3.5 px-4 font-medium text-slate-900">
                           <button
-                            onClick={() => {
-                              setActiveItem(item);
-                              setDrawerOpen(true);
-                            }}
+                            onClick={(event) => openDrawer(event.currentTarget, item)}
                             className="hover:text-blue-600 text-left transition"
                           >
                             {item.name}
@@ -271,26 +310,20 @@ export const ListPageTemplate: React.FC = () => {
                         </td>
                         <td className="py-3.5 px-4 text-slate-600">{item.contactPerson}</td>
                         {/* 金额数值绝对右对齐 */}
-                        <td className="py-3.5 px-4 text-right font-medium text-slate-900">
+                        <td className="py-3.5 px-4 text-right tabular-nums font-medium text-slate-900">
                           ¥{item.annualRevenue.toLocaleString()}
                         </td>
-                        <td className="py-3.5 px-4 text-xs text-slate-500">{item.updatedAt}</td>
+                        <td className="py-3.5 px-4 text-right tabular-nums text-xs text-slate-500">{item.updatedAt}</td>
                         {/* 操作列采用轻量 ghost 文本按钮 */}
                         <td className="py-3.5 px-4 text-right space-x-2">
                           <button
-                            onClick={() => {
-                              setActiveItem(item);
-                              setDrawerOpen(true);
-                            }}
+                            onClick={(event) => openDrawer(event.currentTarget, item)}
                             className="text-xs font-medium text-blue-600 hover:text-blue-800 transition"
                           >
                             查看
                           </button>
                           <button
-                            onClick={() => {
-                              setSelectedIds([item.id]);
-                              setDeleteConfirmOpen(true);
-                            }}
+                            onClick={(event) => openDelete(event.currentTarget, [item.id])}
                             className="text-xs font-medium text-rose-600 hover:text-rose-800 transition"
                           >
                             删除
@@ -305,13 +338,13 @@ export const ListPageTemplate: React.FC = () => {
           </div>
 
           {/* 表格底部与分页 */}
-          <div className="py-3 px-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 bg-slate-50/30">
+          <div className="py-3 px-4 border-t border-slate-100 flex items-center justify-between text-xs tabular-nums text-slate-500 bg-slate-50/30">
             <span>共 {filteredData.length} 条记录</span>
             <div className="flex items-center gap-1">
               <button disabled className="px-2.5 py-1 rounded border border-slate-200 bg-white text-slate-300">
                 上一页
               </button>
-              <span className="px-2 font-medium text-slate-700">1 / 1</span>
+              <span className="px-2 tabular-nums font-medium text-slate-700">1 / 1</span>
               <button disabled className="px-2.5 py-1 rounded border border-slate-200 bg-white text-slate-300">
                 下一页
               </button>
@@ -324,7 +357,7 @@ export const ListPageTemplate: React.FC = () => {
       {selectedIds.length > 0 && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-max max-w-[calc(100vw-2rem)] bg-slate-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-2xl flex flex-wrap items-center justify-center gap-x-4 gap-y-2 z-40 border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200 whitespace-nowrap">
           <span className="text-xs font-medium text-slate-300">
-            已选中 <strong className="text-white font-semibold">{selectedIds.length}</strong> 项
+            已选中 <strong className="text-white tabular-nums font-semibold">{selectedIds.length}</strong> 项
           </span>
           <div className="h-4 w-px bg-slate-700" />
           <button
@@ -334,12 +367,13 @@ export const ListPageTemplate: React.FC = () => {
             批量导出
           </button>
           <button
-            onClick={() => setDeleteConfirmOpen(true)}
+            onClick={(event) => openDelete(event.currentTarget, selectedIds)}
             className="text-xs font-medium text-rose-400 hover:text-rose-300 transition"
           >
             批量删除
           </button>
           <button
+            aria-label="清除选择"
             onClick={() => setSelectedIds([])}
             className="p-1 hover:bg-slate-800 rounded-md text-slate-400 hover:text-white transition ml-2"
           >
@@ -349,123 +383,132 @@ export const ListPageTemplate: React.FC = () => {
       )}
 
       {/* 五、侧边抽屉 (Drawer: 详情与轻编辑) */}
-      {drawerOpen && (
-        <div className="fixed inset-0 z-50 overflow-hidden">
-          {/* 遮罩背景 */}
-          <div
-            className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity"
-            onClick={() => setDrawerOpen(false)}
-          />
-          <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-            <div className="w-screen max-w-md bg-white shadow-2xl border-l border-slate-200 flex flex-col">
-              {/* 抽屉头部 */}
-              <div className="py-4 px-6 border-b border-slate-100 flex items-center justify-between">
-                <div>
-                  <h2 className="text-base font-semibold text-slate-900">
-                    {activeItem ? "客户详情" : "录入新客户"}
-                  </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    {activeItem ? activeItem.code : "请完善下方企业核心档案"}
-                  </p>
-                </div>
-                <button
-                  onClick={() => setDrawerOpen(false)}
-                  className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* 抽屉内容区 */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-4 text-sm">
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">企业全称</label>
-                  <input
-                    type="text"
-                    defaultValue={activeItem?.name || ""}
-                    placeholder="如：杭州智联矩阵信息技术有限公司"
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">联系人姓名</label>
-                  <input
-                    type="text"
-                    defaultValue={activeItem?.contactPerson || ""}
-                    placeholder="业务负责人"
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">预估签约金额 (元)</label>
-                  <input
-                    type="number"
-                    defaultValue={activeItem?.annualRevenue || ""}
-                    placeholder="0.00"
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-              </div>
-
-              {/* 抽屉底部操作栏 */}
-              <div className="py-3 px-6 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end gap-3">
-                <button
-                  onClick={() => setDrawerOpen(false)}
-                  className="px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-white transition"
-                >
-                  取消
-                </button>
-                <button
-                  onClick={() => {
-                    alert("保存成功");
-                    setDrawerOpen(false);
-                  }}
-                  className="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition"
-                >
-                  保存信息
-                </button>
-              </div>
-            </div>
+      <dialog
+        ref={drawer}
+        aria-label={activeItem ? "客户详情" : "录入新客户"}
+        onCancel={(event) => {
+          event.preventDefault();
+          cancelDrawer();
+        }}
+        className="fixed inset-y-0 left-auto right-0 m-0 h-[100dvh] max-h-none w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-2xl open:flex backdrop:bg-slate-900/40 backdrop:backdrop-blur-[4px]"
+      >
+        {/* 抽屉头部 */}
+        <div className="py-4 px-6 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h2 className="text-base font-semibold text-slate-900">
+              {activeItem ? "客户详情" : "录入新客户"}
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              {activeItem ? activeItem.code : "请完善下方企业核心档案"}
+            </p>
           </div>
+          <button
+            type="button"
+            aria-label="关闭抽屉"
+            onClick={cancelDrawer}
+            className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
-      )}
+
+        {/* 抽屉内容区 */}
+        {drawerOpen && (
+          <div className="flex-1 overflow-y-auto p-6 space-y-4 text-sm">
+            <label className="block">
+              <span className="block text-xs font-medium text-slate-700 mb-1">企业全称</span>
+              <input
+                type="text"
+                defaultValue={activeItem?.name || ""}
+                placeholder="如：杭州智联矩阵信息技术有限公司"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-medium text-slate-700 mb-1">联系人姓名</span>
+              <input
+                type="text"
+                defaultValue={activeItem?.contactPerson || ""}
+                placeholder="业务负责人"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-medium text-slate-700 mb-1">预估签约金额 (元)</span>
+              <input
+                type="number"
+                defaultValue={activeItem?.annualRevenue ?? ""}
+                step="any"
+                placeholder="0.00"
+                className="w-full text-right tabular-nums px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </label>
+          </div>
+        )}
+
+        {/* 抽屉底部操作栏 */}
+        <div className="py-3 px-6 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            onClick={cancelDrawer}
+            className="px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            取消
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              alert("保存成功");
+              closeDrawer();
+            }}
+            className="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            保存信息
+          </button>
+        </div>
+      </dialog>
 
       {/* 六、高危删除确认弹窗 (ConfirmDialog) */}
-      {deleteConfirmOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" />
-          <div className="relative bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
-            <div className="flex items-start gap-3">
-              <div className="p-2 rounded-full bg-rose-50 text-rose-600">
-                <AlertTriangle className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-base font-semibold text-slate-900">
-                  确认删除选中的 {selectedIds.length} 个客户？
-                </h3>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                  该操作将彻底解除与这些企业的系统绑定关系并归档历史流水。此操作不可逆，请谨慎核对。
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-end gap-2.5 pt-2">
-              <button
-                onClick={() => setDeleteConfirmOpen(false)}
-                className="px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 transition"
-              >
-                取消
-              </button>
-              <button
-                onClick={handleBatchDelete}
-                className="px-4 py-2 text-xs font-medium text-white bg-rose-600 rounded-lg hover:bg-rose-700 transition shadow-sm"
-              >
-                彻底删除
-              </button>
-            </div>
+      <dialog
+        ref={deleteDialog}
+        aria-label={`确认删除 ${deleteIds.length} 个客户？`}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeDelete();
+        }}
+        className="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-sm space-y-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-[4px]"
+      >
+        <div className="flex items-start gap-3">
+          <div className="p-2 rounded-full bg-rose-50 text-rose-600">
+            <AlertTriangle className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="text-base font-semibold text-slate-900">
+              确认删除 {deleteIds.length} 个客户？
+            </h2>
+            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+              该操作将彻底解除与这些企业的系统绑定关系并归档历史流水。此操作不可逆，请谨慎核对。
+            </p>
           </div>
         </div>
-      )}
+
+        <div className="flex items-center justify-end gap-2.5 pt-2">
+          <button
+            type="button"
+            onClick={closeDelete}
+            className="px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            取消
+          </button>
+          <button
+            type="button"
+            onClick={confirmDelete}
+            className="px-4 py-2 text-xs font-medium text-white bg-rose-600 rounded-lg hover:bg-rose-700 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            彻底删除
+          </button>
+        </div>
+      </dialog>
     </div>
   );
 };
