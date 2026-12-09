@@ -16,13 +16,10 @@ const metrics = [
   { title: "活跃企业客户", value: "1,248 家", trend: 8.2, lowerIsBetter: false, timeRange: "近30天内有登录协同", icon: Users },
   { title: "待交付履约单", value: "38 笔", trend: -4.5, lowerIsBetter: true, timeRange: "交付准时率 98.2%（待交付越少越好）", icon: Activity },
   { title: "平均流转耗时", value: "4.2 小时", trend: -12.0, lowerIsBetter: true, timeRange: "流程提效明显 (越低越好)", icon: Clock },
-];
-
-function trendColor({ trend, lowerIsBetter }: (typeof metrics)[number]) {
-  if (trend === 0) return "text-slate-500";
-  const isImprovement = lowerIsBetter ? trend < 0 : trend > 0;
-  return isImprovement ? "text-emerald-600" : "text-rose-600";
-}
+].map((metric) => ({
+  ...metric,
+  isImprovement: metric.lowerIsBetter ? metric.trend < 0 : metric.trend > 0,
+}));
 
 const monthlyRevenue = [
   { month: "5月", val: 65 },
@@ -100,15 +97,16 @@ const recentActivity = [
               <component :is="metric.icon" class="w-4 h-4" />
             </div>
           </div>
-          <div class="mt-3 flex items-baseline justify-between">
+          <div class="mt-3 flex flex-wrap items-baseline justify-between gap-x-2">
             <h3 class="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{{ metric.value }}</h3>
             <span
               class="inline-flex items-center text-xs font-semibold tabular-nums"
-              :class="trendColor(metric)"
+              :class="metric.trend === 0 ? 'text-slate-600' : metric.isImprovement ? 'text-emerald-700' : 'text-rose-700'"
             >
               <TrendingUp v-if="metric.trend > 0" aria-hidden="true" class="w-3.5 h-3.5 mr-0.5" />
               <TrendingDown v-else-if="metric.trend < 0" aria-hidden="true" class="w-3.5 h-3.5 mr-0.5" />
               {{ metric.trend > 0 ? '+' : '' }}{{ metric.trend }}%
+              <span class="ml-1">{{ metric.trend === 0 ? '持平' : metric.isImprovement ? '改善' : '恶化' }}</span>
             </span>
           </div>
           <p class="text-[11px] text-slate-400 mt-1 tabular-nums">{{ metric.timeRange }}</p>

@@ -32,7 +32,7 @@ interface MetricCardProps {
 
 const MetricCard: React.FC<MetricCardProps> = ({ title, value, trend, lowerIsBetter = false, timeRange, icon }) => {
   const isImprovement = lowerIsBetter ? trend < 0 : trend > 0;
-  const trendColor = trend === 0 ? "text-slate-500" : isImprovement ? "text-emerald-600" : "text-rose-600";
+  const trendColor = trend === 0 ? "text-slate-600" : isImprovement ? "text-emerald-700" : "text-rose-700";
   return (
     <div className="bg-white p-5 rounded-2xl border border-slate-200/70">
       <div className="flex items-center justify-between">
@@ -41,12 +41,13 @@ const MetricCard: React.FC<MetricCardProps> = ({ title, value, trend, lowerIsBet
           {icon}
         </div>
       </div>
-      <div className="mt-3 flex items-baseline justify-between">
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-2">
         <h3 className="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{value}</h3>
         <span className={`inline-flex items-center text-xs font-semibold tabular-nums ${trendColor}`}>
           {trend > 0 && <TrendingUp aria-hidden="true" className="w-3.5 h-3.5 mr-0.5" />}
           {trend < 0 && <TrendingDown aria-hidden="true" className="w-3.5 h-3.5 mr-0.5" />}
           {trend > 0 ? "+" : ""}{trend}%
+          <span className="ml-1">{trend === 0 ? "持平" : isImprovement ? "改善" : "恶化"}</span>
         </span>
       </div>
       <p className="text-[11px] text-slate-400 mt-1 tabular-nums">{timeRange}</p>

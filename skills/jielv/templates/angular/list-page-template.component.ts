@@ -270,7 +270,7 @@ const INITIAL_DATA: CustomerItem[] = [
 
       <!-- 四、批量操作浮动条 (BulkActionBar) -->
       @if (selectedIds().length > 0) {
-        <div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-max max-w-[calc(100vw-2rem)] bg-slate-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-2xl flex flex-wrap items-center justify-center gap-x-4 gap-y-2 z-40 border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200 whitespace-nowrap">
+        <div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-max max-w-[calc(100vw-2rem)] bg-slate-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-[0_20px_25px_-5px_rgba(15,23,42,0.10),0_8px_10px_-6px_rgba(15,23,42,0.06)] flex flex-wrap items-center justify-center gap-x-4 gap-y-2 z-40 border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200 whitespace-nowrap">
           <span class="text-xs font-medium text-slate-300">
             已选中 <strong class="text-white tabular-nums font-semibold">{{ selectedIds().length }}</strong> 项
           </span>
@@ -290,7 +290,7 @@ const INITIAL_DATA: CustomerItem[] = [
           <button
             aria-label="清除选择"
             (click)="selectedIds.set([])"
-            class="p-1 hover:bg-slate-800 rounded-md text-slate-400 hover:text-white transition ml-2"
+            class="inline-grid min-h-[28px] min-w-[28px] place-items-center hover:bg-slate-800 rounded-md text-slate-400 hover:text-white transition ml-2"
           >
             <svg lucideX class="w-3.5 h-3.5"></svg>
           </button>
@@ -302,7 +302,7 @@ const INITIAL_DATA: CustomerItem[] = [
         #drawer
         [attr.aria-label]="activeItem() ? '客户详情' : '录入新客户'"
         (cancel)="$event.preventDefault(); cancelDrawer(drawer)"
-        class="fixed inset-y-0 left-auto right-0 m-0 h-[100dvh] max-h-none w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-2xl open:flex backdrop:bg-slate-900/40 backdrop:backdrop-blur-[4px]"
+        class="fixed inset-y-0 left-auto right-0 m-0 h-[100dvh] max-h-none w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-[0_20px_25px_-5px_rgba(15,23,42,0.10),0_8px_10px_-6px_rgba(15,23,42,0.06)] open:flex backdrop:bg-slate-900/40 backdrop:backdrop-blur-[4px]"
       >
         <!-- 抽屉头部 -->
         <div class="py-4 px-6 border-b border-slate-100 flex items-center justify-between">
@@ -382,7 +382,7 @@ const INITIAL_DATA: CustomerItem[] = [
         #deleteDialog
         [attr.aria-label]="'确认删除 ' + deleteIds().length + ' 个客户？'"
         (cancel)="$event.preventDefault(); closeDelete(deleteDialog)"
-        class="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-sm space-y-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-[4px]"
+        class="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-sm space-y-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-[0_20px_25px_-5px_rgba(15,23,42,0.10),0_8px_10px_-6px_rgba(15,23,42,0.06)] backdrop:bg-slate-900/50 backdrop:backdrop-blur-[4px]"
       >
         <div class="flex items-start gap-3">
           <div class="p-2 rounded-full bg-rose-50 text-rose-600">
@@ -393,7 +393,7 @@ const INITIAL_DATA: CustomerItem[] = [
               确认删除 {{ deleteIds().length }} 个客户？
             </h2>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              该操作将彻底解除与这些企业的系统绑定关系并归档历史流水。此操作不可逆，请谨慎核对。
+              确认后，这些客户将从本页的示例列表中移除。
             </p>
           </div>
         </div>
@@ -411,7 +411,7 @@ const INITIAL_DATA: CustomerItem[] = [
             (click)="confirmDelete(deleteDialog, searchInput)"
             class="px-4 py-2 text-xs font-medium text-white bg-rose-600 rounded-lg hover:bg-rose-700 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
-            彻底删除
+            删除 {{ deleteIds().length }} 个客户
           </button>
         </div>
       </dialog>

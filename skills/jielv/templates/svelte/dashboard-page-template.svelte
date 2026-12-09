@@ -94,7 +94,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {#each metrics as { title, value, trend, lowerIsBetter, timeRange, icon: Icon } (title)}
         {@const isImprovement = lowerIsBetter ? trend < 0 : trend > 0}
-        {@const trendColor = trend === 0 ? "text-slate-500" : isImprovement ? "text-emerald-600" : "text-rose-600"}
+        {@const trendColor = trend === 0 ? "text-slate-600" : isImprovement ? "text-emerald-700" : "text-rose-700"}
         <div class="bg-white p-5 rounded-2xl border border-slate-200/70">
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-500">{title}</span>
@@ -102,7 +102,7 @@
               <Icon class="w-4 h-4" />
             </div>
           </div>
-          <div class="mt-3 flex items-baseline justify-between">
+          <div class="mt-3 flex flex-wrap items-baseline justify-between gap-x-2">
             <h3 class="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{value}</h3>
             <span class={`inline-flex items-center text-xs font-semibold tabular-nums ${trendColor}`}>
               {#if trend > 0}
@@ -111,6 +111,7 @@
                 <TrendingDown aria-hidden="true" class="w-3.5 h-3.5 mr-0.5" />
               {/if}
               {trend > 0 ? "+" : ""}{trend}%
+              <span class="ml-1">{trend === 0 ? "持平" : isImprovement ? "改善" : "恶化"}</span>
             </span>
           </div>
           <p class="text-[11px] text-slate-400 mt-1 tabular-nums">{timeRange}</p>

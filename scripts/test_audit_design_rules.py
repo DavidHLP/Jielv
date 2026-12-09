@@ -54,6 +54,17 @@ class AuditCommandTests(unittest.TestCase):
             [("9", "DS-003"), ("11", "DS-003")],
         )
 
+    def test_mask_closable_follows_nested_jsx_attribute(self):
+        self.assert_diagnostics(
+            '<Dialog style={{ color: palette({ shade: 1 }) }} maskClosable />\n'
+            '<Modal style={{ color: palette({ shade: 1 }) }} maskClosable={true} />\n'
+            '<Dialog style={{ color: palette({ shade: 1 }) }} maskClosable={false} />\n'
+            '<Dialog style={{ text: format({ name: " maskClosable " }) }} />\n'
+            '<Dialog style={{ text: format({ maskClosable: true }) }} />\n'
+            '<DialogTitle style={{ color: palette({ shade: 1 }) }} maskClosable />\n',
+            [("1", "DS-003"), ("2", "DS-003")],
+        )
+
     def test_numeric_table_columns_use_header_positions_and_cell_styles(self):
         self.assert_diagnostics(
             '<table><thead>\n'
@@ -76,6 +87,22 @@ class AuditCommandTests(unittest.TestCase):
             [("6", "DS-005"), ("10", "DS-005"), ("15", "DS-005")],
         )
 
+    def test_numeric_table_checks_standalone_rows_and_inherited_styles(self):
+        self.assert_diagnostics(
+            '<tr><th scope="row">金额</th><td>100</td></tr>\n'
+            '<tr className="text-right tabular-nums"><th scope="row">金额</th><td>100</td></tr>\n'
+            '<table className="tabular-nums"><thead><tr><th>金额</th></tr></thead>\n'
+            '  <tbody style={{ textAlign: "end" }}><tr><td>100</td></tr></tbody>\n'
+            '  <tbody><tr className="text-right"><td>200</td></tr></tbody>\n'
+            '  <tbody><tr><td>300</td></tr></tbody>\n'
+            '  <tbody className="text-right"><tr><td className="text-left">400</td></tr></tbody>\n'
+            '  <tfoot><tr><th>合计</th></tr></tfoot>\n'
+            '</table>\n'
+            '<table><thead><tr><th colSpan="2">金额</th></tr></thead>\n'
+            '  <tbody><tr><td>合计</td></tr></tbody></table>\n',
+            [("1", "DS-005"), ("6", "DS-005"), ("7", "DS-005")],
+        )
+
     def test_tight_line_height_does_not_match_larger_values(self):
         self.assert_diagnostics(
             '<p className="leading-[1]">Tight</p>\n'
@@ -84,6 +111,16 @@ class AuditCommandTests(unittest.TestCase):
             '<p className="leading-[1.25]" style="line-height: 1.5">Normal</p>\n'
             '<p style="line-height: 1.25em">Normal</p>\n',
             [("1", "DS-007"), ("2", "DS-007"), ("3", "DS-007")],
+        )
+
+    def test_tight_css_line_height_accepts_equivalent_values_and_units(self):
+        self.assert_diagnostics(
+            '<p style="line-height: 1%">Tight</p>\n'
+            '<p style="line-height: 1pt">Tight</p>\n'
+            '<p style="line-height: 1.0">Tight</p>\n'
+            '<p style="line-height: 1.00rem">Tight</p>\n'
+            '<p style="line-height: 1.25">Normal</p>\n',
+            [("1", "DS-007"), ("2", "DS-007"), ("3", "DS-007"), ("4", "DS-007")],
         )
 
     def test_black_shadow_alpha_uses_the_documented_limit(self):
@@ -101,6 +138,19 @@ class AuditCommandTests(unittest.TestCase):
         for source, violation in cases:
             with self.subTest(source=source):
                 self.assert_diagnostics(source, [("1", "DS-010")] if violation else [])
+
+    def test_black_shadow_defaults_to_fully_opaque_without_alpha(self):
+        self.assert_diagnostics(
+            '<div style="box-shadow: 0 4px 8px rgb(0 0 0)" />\n'
+            '<div style={{ boxShadow: "0 4px 8px rgb(0, 0, 0)" }} />\n'
+            '<div className="shadow-[0_4px_8px_rgb(0_0_0)]" />\n'
+            '<div style="box-shadow: 0 4px 8px\n'
+            '  rgb(0, 0, 0); color: rgb(0, 0, 0)" />\n'
+            '<div style="box-shadow: 0 4px 8px\n'
+            '  rgb(0 0 0 / 20%); color: rgb(0 0 0)" />\n'
+            '<div style={{ boxShadow: "0 4px 8px rgb(0, 0, 8)" }} />\n',
+            [("1", "DS-010"), ("2", "DS-010"), ("3", "DS-010"), ("4", "DS-010")],
+        )
 
     def test_angular_audit_is_limited_to_literal_component_templates(self):
         self.assert_diagnostics(

@@ -1,5 +1,4 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "jielv",
   "version": "1.0.0",
   "description": "跨端通用前端界面零件与专业术语机器可读词典，供 AI Agent 与其他 Skill 快速完成口语映射、选型判定与避坑核查",

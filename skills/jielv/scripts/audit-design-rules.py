@@ -19,22 +19,32 @@ from decimal import Decimal
 from itertools import accumulate
 from pathlib import Path
 
-QUOTED = r"""(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)"""
+BACKTICK_LITERAL = r"`(?:[^`\\]|\\.)*`"
+QUOTED = rf"""(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|{BACKTICK_LITERAL})"""
 EXPRESSION_ITEM = rf"""(?:{QUOTED}|[^{{}}'"`])"""
-# shortcut: bounded brace nesting for literal attributes, upgrade to a parser for arbitrary expressions.
-EXPRESSION = rf"\{{(?:{EXPRESSION_ITEM}|\{{{EXPRESSION_ITEM}*\}})*\}}"
+# shortcut: three brace levels for literal attributes, upgrade to a parser for arbitrary expressions.
+EXPRESSION = rf"\{{{EXPRESSION_ITEM}*\}}"
+for _ in range(2):
+    EXPRESSION = rf"\{{(?:{EXPRESSION_ITEM}|{EXPRESSION})*\}}"
 TAG_ATTRIBUTES = rf"""(?:{QUOTED}|{EXPRESSION}|[^<>{{}}'"`])*"""
 ATTRIBUTE = re.compile(
-    rf"""(?<!\S)(?P<name>[^\s=/'"`<>{{}}]+)(?:\s*=\s*(?P<value>{QUOTED}|{EXPRESSION}|[^\s'"`=<>/{{}}]+))?"""
+    rf"""(?<!\S)(?P<name>[^\s=/'"`<>{{}}]+)"""
+    rf"""(?:\s*=\s*(?P<value>{QUOTED}|{EXPRESSION}|[^\s'"`=<>/{{}}]+))?"""
     rf"""|{QUOTED}|{EXPRESSION}"""
 )
 DIALOG_TAG = re.compile(rf"<(?:Dialog|Modal|ConfirmDialog)(?=[\s/>])({TAG_ATTRIBUTES})>")
-TABLE = re.compile(
-    rf"<table(?=[\s>]){TAG_ATTRIBUTES}>((?:(?!</?table[\s>])[\s\S])*)</table\s*>",
-    re.IGNORECASE,
+TABLE = (
+    rf"<table(?=[\s>])(?P<table_attrs>{TAG_ATTRIBUTES})>"
+    r"(?P<table_body>(?:(?!</?table[\s>])[\s\S])*)</table\s*>"
 )
-ROW = re.compile(
-    rf"<tr(?=[\s>]){TAG_ATTRIBUTES}>((?:(?!</?tr[\s>])[\s\S])*)</tr\s*>",
+ROW = (
+    rf"<tr(?=[\s>])(?P<row_attrs>{TAG_ATTRIBUTES})>"
+    r"(?P<row_body>(?:(?!</?tr[\s>])[\s\S])*)</tr\s*>"
+)
+TABLE_OR_ROW = re.compile(rf"{TABLE}|{ROW}", re.IGNORECASE)
+TABLE_ROW_OR_SECTION = re.compile(
+    rf"{ROW}|<(?P<section_end>/)?(?P<section>thead|tbody|tfoot)"
+    rf"(?=[\s>])(?P<section_attrs>{TAG_ATTRIBUTES})>",
     re.IGNORECASE,
 )
 CELL = re.compile(
@@ -47,21 +57,25 @@ NUMERIC_HEADER = re.compile(
     r"|^(?:(?:total )?amount|total|price|revenue|quantity|count|percentage|rate|date|time(?:stamp)?)$",
     re.IGNORECASE,
 )
-RIGHT_CLASS = re.compile(r"(?<![\w:-])text-(?:right|end)(?![\w-])")
-TABULAR_CLASS = re.compile(r"(?<![\w:-])(?:tabular-nums|font-mono)(?![\w-])")
-RIGHT_STYLE = re.compile(r"""\btext(?:-align|Align)\s*:\s*['"]?(?:right|end)\b""")
-TABULAR_STYLE = re.compile(r"""\bfont(?:-variant-numeric|VariantNumeric)\s*:\s*['"]?tabular-nums\b""")
+ALIGNMENT = r"(right|end|left|start|center|justify)"
+ALIGN_CLASS = re.compile(rf"(?<![\w:-])text-{ALIGNMENT}(?![\w-])")
+ALIGN_STYLE = re.compile(rf"""\btext(?:-align|Align)\s*:\s*['"]?{ALIGNMENT}\b""")
+TABULAR_CLASS = re.compile(r"(?<![\w:-])(tabular-nums|font-mono|normal-nums|proportional-nums)(?![\w-])")
+TABULAR_STYLE = re.compile(
+    r"""\bfont(?:-variant-numeric|VariantNumeric)\s*:\s*['"]?(tabular-nums|proportional-nums|normal)\b"""
+)
+CELL_SPAN_ATTRS = {"colspan", "rowspan", "[attr.colspan]", "[attr.rowspan]", ":colspan", ":rowspan"}
 SHADOW_VALUE = re.compile(
-    rf"""(?<![\w-])(?:box-shadow\s*:\s*(?P<css>[^;"'`{{}}\n]+)"""
-    rf"""|boxShadow\s*:\s*(?P<react>{QUOTED})|shadow-\[(?P<tailwind>[^\]\n]+)\])""",
+    rf"""(?<![\w-])(?:box-shadow\s*:\s*(?P<css>[^;"'`{{}}<>]+)"""
+    rf"|boxShadow\s*:\s*(?P<react>{QUOTED})"
+    r"|shadow-\[(?P<tailwind>[^\]\n]+)\])",
     re.IGNORECASE,
 )
 BLACK_ALPHA = re.compile(
-    r"\brgba?\(\s*(?:0\s*,\s*0\s*,\s*0\s*,|0\s+0\s+0\s*/)\s*"
-    r"(\d+(?:\.\d+)?|\.\d+)(%?)\s*\)",
+    r"\brgba?\(\s*(?:0\s*,\s*0\s*,\s*0(?=\s*[,)])|0\s+0\s+0(?=\s*[/)]))"
+    r"(?:\s*[,/]\s*(\d+(?:\.\d+)?|\.\d+)(%?))?\s*\)",
     re.IGNORECASE,
 )
-BACKTICK_LITERAL = r"`(?:[^`\\]|\\.)*`"
 ANGULAR_TOKEN = re.compile(
     rf"""//[^\n]*|/\*[\s\S]*?\*/"""
     rf"""|(?P<angular_import>\bimport\s*\{{(?:[^}},]*,)*\s*Component\s*(?:,[^}}]*)?\}}\s*from\s*['"]@angular/core['"])"""
@@ -114,47 +128,79 @@ def numeric_header(cell):
     return cell[1].lower() == "th" and NUMERIC_HEADER.search(re.sub(r"<[^>]*>", "", cell[3]).strip())
 
 
-def numeric_cell_has_styles(cell):
+def numeric_styles(attributes, inherited=(False, False)):
     attrs = {
         attr["name"].lower(): attr["value"].strip("\"'")
-        for attr in ATTRIBUTE.finditer(cell[2])
+        for attr in ATTRIBUTE.finditer(attributes)
         if attr["name"] and attr["value"]
     }
     classes = attrs.get("class", attrs.get("classname", ""))
     style = attrs.get("style", "")
-    right = attrs.get("align") in ("right", "end") or RIGHT_CLASS.search(classes) or RIGHT_STYLE.search(style)
-    tabular = TABULAR_CLASS.search(classes) or TABULAR_STYLE.search(style)
-    return right and tabular
+    alignment = ALIGN_STYLE.search(style) or ALIGN_CLASS.search(classes)
+    numerals = TABULAR_STYLE.search(style) or TABULAR_CLASS.search(classes)
+    align = alignment[1] if alignment else attrs.get("align")
+    right = align in ("right", "end") if align else inherited[0]
+    tabular = numerals[1] in ("tabular-nums", "font-mono") if numerals else inherited[1]
+    return right, tabular
+
+
+def has_cell_spans(cells):
+    return any(
+        attr["name"] and attr["name"].lower() in CELL_SPAN_ATTRS
+        for cell in cells
+        for attr in ATTRIBUTE.finditer(cell[2])
+    )
+
+
+def numeric_row_offsets(row_attrs, cells, inherited_styles, headers=None):
+    if has_cell_spans(cells):
+        return
+    row_styles = numeric_styles(row_attrs, inherited_styles)
+    # A label and value in the same row can also form a numeric field.
+    pairs = zip(headers, cells) if headers is not None else zip(cells, cells[1:])
+    for header, cell in pairs:
+        if (
+            numeric_header(header)
+            and cell[1].lower() == "td"
+            and not all(numeric_styles(cell[2], row_styles))
+        ):
+            yield cell.start()
 
 
 def numeric_column_offsets(content):
     # shortcut: literal, flat rows with explicit closing tags. Upgrade to a parser for spans or generated columns.
-    for table in TABLE.finditer(content):
-        rows = [(row.start(1), list(CELL.finditer(row[1]))) for row in ROW.finditer(table[1])]
-        header_rows = [
-            index for index, (_, cells) in enumerate(rows)
-            if cells and all(cell[1].lower() == "th" for cell in cells)
-        ]
+    for match in TABLE_OR_ROW.finditer(content):
+        if match["row_body"] is not None:
+            cells = list(CELL.finditer(match["row_body"]))
+            for offset in numeric_row_offsets(match["row_attrs"], cells, (False, False)):
+                yield match.start("row_body") + offset
+            continue
+        table_styles = numeric_styles(match["table_attrs"])
+        section, section_styles = None, table_styles
+        rows = []
+        header_rows = []
+        for token in TABLE_ROW_OR_SECTION.finditer(match["table_body"]):
+            if token["section_end"]:
+                section, section_styles = None, table_styles
+            elif token["section"]:
+                section = token["section"].lower()
+                section_styles = numeric_styles(token["section_attrs"], table_styles)
+            else:
+                cells = list(CELL.finditer(token["row_body"]))
+                if section != "tfoot" and cells and all(cell[1].lower() == "th" for cell in cells):
+                    header_rows.append(len(rows))
+                rows.append((token, cells, section_styles))
         if len(header_rows) > 1:
             continue
-        for index, (row_offset, cells) in enumerate(rows):
-            if any(
-                attr["name"] and attr["name"].lower() in ("colspan", "rowspan", "[attr.colspan]", "[attr.rowspan]", ":colspan", ":rowspan")
-                for cell in cells for attr in ATTRIBUTE.finditer(cell[2])
-            ):
+        header_index = header_rows[0] if header_rows else -1
+        headers = rows[header_index][1] if header_rows else None
+        if headers is not None and has_cell_spans(headers):
+            continue
+        for token, cells, styles in rows[header_index + 1:]:
+            if headers is not None and len(headers) != len(cells):
                 continue
-            if header_rows:
-                header_index = header_rows[0]
-                headers = rows[header_index][1]
-                if index <= header_index or len(headers) != len(cells):
-                    continue
-                pairs = zip(headers, cells)
-            else:
-                # A label and value in the same row also form a numeric field.
-                pairs = zip(cells, cells[1:])
-            for header, cell in pairs:
-                if numeric_header(header) and cell[1].lower() == "td" and not numeric_cell_has_styles(cell):
-                    yield table.start(1) + row_offset + cell.start()
+            for offset in numeric_row_offsets(token["row_attrs"], cells, styles, headers):
+                yield match.start("table_body") + token.start("row_body") + offset
 
 
 def opaque_black_shadow_offsets(content):
@@ -163,7 +209,7 @@ def opaque_black_shadow_offsets(content):
         if shadow.lastgroup == "tailwind":
             value = value.replace("_", " ")
         if any(
-            Decimal(alpha) > (20 if percent else Decimal("0.20"))
+            not alpha or Decimal(alpha) > (20 if percent else Decimal("0.20"))
             for alpha, percent in BLACK_ALPHA.findall(value)
         ):
             yield shadow.start()
@@ -222,7 +268,8 @@ RULES = [
         "severity": "WARNING",
         "pattern": (
             r"(?<![\w-])leading-(?:(?:none|tight)(?![\w-])|\[1\])"
-            r"|(?<![\w-])line-height\s*:\s*1(?:px|rem|em)?(?=\s*(?:[;!}\"'>]|$))"
+            r"|(?<![\w-])line-height\s*:\s*1(?:\.0+)?(?:px|rem|em|pt|%)?"
+            r"(?=\s*(?:[;!}\"'>]|$))"
         ),
         "message": "检测到紧缩行高。泰语、越南语、阿拉伯语等带有上下变音符号，过紧行高会被削顶削底，出海多语言建议 leading-normal 或 >= 1.5。",
     },

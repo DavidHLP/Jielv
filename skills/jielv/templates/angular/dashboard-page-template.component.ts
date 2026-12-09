@@ -63,11 +63,11 @@ import {
                   <svg [lucideIcon]="metric.icon" class="w-4 h-4"></svg>
                 </div>
               </div>
-              <div class="mt-3 flex items-baseline justify-between">
+              <div class="mt-3 flex flex-wrap items-baseline justify-between gap-x-2">
                 <h3 class="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{{ metric.value }}</h3>
                 <span
                   class="inline-flex items-center text-xs font-semibold tabular-nums"
-                  [class]="metric.trend === 0 ? 'text-slate-500' : isImprovement ? 'text-emerald-600' : 'text-rose-600'"
+                  [class]="metric.trend === 0 ? 'text-slate-600' : isImprovement ? 'text-emerald-700' : 'text-rose-700'"
                 >
                   @if (metric.trend > 0) {
                     <svg lucideTrendingUp aria-hidden="true" class="w-3.5 h-3.5 mr-0.5"></svg>
@@ -75,6 +75,7 @@ import {
                     <svg lucideTrendingDown aria-hidden="true" class="w-3.5 h-3.5 mr-0.5"></svg>
                   }
                   {{ metric.trend > 0 ? '+' : '' }}{{ metric.trend }}%
+                  <span class="ml-1">{{ metric.trend === 0 ? '持平' : isImprovement ? '改善' : '恶化' }}</span>
                 </span>
               </div>
               <p class="text-[11px] text-slate-400 mt-1 tabular-nums">{{ metric.timeRange }}</p>
