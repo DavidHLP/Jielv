@@ -200,6 +200,7 @@ class SkillInstallTests(unittest.TestCase):
             "tab-bar",
             "page-control",
             "empty-state",
+            "touch-target",
         ):
             self.assertIn(expected_id, seen_ids)
 

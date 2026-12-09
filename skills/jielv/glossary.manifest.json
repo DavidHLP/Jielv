@@ -167,10 +167,27 @@
       "reference": "references/08-cross-platform-ui-terminology.md#26-空状态-empty-state"
     },
     {
+      "id": "touch-target",
+      "term": "触控热区与防死区",
+      "english": "Touch Target / Hit Slop",
+      "aliases": ["小图标点不到", "点击热区太小", "头像和昵称中间点没反应", "点击中间死区", "点按钮误触发横滑"],
+      "platforms": ["mobile", "mini-program", "web"],
+      "category": "touch-ergonomics",
+      "useWhen": ["移动端、小程序或触控屏上的图标按钮、相邻组合入口与滑动容器边缘交互控件"],
+      "avoidWhen": ["把 16×16px 视觉图标直接做成 16×16px 裸点击热区", "同目的地相邻元素之间留出无响应点击死区"],
+      "rules": [
+        "视觉小、热区大：视觉可保持 16px 精致感，但必须通过透明 padding/伪元素/hitSlop 把热区撑至 >= 40×40px（推荐 44–48px，极紧凑底线 >= 28×28px）",
+        "合并连续热区：信息流头像与昵称等跳转同一目标的相邻元素必须打包为单一连续可点击容器，消灭中间 8px 死区",
+        "手势隔离缓冲：可横滑边缘或顶部 Tab 栏附近预留约 20dp/px 隔离缓冲带，防止点击误触发整页横滑",
+        "关键确认节点可配合克制的瞬态触觉微震动反馈，弥补拇指遮挡视觉按下态"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#27-触控热区与连续合并-touch-target--hit-slop"
+    },
+    {
       "id": "web-10-piece-anatomy",
       "term": "网页 10 大标准区块",
       "english": "Web 10-Piece Anatomy (Logo, Header, Navbar, Hero, CTA, Social Proof, Testimonials, Pricing, FAQ, Footer)",
-      "aliases": ["落地页标准结构", "官网区块术语", "首屏 Hero 与页头页脚"],
+      "aliases": ["落地页标准结构", "官网区块术语", "首屏 Hero 与页头页脚", "上面那块", "页头导航栏和大标题", "行动按钮 CTA", "社会证明与用户评价", "定价区与 FAQ"],
       "platforms": ["web"],
       "category": "page-anatomy",
       "useWhen": ["构建官网、产品入口页、定价页、落地页及在 AI 协作中精准指代页面区块"],
@@ -255,8 +272,8 @@
       "avoidWhen": ["用户可增删的主观分类（改用 Tag）", "营销推广滥挂红点"],
       "rules": [
         "Badge 坚守 80% 浅底深字法则并附明确业务文案，严禁彩虹配色",
-        "红点三档克制：强待办用数字、弱更新用 6–8px 纯圆点、营销严禁挂红点",
-        "角标锚定右上角并向左单向膨胀，超过 99 收敛为 99+"
+        "红点三档克制与点进即消：强待办用数字、弱更新用 6–8px 纯圆点、营销严禁挂红点，点进查看后必须立即消失",
+        "角标锚定右上角并保持右边缘固定向左单向膨胀，超过 99 收敛为 99+"
       ],
       "reference": "references/02-primitive-components.md"
     },
