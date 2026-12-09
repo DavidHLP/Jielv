@@ -265,7 +265,7 @@ For all frontend interface design and code generation (Web, mobile, mini-program
 
 ## Automated Design Rules Linter
 
-This repository includes a zero-dependency Python 3 linter ([`scripts/audit-design-rules.py`](./skills/jielv/scripts/audit-design-rules.py)) that scans `.tsx`, `.jsx`, `.vue`, and `.html` files for common violations.
+This repository includes a zero-dependency Python 3 linter ([`scripts/audit-design-rules.py`](./skills/jielv/scripts/audit-design-rules.py)) that scans `.tsx`, `.jsx`, `.vue`, `.svelte`, and `.html` files for common violations. It also scans static backtick templates in Angular `.component.ts` files with an unaliased `@Component` decorator.
 
 Following [`SKILL.md`](./skills/jielv/SKILL.md#自动化校验脚本-lint-script), run the script using absolute paths to both the installed Skill directory and your target source code:
 
@@ -288,16 +288,16 @@ python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/
 
 | Rule ID | Severity | What It Catches |
 | :---: | :---: | :--- |
-| `DS-001` | `WARNING` | Heavy black borders & hardcoded pure black (`border-black`, `1px solid #000000`, etc.) |
+| `DS-001` | `WARNING` | Heavy black borders & hardcoded pure black (`border-black`, `border-[#000]`, and `1px solid #000`) |
 | `DS-002` | `ERROR` | Destructive actions faked by styling a `primary` button red instead of `variant="danger"` |
-| `DS-003` | `ERROR` | `Dialog` / `Modal` / `ConfirmDialog` configured with `maskClosable={true}` (data-loss risk) |
+| `DS-003` | `ERROR` | `Dialog` / `Modal` / `ConfirmDialog` allowing backdrop dismissal via `maskClosable={true}` or bare JSX `maskClosable` |
 | `DS-004` | `WARNING` | Redundant filler/placeholder copy in cards and forms |
-| `DS-005` | `WARNING` | Currency / numeric table columns missing `text-right` alignment |
+| `DS-005` | `WARNING` | Recognizable currency, numeric, or fixed-format timestamp columns missing right alignment or tabular numerals |
 | `DS-006` | `WARNING` | Fixed pixel widths on buttons (`w-16`, `w-20`, `w-24`, etc.) vulnerable to i18n text expansion |
-| `DS-007` | `WARNING` | Tight line-heights (`leading-none`, `leading-tight`, `line-height: 1`) that clip diacritics |
+| `DS-007` | `WARNING` | Tight line-heights (`leading-none`, `leading-tight`, `leading-[1]`, or `line-height: 1`) that clip diacritics |
 | `DS-008` | `WARNING` | Heavy drop shadows (`shadow-lg`, `shadow-xl`, `shadow-2xl`) on standard flat content cards |
 | `DS-009` | `WARNING` | Bare `outline-none` on interactive controls without a replacement `focus-visible:ring` |
-| `DS-010` | `WARNING` | Uniform high-opacity black shadows that violate the single-light and low-opacity rules |
+| `DS-010` | `WARNING` | Pure-black RGB shadow layers above 20% opacity in CSS, React `boxShadow`, or Tailwind arbitrary values |
 | `DS-011` | `WARNING` | Pure-black backgrounds used in dark mode, reducing depth and shadow visibility |
 
 </details>

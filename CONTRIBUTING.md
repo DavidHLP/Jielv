@@ -80,7 +80,7 @@ python3 -m json.tool skills/jielv/glossary.manifest.json >/dev/null
 python3 skills/jielv/scripts/audit-design-rules.py skills/jielv/templates
 ```
 
-也可传入实际业务源码文件或目录。脚本支持 `.tsx`、`.jsx`、`.vue`、`.html`，递归扫描不会进入符号链接目录。安装到其他项目后，使用绝对路径调用脚本。[SKILL.md 的调用方式](skills/jielv/SKILL.md#自动化校验脚本-lint-script)
+也可传入实际业务源码文件或目录。脚本支持 `.tsx`、`.jsx`、`.vue`、`.svelte`、`.html`，以及 Angular `.component.ts` 中未取别名的 `@Component` 静态反引号内联模板。递归扫描不会进入符号链接目录。安装到其他项目后，使用绝对路径调用脚本。[SKILL.md 的调用方式](skills/jielv/SKILL.md#自动化校验脚本-lint-script)
 
 | 退出码 | 含义 |
 | --- | --- |
@@ -88,7 +88,7 @@ python3 skills/jielv/scripts/audit-design-rules.py skills/jielv/templates
 | `1` | 匹配到违规项（包括 `WARNING`），或发生文件读取、目录扫描失败 |
 | `2` | 目标不存在、文件类型不支持，或目录中没有受支持的源码 |
 
-模板也可能命中规则，不能把上面的命令视为必然通过。脚本逐行匹配正则，不解析组件树、业务语义或跨行结构，可能误报或漏报；退出码 `0` 不能证明全部设计规范、交互或无障碍要求合格。不要通过忽略退出码或删减规则来掩盖问题，应解释具体发现并检查真实界面。
+模板也可能命中规则，不能把上面的命令视为必然通过。脚本用正则和有限的源码结构检查常见写法。运行时类名、组件封装和业务语义仍由人工走查覆盖。退出码 `0` 不能证明全部设计规范、交互或无障碍要求合格。不要通过忽略退出码或删减规则来掩盖问题，应解释具体发现并检查真实界面。
 
 ### CLI 安装回归
 

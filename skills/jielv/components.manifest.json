@@ -1,5 +1,4 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "jielv",
   "version": "1.0.0",
   "description": "全端通用前端设计系统、组件选型否定判据、页面模板与视觉门禁的机器可读契约",

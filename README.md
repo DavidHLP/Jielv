@@ -263,7 +263,7 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
 
 ## 自动化设计规则校验
 
-仓库内置零第三方依赖的 Python 3 静态审计脚本 [`scripts/audit-design-rules.py`](./skills/jielv/scripts/audit-design-rules.py)，可对 `.tsx`、`.jsx`、`.vue`、`.html` 源码进行快速合规扫描。
+仓库内置零第三方依赖的 Python 3 静态审计脚本 [`scripts/audit-design-rules.py`](./skills/jielv/scripts/audit-design-rules.py)，可对 `.tsx`、`.jsx`、`.vue`、`.svelte`、`.html` 源码进行快速合规扫描，也支持 Angular `.component.ts` 中未取别名的 `@Component` 静态反引号内联模板。
 
 按 [`SKILL.md`](./skills/jielv/SKILL.md#自动化校验脚本-lint-script) 约定，使用 Skill 安装目录与目标源码的绝对路径执行：
 
@@ -286,16 +286,16 @@ python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/
 
 | 规则 ID | 级别 | 检查项 |
 | :---: | :---: | :--- |
-| `DS-001` | `WARNING` | 粗黑边框与硬编码纯黑（如 `border-black`、`1px solid #000000`） |
+| `DS-001` | `WARNING` | 粗黑边框与硬编码纯黑（如 `border-black`、`border-[#000]`、`1px solid #000`） |
 | `DS-002` | `ERROR` | 危险操作通过 `primary` 按钮涂红替代标准 `danger` 变体 |
-| `DS-003` | `ERROR` | `Dialog` / `Modal` / `ConfirmDialog` 开启 `maskClosable={true}` 导致误触丢数据 |
+| `DS-003` | `ERROR` | `Dialog` / `Modal` / `ConfirmDialog` 使用 `maskClosable={true}` 或 JSX 简写 `maskClosable` 允许点击遮罩关闭 |
 | `DS-004` | `WARNING` | 界面中残留“这里展示了所有……”等冗余占位废话 |
-| `DS-005` | `WARNING` | 表格金额 / 数值列缺失 `text-right` 右对齐 |
+| `DS-005` | `WARNING` | 可识别的金额、数值及固定格式时间列缺少右对齐或等宽数字 |
 | `DS-006` | `WARNING` | 操作按钮写死固定像素宽度（如 `w-16` / `w-20` / `w-24`），存在出海短词膨胀风险 |
-| `DS-007` | `WARNING` | 紧缩行高（如 `leading-none` / `leading-tight`），存在多语言变音符号削顶风险 |
+| `DS-007` | `WARNING` | 紧缩行高（如 `leading-none`、`leading-tight`、`leading-[1]` 或 `line-height: 1`），存在多语言变音符号削顶风险 |
 | `DS-008` | `WARNING` | 常规内容卡片滥用 `shadow-lg` / `shadow-xl` / `shadow-2xl`，违背页面默认平原则 |
 | `DS-009` | `WARNING` | 裸写 `outline-none` 且缺失 `focus-visible:ring` 键盘聚焦环 |
-| `DS-010` | `WARNING` | 四周高浓度纯黑“脏手印”阴影，违反单光源与低不透明度要求 |
+| `DS-010` | `WARNING` | CSS、React `boxShadow` 或 Tailwind 任意值中单层纯黑 RGB 阴影的不透明度超过 20% |
 | `DS-011` | `WARNING` | 深色模式裸用纯黑背景，破坏层级与阴影可见度 |
 
 </details>
