@@ -29,7 +29,7 @@ import {
     <div class="min-h-screen bg-slate-50/60 text-slate-900 p-6">
       <div class="max-w-7xl mx-auto space-y-6">
         <!-- 一、问候与今日概览 -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="space-y-1">
             <div class="flex items-center gap-2">
               <h1 class="text-xl font-bold tracking-tight text-slate-900">早安，Jielv</h1>
@@ -43,10 +43,10 @@ import {
             </p>
           </div>
           <div class="flex items-center gap-2.5">
-            <button class="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-sm">
+            <button class="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition">
               查看待办列表
             </button>
-            <button class="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition shadow-sm">
+            <button class="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition">
               创建业务工单
             </button>
           </div>
@@ -55,7 +55,8 @@ import {
         <!-- 二、核心 KPI 指标卡 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           @for (metric of metrics; track metric.title) {
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm hover:shadow-md transition-shadow duration-200">
+            @let isImprovement = metric.lowerIsBetter ? metric.trend < 0 : metric.trend > 0;
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/70">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-medium text-slate-500">{{ metric.title }}</span>
                 <div class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600">
@@ -63,27 +64,27 @@ import {
                 </div>
               </div>
               <div class="mt-3 flex items-baseline justify-between">
-                <h3 class="text-2xl font-bold tracking-tight text-slate-900">{{ metric.value }}</h3>
+                <h3 class="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{{ metric.value }}</h3>
                 <span
-                  class="inline-flex items-center text-xs font-semibold"
-                  [class]="metric.trend >= 0 ? 'text-emerald-600' : 'text-rose-600'"
+                  class="inline-flex items-center text-xs font-semibold tabular-nums"
+                  [class]="metric.trend === 0 ? 'text-slate-500' : isImprovement ? 'text-emerald-600' : 'text-rose-600'"
                 >
-                  @if (metric.trend >= 0) {
-                    <svg lucideTrendingUp class="w-3.5 h-3.5 mr-0.5"></svg>
-                  } @else {
-                    <svg lucideTrendingDown class="w-3.5 h-3.5 mr-0.5"></svg>
+                  @if (metric.trend > 0) {
+                    <svg lucideTrendingUp aria-hidden="true" class="w-3.5 h-3.5 mr-0.5"></svg>
+                  } @else if (metric.trend < 0) {
+                    <svg lucideTrendingDown aria-hidden="true" class="w-3.5 h-3.5 mr-0.5"></svg>
                   }
-                  {{ metric.trend >= 0 ? '+' : '' }}{{ metric.trend }}%
+                  {{ metric.trend > 0 ? '+' : '' }}{{ metric.trend }}%
                 </span>
               </div>
-              <p class="text-[11px] text-slate-400 mt-1">{{ metric.timeRange }}</p>
+              <p class="text-[11px] text-slate-400 mt-1 tabular-nums">{{ metric.timeRange }}</p>
             </div>
           }
         </div>
 
         <!-- 三、趋势图表与快捷入口 -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+          <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
             <div class="flex items-center justify-between">
               <div>
                 <h2 class="text-sm font-semibold text-slate-900">近 6 个月业务流转与营收趋势</h2>
@@ -102,7 +103,7 @@ import {
                       class="relative w-full max-w-[42px] bg-blue-500 rounded-t-lg group-hover:bg-blue-600 transition-colors"
                       [style.height.%]="item.value"
                     >
-                      <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 text-[10px] font-semibold text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 text-[10px] font-semibold text-slate-600 tabular-nums opacity-0 group-hover:opacity-100 transition-opacity">
                         {{ item.value }}w
                       </span>
                     </div>
@@ -113,7 +114,7 @@ import {
             </div>
           </div>
 
-          <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
             <h2 class="text-sm font-semibold text-slate-900">高频业务直通</h2>
             <div class="grid grid-cols-2 gap-3 pt-1">
               @for (action of shortcuts; track action.title) {
@@ -136,7 +137,7 @@ import {
         </div>
 
         <!-- 四、底部动态列表 -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-semibold text-slate-900">最新系统审计流水</h2>
             <button class="text-xs font-medium text-blue-600 hover:text-blue-700 flex items-center gap-0.5">
@@ -150,9 +151,9 @@ import {
                 <div class="flex items-center gap-3">
                   <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
                   <span class="font-semibold text-slate-800">{{ row.entity }}</span>
-                  <span class="text-slate-500">{{ row.action }}</span>
+                  <span class="text-slate-500 tabular-nums">{{ row.action }}</span>
                 </div>
-                <span class="text-slate-400 whitespace-nowrap">{{ row.time }}</span>
+                <span class="text-slate-400 whitespace-nowrap tabular-nums">{{ row.time }}</span>
               </div>
             }
           </div>
@@ -163,10 +164,10 @@ import {
 })
 export class DashboardPageTemplate {
   protected readonly metrics = [
-    { title: "本月累计营收", value: "¥ 1,428,900", trend: 14.8, timeRange: "较上月同一周期 (+¥18.2w)", icon: LucideCreditCard },
-    { title: "活跃企业客户", value: "1,248 家", trend: 8.2, timeRange: "近30天内有登录协同", icon: LucideUsers },
-    { title: "待交付履约单", value: "38 笔", trend: -4.5, timeRange: "交付准时率 98.2%", icon: LucideActivity },
-    { title: "平均流转耗时", value: "4.2 小时", trend: -12, timeRange: "流程提效明显 (越低越好)", icon: LucideClock },
+    { title: "本月累计营收", value: "¥ 1,428,900", trend: 14.8, lowerIsBetter: false, timeRange: "较上月同一周期 (+¥18.2w)", icon: LucideCreditCard },
+    { title: "活跃企业客户", value: "1,248 家", trend: 8.2, lowerIsBetter: false, timeRange: "近30天内有登录协同", icon: LucideUsers },
+    { title: "待交付履约单", value: "38 笔", trend: -4.5, lowerIsBetter: true, timeRange: "交付准时率 98.2%（待交付越少越好）", icon: LucideActivity },
+    { title: "平均流转耗时", value: "4.2 小时", trend: -12, lowerIsBetter: true, timeRange: "流程提效明显 (越低越好)", icon: LucideClock },
   ];
 
   protected readonly revenue = [

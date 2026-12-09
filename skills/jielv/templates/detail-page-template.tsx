@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowLeft, Edit3, ShieldAlert, CheckCircle2, Clock, FileText, Send, Building2 } from "lucide-react";
+import { ArrowLeft, Edit3, Clock, FileText, Send, Building2 } from "lucide-react";
 
 /**
  * 工业级 B 端标准详情页代码模板 (Detail Page Template)
@@ -24,7 +24,7 @@ export const DetailPageTemplate: React.FC = () => {
     <div className="min-h-screen bg-slate-50/60 text-slate-900 p-6">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* 一、详情页头部 (DetailHeader) */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <button className="inline-flex items-center gap-1 hover:text-slate-800 transition">
               <ArrowLeft className="w-3.5 h-3.5" />
@@ -57,11 +57,11 @@ export const DetailPageTemplate: React.FC = () => {
 
             {/* 操作栏：主操作唯一 */}
             <div className="flex items-center gap-2.5">
-              <button className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-sm">
+              <button className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition">
                 <Edit3 className="w-3.5 h-3.5 text-slate-500" />
                 编辑资料
               </button>
-              <button className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition shadow-sm">
+              <button className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition">
                 <Send className="w-3.5 h-3.5" />
                 发起新合同
               </button>
@@ -77,10 +77,10 @@ export const DetailPageTemplate: React.FC = () => {
             { label: "企业信用评分", value: "98.5 分", sub: "极高信用级别" },
             { label: "专属客户经理", value: "王立峰", sub: "华东大区大客户部" },
           ].map((m, idx) => (
-            <div key={idx} className="bg-white p-4 rounded-xl border border-slate-200/70 shadow-sm space-y-1">
+            <div key={idx} className="bg-white p-4 rounded-xl border border-slate-200/70 space-y-1">
               <span className="text-xs text-slate-500">{m.label}</span>
-              <p className="text-lg font-semibold text-slate-900">{m.value}</p>
-              <span className="text-xs text-slate-400">{m.sub}</span>
+              <p className="text-lg font-semibold tabular-nums text-slate-900">{m.value}</p>
+              <span className="text-xs text-slate-400 tabular-nums">{m.sub}</span>
             </div>
           ))}
         </div>
@@ -123,7 +123,7 @@ export const DetailPageTemplate: React.FC = () => {
         {activeTab === "overview" && (
           <div className="space-y-6">
             {/* 描述列表 (DescriptionGrid) */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
               <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
                 <FileText className="w-4 h-4 text-blue-600" />
                 企业登记信息
@@ -135,11 +135,11 @@ export const DetailPageTemplate: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-slate-500 block mb-1">注册资本</span>
-                  <span className="font-medium text-slate-900">5000 万人民币</span>
+                  <span className="font-medium text-slate-900 tabular-nums">5000 万人民币</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block mb-1">成立日期</span>
-                  <span className="font-medium text-slate-900">2018年04月12日</span>
+                  <span className="font-medium text-slate-900 tabular-nums">2018年04月12日</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block mb-1">所属行业</span>
@@ -157,7 +157,7 @@ export const DetailPageTemplate: React.FC = () => {
             </div>
 
             {/* 结算与银行信息卡片 */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
               <h2 className="text-sm font-semibold text-slate-900">结算与开户银行</h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-y-4 gap-x-6 text-xs pt-2">
                 <div>
@@ -170,7 +170,7 @@ export const DetailPageTemplate: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-slate-500 block mb-1">账期结算方式</span>
-                  <span className="font-medium text-slate-900">月结 45 天 (按实出账)</span>
+                  <span className="font-medium text-slate-900 tabular-nums">月结 45 天 (按实出账)</span>
                 </div>
               </div>
             </div>
@@ -179,7 +179,7 @@ export const DetailPageTemplate: React.FC = () => {
 
         {/* 审计日志时间线 Tab */}
         {activeTab === "logs" && (
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-6">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-6">
             <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
               <Clock className="w-4 h-4 text-blue-600" />
               流转与审批时间线
@@ -195,7 +195,7 @@ export const DetailPageTemplate: React.FC = () => {
                   <div className="absolute -left-6 top-1 w-3 h-3 rounded-full bg-blue-600 border-2 border-white ring-2 ring-blue-100" />
                   <p className="text-xs font-medium text-slate-900">{log.title}</p>
                   <div className="text-[11px] text-slate-400 mt-0.5 flex gap-2">
-                    <span>{log.time}</span>
+                    <span className="tabular-nums">{log.time}</span>
                     <span>·</span>
                     <span>操作人：{log.user}</span>
                   </div>
@@ -206,7 +206,7 @@ export const DetailPageTemplate: React.FC = () => {
         )}
 
         {activeTab === "contracts" && (
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
             <h2 className="text-sm font-semibold text-slate-900">关联签约合同</h2>
             <ul className="list-disc space-y-2 pl-5 text-xs text-slate-700">
               {contracts.map((contract) => <li key={contract}>{contract}</li>)}

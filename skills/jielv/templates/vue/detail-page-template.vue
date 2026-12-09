@@ -29,7 +29,7 @@ const logs = [
   <div class="min-h-screen bg-slate-50/60 text-slate-900 p-6">
     <div class="max-w-6xl mx-auto space-y-6">
       <!-- 一、详情页头部 (DetailHeader) -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
         <div class="flex items-center gap-2 text-xs text-slate-500">
           <button class="inline-flex items-center gap-1 hover:text-slate-800 transition">
             <ArrowLeft class="w-3.5 h-3.5" />
@@ -62,11 +62,11 @@ const logs = [
 
           <!-- 操作栏：主操作唯一 -->
           <div class="flex items-center gap-2.5">
-            <button class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition shadow-sm">
+            <button class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition">
               <PenLine class="w-3.5 h-3.5 text-slate-500" />
               编辑资料
             </button>
-            <button class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition shadow-sm">
+            <button class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition">
               <Send class="w-3.5 h-3.5" />
               发起新合同
             </button>
@@ -76,10 +76,10 @@ const logs = [
 
       <!-- 二、核心关键指标快照 (Key Metrics Snapshot) -->
       <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div v-for="m in metrics" :key="m.label" class="bg-white p-4 rounded-xl border border-slate-200/70 shadow-sm space-y-1">
+        <div v-for="m in metrics" :key="m.label" class="bg-white p-4 rounded-xl border border-slate-200/70 space-y-1">
           <span class="text-xs text-slate-500">{{ m.label }}</span>
-          <p class="text-lg font-semibold text-slate-900">{{ m.value }}</p>
-          <span class="text-xs text-slate-400">{{ m.sub }}</span>
+          <p class="text-lg font-semibold tabular-nums text-slate-900">{{ m.value }}</p>
+          <span class="text-xs text-slate-400 tabular-nums">{{ m.sub }}</span>
         </div>
       </div>
 
@@ -117,7 +117,7 @@ const logs = [
       <!-- 四、标签页内容区 -->
       <div v-if="activeTab === 'overview'" class="space-y-6">
         <!-- 描述列表 (DescriptionGrid) -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
           <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
             <FileText class="w-4 h-4 text-blue-600" />
             企业登记信息
@@ -129,11 +129,11 @@ const logs = [
             </div>
             <div>
               <span class="text-slate-500 block mb-1">注册资本</span>
-              <span class="font-medium text-slate-900">5000 万人民币</span>
+              <span class="font-medium text-slate-900 tabular-nums">5000 万人民币</span>
             </div>
             <div>
               <span class="text-slate-500 block mb-1">成立日期</span>
-              <span class="font-medium text-slate-900">2018年04月12日</span>
+              <span class="font-medium text-slate-900 tabular-nums">2018年04月12日</span>
             </div>
             <div>
               <span class="text-slate-500 block mb-1">所属行业</span>
@@ -151,7 +151,7 @@ const logs = [
         </div>
 
         <!-- 结算与银行信息卡片 -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
           <h2 class="text-sm font-semibold text-slate-900">结算与开户银行</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 gap-x-6 text-xs pt-2">
             <div>
@@ -164,14 +164,14 @@ const logs = [
             </div>
             <div>
               <span class="text-slate-500 block mb-1">账期结算方式</span>
-              <span class="font-medium text-slate-900">月结 45 天 (按实出账)</span>
+              <span class="font-medium text-slate-900 tabular-nums">月结 45 天 (按实出账)</span>
             </div>
           </div>
         </div>
       </div>
 
       <!-- 审计日志时间线 Tab -->
-      <div v-if="activeTab === 'logs'" class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-6">
+      <div v-if="activeTab === 'logs'" class="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-6">
         <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
           <Clock class="w-4 h-4 text-blue-600" />
           流转与审批时间线
@@ -181,7 +181,7 @@ const logs = [
             <div class="absolute -left-6 top-1 w-3 h-3 rounded-full bg-blue-600 border-2 border-white ring-2 ring-blue-100" />
             <p class="text-xs font-medium text-slate-900">{{ log.title }}</p>
             <div class="text-[11px] text-slate-400 mt-0.5 flex gap-2">
-              <span>{{ log.time }}</span>
+              <span class="tabular-nums">{{ log.time }}</span>
               <span>·</span>
               <span>操作人：{{ log.user }}</span>
             </div>
@@ -189,7 +189,7 @@ const logs = [
         </div>
       </div>
 
-      <div v-if="activeTab === 'contracts'" class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm space-y-4">
+      <div v-if="activeTab === 'contracts'" class="bg-white p-6 rounded-2xl border border-slate-200/70 space-y-4">
         <h2 class="text-sm font-semibold text-slate-900">关联签约合同</h2>
         <ul class="list-disc space-y-2 pl-5 text-xs text-slate-700">
           <li v-for="contract in contracts" :key="contract">{{ contract }}</li>
