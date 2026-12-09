@@ -107,7 +107,7 @@
       "id": "tabs",
       "term": "标签页",
       "english": "Tabs",
-      "aliases": ["顶上关注推荐那排", "顶部内容切换栏", "同层页签"],
+      "aliases": ["顶上关注推荐那排", "上面那排", "顶部内容切换栏", "同层页签"],
       "platforms": ["mobile", "web", "mini-program", "desktop"],
       "category": "in-page-navigation",
       "useWhen": ["同一层级内多组清晰分类、互不依赖的并列内容切换（移动端支持左右滑切，桌面端用于详情页多视角切分）"],
@@ -125,7 +125,7 @@
       "id": "tab-bar",
       "term": "标签栏",
       "english": "Tab Bar",
-      "aliases": ["底部首页消息我那排", "App 底部导航栏", "底栏板块切换"],
+      "aliases": ["底部首页消息我那排", "下面那排", "App 底部导航栏", "底栏板块切换"],
       "platforms": ["mobile", "mini-program"],
       "category": "app-navigation",
       "useWhen": ["移动 App 或小程序一级顶层大板块之间跳转（对应桌面端 SideNav / Navbar）"],
@@ -147,7 +147,7 @@
       "avoidWhen": ["页数超过约 10 页（圆点过多一眼数不过来，改用数字页码如 3/18 或缩略图条）"],
       "rules": [
         "一点一页，实心高亮圆点清晰标示当前正在浏览的页面",
-        "Apple HIG：超过约 10 个圆点一眼数不过来，严禁继续堆砌圆点，必须改用数字页码指示器"
+        "Apple HIG：超过约 10 个圆点一眼数不过来，严禁继续堆砌圆点，必须改用数字页码指示器（如 3 / 18）或缩略图条"
       ],
       "reference": "references/08-cross-platform-ui-terminology.md#25-页面指示器-page-control"
     },
@@ -278,18 +278,18 @@
     },
     {
       "id": "loading-and-empty-states",
-      "term": "加载态与空状态",
-      "english": "Loading States (Skeleton / Spinner / Progress) & Empty State",
-      "aliases": ["骨架屏", "转圈加载", "进度条", "缺省页"],
+      "term": "加载态与空状态总览",
+      "english": "Loading States (Skeleton / Spinner / Progress) & Empty State Overview",
+      "aliases": ["转圈加载", "进度条", "五态反馈", "加载与缺省状态总览"],
       "platforms": ["web", "mobile", "mini-program", "desktop"],
       "category": "feedback-state",
-      "useWhen": ["任何异步数据区、列表、搜索结果与长耗时任务的状态反馈"],
-      "avoidWhen": ["耗时小于 1 秒时闪烁骨架屏", "空列表只留纯白空白或死表头"],
+      "useWhen": ["统筹任何异步数据区、列表、搜索结果与长耗时任务的加载耗时分档与五态设计"],
+      "avoidWhen": ["耗时小于 1 秒时闪烁加载占位", "空列表只留纯白空白或死表头"],
       "rules": [
-        "耗时 < 1s 不显示 loading；局部小模块用 Spinner；整页固定结构用 Skeleton；> 10s 用进度条并提供取消/后台出口",
-        "空状态严禁纯白留空，必须说明原因并提供第一步行动按钮"
+        "耗时分档总则：< 1s 不显示 loading；局部小模块用 Spinner；整页固定结构用 Skeleton（详见 skeleton 词条）；> 10s 用进度条并提供取消/后台出口",
+        "空状态严禁纯白留空，必须说明原因并提供第一步行动按钮（详见 empty-state 词条）"
       ],
-      "reference": "references/04-composite-components.md"
+      "reference": "references/04-composite-components.md#六五态检查法与异常页规范-five-states--exception-pages"
     }
   ]
 }

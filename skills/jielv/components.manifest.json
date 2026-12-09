@@ -150,7 +150,7 @@
     },
     {
       "name": "PullToRefresh",
-      "category": "feedback",
+      "category": "composite",
       "layoutRole": "manual-list-refresh",
       "useWhen": ["可滚动信息流或列表视图的辅助手动刷新入口，满足用户主动确认的掌控感"],
       "avoidWhen": ["静态页面、表单页或数据几乎不变动的视图", "替代自动定时或后台静默更新机制"],
@@ -160,7 +160,7 @@
     },
     {
       "name": "Tabs",
-      "category": "navigation",
+      "category": "composite",
       "layoutRole": "in-page-content-switcher",
       "useWhen": ["同一层级内多组清晰分类、互不依赖的并列内容切换（如顶部“关注/推荐”或详情页多视角切分）"],
       "avoidWhen": [
@@ -174,7 +174,7 @@
     },
     {
       "name": "TabBar",
-      "category": "navigation",
+      "category": "composite",
       "layoutRole": "app-top-level-navigation",
       "useWhen": ["移动端或 App 一级顶层大板块之间切换（如底部“首页/消息/我”）"],
       "avoidWhen": ["同一页面或模块内部的子内容切换（用 Tabs）"],
@@ -184,7 +184,7 @@
     },
     {
       "name": "PageControl",
-      "category": "navigation",
+      "category": "primitive",
       "layoutRole": "paged-dot-indicator",
       "useWhen": ["多页图文轮播或平级滑动视图底部，用一排小圆点指示总页数并以实心点标示当前页"],
       "avoidWhen": ["页数超过约 10 页（圆点过多一眼数不过来，改用数字页码如 3/18 或缩略图条）"],
