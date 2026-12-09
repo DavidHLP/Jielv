@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](./LICENSE)
 [![AI Clients](https://img.shields.io/badge/Clients-Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Antigravity%20%7C%20Codex-059669?style=flat-square)](#快速开始与客户端安装)
 [![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-六大经典业务页面骨架)
-[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-32%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#自动化设计规则校验)
+[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-33%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#自动化设计规则校验)
 
 [为什么需要](#为什么需要这个-skill) · [执行闭环](#执行闭环) · [核心能力](#核心能力) · [快速安装](#快速开始与客户端安装) · [自动化校验](#自动化设计规则校验) · [仓库结构](#仓库结构与使用前提)
 
@@ -48,7 +48,7 @@ flowchart LR
     S2 --> S3["3. 否定判据<br/>7 大 avoidWhen"]
     S3 --> S4["4. 原子与视觉<br/>6 态 / 深色 / 光学"]
     S4 --> S5["5. 工程与 i18n<br/>语义 DOM / a11y / 安全"]
-    S5 --> S6["6. 闭环验收<br/>32 项走查 + 脚本审计"]
+    S5 --> S6["6. 闭环验收<br/>33 项走查 + 脚本审计"]
 ```
 
 ---
@@ -114,7 +114,7 @@ flowchart LR
 
 ### 7. 跨端界面零件术语库与通用前端工程底线
 
-- **跨端界面零件词典（`glossary.manifest.json` + `references/08`）**：沉淀口语描述到专业零件名的机器可读映射与平台硬规则——覆盖聊天**输入状态提示**（双向推送、空闲隐藏）、**上下文菜单**（长按/右键仅放当前项操作，且所有操作须在显性界面可达）、通讯录**字母索引条**（有索引时行尾严禁再放小箭头防误触）以及小程序右上角**胶囊按钮**（不可改内容、仅切深浅色、必须预留占位并防邻近按钮抢点）。
+- **跨端界面零件词典（`glossary.manifest.json` + `references/08`）**：沉淀口语描述到专业零件名的机器可读映射与平台硬规则——覆盖聊天**输入状态提示**（双向推送、空闲隐藏）、**上下文菜单**（长按/右键仅放当前项操作，且所有操作须在显性界面可达）、通讯录**字母索引条**（有索引时行尾严禁再放小箭头防误触）、小程序右上角**胶囊按钮**（不可改内容、仅切深浅色、必须预留占位并防邻近按钮抢点），以及信息流/移动端 6 大高频零件（**骨架屏 `Skeleton`**、优先自动更新的**下拉刷新 `Pull to Refresh`**、同层切换的**标签页 `Tabs`**、底部常驻不可隐藏的**标签栏 `Tab Bar`**、$\le 10$ 点上限的**页面指示器 `Page Control`** 与一句话说明+第一步按钮的**空状态 `Empty State`**）。
 - **通用前端工程、无障碍与安全硬门禁（`references/09`）**：覆盖动作 `<button>` 与跳转 `<a>` 分离、`overflow` 防裁投影与破坏 `sticky`、异步提交幂等防重与 `AbortController` 竞态清理、Core Web Vitals 防 CLS 抖动、WCAG 2.1 AA 焦点与对比度，以及防 XSS 注入、外链隔离与零前端密钥硬编码。
 
 ---
@@ -251,9 +251,9 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
 ```markdown
 请你扮演一名资深前端工程架构师与跨端 UI/UX 设计专家。
 在接下来的前端页面设计与代码生成（Web / 移动端 / 小程序 / 落地页 / 管理后台）中，你必须严格遵守以下通用前端与设计系统硬门禁：
-1. 术语与页面结构：使用标准界面零件名与语义 HTML（`<header>`/`<nav>`/`<main>`/`<footer>`、Hero/CTA、Typing Indicator、Context Menu、Section Index、Capsule Button）；按场景选用 Web 10 区块、六大经典业务骨架或移动/小程序容器规范；
+1. 术语与页面结构：使用标准界面零件名与语义 HTML（`<header>`/`<nav>`/`<main>`/`<footer>`、Hero/CTA、Typing Indicator、Context Menu、Section Index、Capsule Button、Skeleton、Pull to Refresh、Tabs/Tab Bar、Page Control、Empty State）；按场景选用 Web 10 区块、六大经典业务骨架或移动/小程序容器规范；
 2. 浮层、隐藏态与防丢数据：查看详情与轻编辑首选侧边抽屉 (Drawer)，移动端 Bottom Sheet 遵循 30%/60%/80% 三分屏；Context Menu 严禁独占入口；高危删除才使用 ConfirmDialog，且含表单/确认弹层必须 `maskClosable={false}`；
-3. 原子、跨端防误触与状态闭环：单操作区最多 1 个 Primary 按钮，审批二选一保持中性；按钮完整覆盖含 Loading（锁点击防重）与 Focus-visible 在内的 6 态；Switch 拨即生效禁入保存表单，Checkbox 联动 `<label>` 且支持 `indeterminate`，Radio 必设默认项；Badge 坚守 80% 浅底深字法则；带右侧字母索引条的列表行尾严禁放小箭头；小程序顶栏必须预留右上角胶囊占位并防抢点；实时输入提示空闲隐藏；
+3. 原子、跨端防误触与状态闭环：单操作区最多 1 个 Primary 按钮，审批二选一保持中性；按钮完整覆盖含 Loading（锁点击防重）与 Focus-visible 在内的 6 态；Switch 拨即生效禁入保存表单，Checkbox 联动 `<label>` 且支持 `indeterminate`，Radio 必设默认项；Badge 坚守 80% 浅底深字法则；带右侧字母索引条的列表行尾严禁放小箭头；小程序顶栏必须预留右上角胶囊占位并防抢点；实时输入提示空闲隐藏；底部 Tab Bar 常驻不隐藏（区分同层 Tabs），Page Control 超约 10 点改用数字页码，Pull to Refresh 仅作辅助入口且优先自动定时更新；
 4. 视觉、出海与工程安全：页面默认纯平，优先 0.5px 微边框与同心圆角，深色模式用深灰非纯黑、越靠前越亮；按钮禁写死固定像素宽，行高 >= 1.5，数值列右对齐启用 `tabular-nums`；动作 `<button>` 与跳转 `<a>` 分离，表单非提交按钮显式 `type="button"`，严禁未清洗 XSS 注入与前端硬编码密钥，外链带 `rel="noopener noreferrer"`。
 ```
 
@@ -271,7 +271,7 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
 python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 32 项完整人工走查。
+> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 33 项完整人工走查。
 
 **退出码语义**：
 
@@ -339,8 +339,8 @@ jielv/
     │   ├── 04-composite-components.md            # DataGrid 对齐与横滚隔离、FilterPanel、五态与加载边界
     │   ├── 05-page-templates-and-archetypes.md   # 六大业务页面骨架、数据查询架构、跨端断点与 Web 10 区块
     │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据、高频反模式与出海 i18n/RTL 红线
-    │   ├── 07-design-system-audit-checklist.md   # 32 项跨端视觉、交互、i18n、无障碍与前端工程交付硬门禁
-    │   ├── 08-cross-platform-ui-terminology.md   # 微信/聊天/通讯录/小程序 4 零件、Web 10 区块与零件词典
+    │   ├── 07-design-system-audit-checklist.md   # 33 项跨端视觉、交互、i18n、无障碍与前端工程交付硬门禁
+    │   ├── 08-cross-platform-ui-terminology.md   # 即时通讯/小程序/信息流与移动端高频零件、Web 10 区块与零件词典
     │   └── 09-frontend-engineering-essentials.md # 语义 DOM、滚动/sticky 避坑、异步防重、CLS、WCAG 与安全底线
     ├── templates/                                # React、Vue、Angular、Svelte 参考组件与独立色板模板
     │   ├── README.md                             # 模板消费端依赖与接入前提
