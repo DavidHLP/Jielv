@@ -302,7 +302,7 @@
       "useWhen": ["统筹任何异步数据区、列表、搜索结果与长耗时任务的加载耗时分档与五态设计"],
       "avoidWhen": ["耗时小于 1 秒时闪烁加载占位", "空列表只留纯白空白或死表头"],
       "rules": [
-        "耗时分档总则：< 1s 不显示 loading；局部小模块用 Spinner；整页固定结构用 Skeleton（详见 skeleton 词条）；> 10s 用进度条并提供取消/后台出口",
+        "耗时分档总则：< 1s 不显示 loading；局部小模块用 Spinner；整页固定结构用 Skeleton（详见 skeleton 词条）；> 10s 展示可观测进度或实际处理阶段，并提供取消/后台出口",
         "空状态严禁纯白留空，必须说明原因并提供第一步行动按钮（详见 empty-state 词条）"
       ],
       "reference": "references/04-composite-components.md#六五态检查法与异常页规范-five-states--exception-pages"

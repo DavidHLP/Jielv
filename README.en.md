@@ -78,7 +78,7 @@ Encoded in [`references/06-component-priority-and-anti-patterns.md`](./skills/ji
 | :--- | :--- | :--- |
 | **1. Volume Mismatch** | 2–4 options stuffed into a `Select`; multi-screen forms jammed into a `Modal` | Use inline `Radio` for `< 5` options; move long forms to a `Drawer` or dedicated Form Page |
 | **2. Frequency Mismatch** | Full-screen blocking `Modal` for high-frequency inline row actions | Use lightweight `Popconfirm` to preserve pointer flow |
-| **3. Duration Thresholds** | Skeleton flash for `< 1s` loads; endless spinner for `> 10s` jobs | Render directly `< 1s`; button spinner for `1–3s`; percentage progress + cancel/background exit for `> 10s` |
+| **3. Duration Thresholds** | Skeleton flash for `< 1s` loads; endless spinner for `> 10s` jobs | Render directly `< 1s`; button spinner for `1–3s`; measured progress or the current stage + cancel/background exit for `> 10s` |
 | **4. Importance Mismatch** | Hiding critical errors inside a `Tooltip`; popping a modal for inline field errors | Keep critical states visible; place field errors directly beneath inputs; require `ConfirmDialog` for destructive actions |
 | **5. Semantic Mismatch** | In-place state mutations built as `<a>`; deferred form flags built as `Switch` | Use `Button` for actions and links for navigation; `Switch` for immediate toggles, `Checkbox` for form submission |
 | **6. Broken Structure Assumptions** | Splitting side-by-side comparison data into `Tabs`; putting skeletons on dynamic-height feeds | Lay comparable data out vertically; use localized spinners for variable-height blocks |

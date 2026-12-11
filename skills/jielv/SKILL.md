@@ -82,7 +82,7 @@ tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, compo
 2. **交互语义、状态严肃性与因果动效**：
    - **主操作唯一与中立审批**：单个独立操作区最多 1 个 Primary 主按钮；“通过 / 驳回”等责任二选一采用同等次级样式。
    - **Button 6 态与选择控件三分**：按钮覆盖含 **Loading（转圈+锁点击防重）** 与 **Focus-visible（严禁裸删 `outline`）** 在内的 6 态；拨即生效用 `Switch`（禁入保存表单、禁用问句），随表提交或多选用 `Checkbox`（绑定 `<label>`、支持 `indeterminate`），互斥项用 `Radio`（必设默认项）。
-   - **Badge 80% 浅底深字与五态边界**：Badge 严禁彩虹乱配色且必带业务文案；数据区块覆盖五态——`< 1s` 不闪 loading、局部小模块用 Spinner、整页固定结构用骨架屏、`> 10s` 用进度条+取消出口、空状态严禁留白。
+   - **Badge 80% 浅底深字与五态边界**：Badge 严禁彩虹乱配色且必带业务文案；数据区块覆盖五态——`< 1s` 不闪 loading、局部小模块用 Spinner、整页固定结构用骨架屏、`> 10s` 展示可观测进度或实际处理阶段，并提供取消出口、空状态严禁留白。
    - **弹簧物理与因果转场编排**：手势拖拽与浮层优先弹簧物理（默认 `dampingRatio = 1`、传递初速度、边界回弹）；非高频切页详情下钻优先共享元素转场 + `40–60ms` 错峰（总序列 $\le 300\text{ms}$）+ 收尾 `tabular-nums` 数字滚动/路径描边，返回恢复现场并适配 `prefers-reduced-motion`。
 
 3. **浮层防丢失与破坏性阻力**：
@@ -96,7 +96,7 @@ tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, compo
 
 5. **出海国际化、无障碍、前端工程与 AX 双模态排障**：
    - **短词膨胀与音标防削顶**：按钮严禁写死固定像素宽；多语言行高 $\ge 1.5$ 且慎用单行 `overflow: hidden`；RTL 用 CSS 逻辑属性，进度条/音量/电话/代码/纯数字强制保持 LTR；数值启用 `tabular-nums`、标题启用 `text-wrap: balance`。
-   - **工程、AI 交互与安全底线**：动作 `<button>` 与跳转 `<a>` 分离，表单非提交按钮显式 `type="button"`；防 `overflow` 裁阴影与破坏 `sticky`，排查层叠上下文与 Flex `min-w-0`；IME 组合态禁误发、流式输出区分跟随最新与阅读历史、分屏拖动加指针命中遮罩与 `Esc` 复位、附件中间省略保留扩展名；严禁未清洗 XSS 与前端硬编码密钥；外链带 `rel="noopener noreferrer"`。
+   - **工程、AI 交互与安全底线**：动作 `<button>` 与跳转 `<a>` 分离，表单非提交按钮显式 `type="button"`；防 `overflow` 裁阴影与破坏 `sticky`，排查层叠上下文与 Flex `min-w-0`；异步防重与竞态丢弃，避免 CLS 抖动；IME 组合态禁误发、流式输出区分跟随最新与阅读历史、分屏拖动加指针命中遮罩与 `Esc` 复位、附件中间省略保留扩展名；严禁未清洗 XSS 与前端硬编码密钥；外链带 `rel="noopener noreferrer"`。
    - **AX 防退化与双模态探针**：先线框与 Token 契约再编码，局部改版按「路由 → 区块 → 元素 → 目标状态」寻址；3 轮不对味并行出 3 版；超 5 轮未果新开会话只带 5 栏交接卡，以 DevTools 实测坐标、计算样式、截图“3 秒眯眼测试”与极值内容压测替代模糊形容词。
 
 ---
