@@ -136,8 +136,16 @@ class SkillInstallTests(unittest.TestCase):
         manifest = json.loads((installed / "components.manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], SKILL)
         self.assertTrue(manifest["components"])
+        component_names = {item["name"] for item in manifest["components"]}
+        for expected_component in ("Select", "Dropdown", "ActionSheet", "Snackbar", "SplitPane"):
+            self.assertIn(expected_component, component_names)
+        for item in manifest["components"]:
+            self.assertTrue(item.get("useWhen"), item["name"])
+            self.assertTrue(item.get("avoidWhen"), item["name"])
+            self.assertTrue(item.get("doNot"), item["name"])
         self.assert_design_dna_manifest(installed)
         self.assert_glossary_manifest(installed)
+        self.assert_reference_consistency(installed, skill_text)
         self.assertEqual((installed / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         clean = self.project / "clean.tsx"
         clean.write_text("<main />", encoding="utf-8")
@@ -173,7 +181,14 @@ class SkillInstallTests(unittest.TestCase):
             self.assertTrue(mode.get("coreRules"), mode["id"])
             self.assert_nonempty_file(installed / mode["reference"])
         self.assertTrue(dna.get("invariants"))
-        self.assertTrue(dna.get("themeDnaSchema", {}).get("requiredFields"))
+        env_profiles = dna.get("environmentProfiles")
+        self.assertTrue(isinstance(env_profiles, list) and env_profiles)
+        self.assertEqual(
+            {profile["id"] for profile in env_profiles},
+            {"office-high-dpi", "outdoor-field-glare", "low-trust-first-time"},
+        )
+        required_fields = dna.get("themeDnaSchema", {}).get("requiredFields", [])
+        self.assertIn("environmentProfile", required_fields)
         self.assertTrue(dna.get("feedbackCompiler"))
         for item in dna["feedbackCompiler"]:
             self.assertTrue(item.get("colloquial"))
@@ -234,8 +249,30 @@ class SkillInstallTests(unittest.TestCase):
             "shared-element-transition",
             "structured-insight-card",
             "compact-ranking-list",
+            "select-vs-dropdown",
+            "action-sheet",
+            "snackbar",
+            "inline-alert",
+            "tour",
+            "lightbox",
+            "split-pane",
+            "middle-truncation",
+            "liquid-glass-control-layer",
+            "topology-collapse-graph",
         ):
             self.assertIn(expected_id, seen_ids)
+
+    def assert_reference_consistency(self, installed, skill_text):
+        ref02 = (installed / "references/02-primitive-components.md").read_text(encoding="utf-8")
+        ref06 = (installed / "references/06-component-priority-and-anti-patterns.md").read_text(encoding="utf-8")
+        ref07 = (installed / "references/07-design-system-audit-checklist.md").read_text(encoding="utf-8")
+        self.assertNotIn("3-5 个选项", ref02)
+        self.assertNotIn("> 6 个", ref06)
+        self.assertIn(">= 5 个选项", ref02)
+        self.assertIn(">= 5 项", ref06)
+        self.assertIn(">= 5` 项", ref07)
+        self.assertIn("48 项", ref07)
+        self.assertIn("48 项", skill_text)
 
     def assert_gradient_palettes(self, installed, skill_text):
         css_path = installed / "templates/gradient-palettes/gradient-palettes.css"

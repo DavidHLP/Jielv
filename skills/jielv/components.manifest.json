@@ -40,7 +40,77 @@
       "doNot": [
         "严禁允许点击背景遮罩层直接静默关闭（maskClosable=false）",
         "标题必须中立交代对象，描述必须交代后果与不可逆性",
-        "主确认按钮严禁默认聚焦（防回车误触）"
+        "主确认按钮严禁默认聚焦（防回车误触）；提交前保留 Esc 安全取消，提交进行中锁定重复激活与关闭出口直到失败恢复"
+      ]
+    },
+    {
+      "name": "Select",
+      "category": "primitive",
+      "layoutRole": "form-value-selector",
+      "useWhen": ["在表单或筛选区从 >= 5 个互斥选项中选值并回显在带边框控件内等待提交或过滤（> 10 项配搜索）"],
+      "avoidWhen": [
+        "仅 2–4 个互斥选项（改用 Radio 平铺或 Switch）",
+        "触发导出、删除、去设置等即时命令（改用 Dropdown）",
+        "出生年月日等用户熟知可直接输入的数据（改用直输或粘贴校验）"
+      ],
+      "doNot": [
+        "严禁把筛选选值的 Select 与执行动作的 Dropdown 混穿同一种触发外观",
+        "展开面板高度须随可用视口、安全区与软键盘受控可滚动，不得遮挡触发器或溢出屏幕"
+      ]
+    },
+    {
+      "name": "Dropdown",
+      "category": "composite",
+      "layoutRole": "command-action-menu",
+      "useWhen": ["由纯文字或图标触发的一组即时命令或导航动作（如表格行尾“更多”导出、禁用、删除）"],
+      "avoidWhen": [
+        "需要回显已选值并随表单/筛选提交（改用 Select）",
+        "选项仅剩 1–2 个高频项（直接平铺为 Ghost 按钮）"
+      ],
+      "doNot": [
+        "严禁模仿带框 Select 回填点击后的动作名称",
+        "高危不可逆命令不可跳过 ConfirmDialog 二次确认"
+      ]
+    },
+    {
+      "name": "ActionSheet",
+      "category": "feedback",
+      "layoutRole": "mobile-bottom-action-list",
+      "useWhen": ["移动端点击后从底部滑出的一组扁平即时命令选择（如拍照、从相册选择、退出登录）"],
+      "avoidWhen": [
+        "需要拖拽分段或连续浏览复杂内容（改用 Bottom Sheet）",
+        "桌面宽屏表格行操作（用 Dropdown / Popconfirm）"
+      ],
+      "doNot": [
+        "严禁缺少底行独立分离的“取消”入口",
+        "退出登录、清空等危险动作必须标红并在必要时衔接 ConfirmDialog"
+      ]
+    },
+    {
+      "name": "Snackbar",
+      "category": "feedback",
+      "layoutRole": "reversible-undo-banner",
+      "useWhen": ["删除草稿、归档、移出列表等可逆操作完成后，在底部弹出轻提示并提供可点击“撤销”恢复原状态"],
+      "avoidWhen": [
+        "彻底不可逆的高危破坏动作（用 ConfirmDialog）",
+        "需要阻断并停留等待修正的字段校验错误（用 Inline Alert）"
+      ],
+      "doNot": [
+        "严禁只挂“已删除”文案而不提供真实可用的撤销恢复逻辑与键盘可聚焦入口"
+      ]
+    },
+    {
+      "name": "SplitPane",
+      "category": "composite",
+      "layoutRole": "resizable-dual-pane",
+      "useWhen": ["AI 对话工作台、代码/文档双栏预览等需要用户自主调节左右视口比例的双栏布局"],
+      "avoidWhen": [
+        "移动端单栏窄屏（改为抽屉或二级页切换）",
+        "无需对比或调宽的普通单列页面"
+      ],
+      "doNot": [
+        "严禁在拖动分割条时任由嵌入式 iframe 吞掉指针事件导致卡死（拖动期间须加透明命中遮罩）",
+        "严禁缺少 Esc 取消还原拖前比例、双击复位及收起后的重新展开入口"
       ]
     },
     {
@@ -131,7 +201,7 @@
         "仅单个小模块局部加载（用 Spinner 转圈）",
         "加载耗时 < 1 秒（直接呈现，避免闪烁）",
         "高度动态不定的瀑布流或长文本（改用局部 Spinner）",
-        "耗时 > 10 秒的长任务（改用带进度与取消出口的进度条）"
+        "耗时 > 10 秒的长任务（展示可观测进度或实际处理阶段，并提供取消出口）"
       ],
       "doNot": [
         "占位骨架结构严禁与终态布局相差过大导致加载完成后页面剧烈跳动",

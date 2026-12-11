@@ -48,7 +48,7 @@ flowchart LR
     S2 --> S3["3. 否定判据<br/>7 大 avoidWhen"]
     S3 --> S4["4. 原子与盒模型<br/>6 态 / 安全盒 / 动效"]
     S4 --> S5["5. 工程与 i18n<br/>语义 DOM / a11y / 安全"]
-    S5 --> S6["6. 减法与闭环验收<br/>42 项走查 + 探针 + 脚本"]
+    S5 --> S6["6. 减法与闭环验收<br/>48 项走查 + 探针 + 脚本"]
 ```
 
 ---
@@ -78,7 +78,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | **① 量级不匹配** | 2–4 个选项塞进 `Select`；超 1.5 屏长表单塞进 `Modal` | `< 5` 项用 `Radio` 平铺；超长录入改用 `Drawer` 或独立表单页 |
 | **② 频次不匹配** | 高频行内轻操作反复弹出全屏 `Modal` 阻断动线 | 高频单项确认改用 `Popconfirm` 气泡确认 |
-| **③ 时长阈值** | `< 1s` 闪现骨架屏；`> 10s` 任务只给无尽转圈 | `< 1s` 直接呈现；`1–3s` 按钮内 Spin；`> 10s` 给进度百分比与取消出口 |
+| **③ 时长阈值** | `< 1s` 闪现骨架屏；`> 10s` 任务只给无尽转圈 | `< 1s` 直接呈现；`1–3s` 按钮内 Spin；`> 10s` 展示可观测进度或实际处理阶段，并提供取消出口 |
 | **④ 重要性错配** | 关键报错藏在 `Tooltip`；普通表单校验弹全局大弹窗 | 关键信息直接外露；字段错误紧贴输入框下方；高危删除必须上 `ConfirmDialog` |
 | **⑤ 语义错位** | 原地触发动作写成 `<a>`；需整表提交的开关用 `Switch` | 原地改状态用 `Button`，跨路由跳转用链接；即时生效用 `Switch`，随表提交用 `Checkbox` |
 | **⑥ 结构前提不成立** | 需频繁横向比对的数据强拆进 `Tabs`；不定高瀑布流套骨架屏 | 需比对改为垂直平铺；动态高度区块改用局部 Spin |
@@ -110,7 +110,7 @@ flowchart LR
 - **Switch / Checkbox / Radio 严格三分（EP25）**：拨即生效用 `Switch`，禁入需点保存的长表单，标签保持正向陈述；多选与单项协议用 `Checkbox`，默认不勾并支持半选 `indeterminate`；两个以上互斥项用 `Radio`，必设默认项，否定选择使用明确的“不需要”选项。
 - **光学居中三处修正（EP27）**：播放三角按视觉重心居中，圆/方混排避免机械对齐，按钮文字用 CSS `text-box: trim-both cap alphabetic` 裁切上下余白。
 - **深色模式四铁律与阴影四参数（EP28/29）**：使用深灰而不是纯黑，越靠前的层级越亮，语义色单独配置暗色版本且对比度 $\ge 4.5:1$，白底图片在暗色模式下降亮度；浮层阴影统一采用顶部单光源（X=0, Y>0）、Blur > Y、Spread $\le 0$、单层纯黑不透明度 $\le 20\%$ 或用底色降明度。
-- **标准区块术语与加载/空态边界（EP30/32）**：对齐网页与产品页的 10 大标准区块和 HTML 语义标签，整页加载用骨架屏、局部加载用转圈，`< 1s` 不显示加载态，`> 10s` 使用进度条和取消出口，空状态禁止纯白留空。
+- **标准区块术语与加载/空态边界（EP30/32）**：对齐网页与产品页的 10 大标准区块和 HTML 语义标签，整页加载用骨架屏、局部加载用转圈，`< 1s` 不显示加载态，`> 10s` 展示可观测进度或实际处理阶段，并提供取消出口，空状态禁止纯白留空。
 
 ### 7. 跨端界面零件术语库、表面模态路由与通用前端工程底线
 
@@ -272,7 +272,7 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
 python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 42 项完整人工走查。
+> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 48 项完整人工走查。
 
 **退出码语义**：
 
@@ -343,7 +343,7 @@ jielv/
     │   ├── 04-composite-components.md            # DataGrid 对齐与横滚隔离、FilterPanel、五态与加载边界
     │   ├── 05-page-templates-and-archetypes.md   # 六大业务页面骨架、查询与看板闭环、跨端断点与 Web 10 区块
     │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据、高频反模式与出海 i18n/RTL 红线
-    │   ├── 07-design-system-audit-checklist.md   # 42 项跨端视觉、盒模型、模态、动效、i18n、无障碍与前端工程硬门禁
+    │   ├── 07-design-system-audit-checklist.md   # 48 项跨端视觉、盒模型、模态、AI 交互、拓扑、口径、i18n、无障碍与前端工程硬门禁
     │   ├── 08-cross-platform-ui-terminology.md   # 即时通讯/小程序/信息流与移动端高频零件、触控热区与 Web 10 区块词典
     │   └── 09-frontend-engineering-essentials.md # 语义 DOM、溢出/sticky/层叠上下文/min-w-0、异步防重、CLS、WCAG、安全与 AX 排障
     ├── templates/                                # React、Vue、Angular、Svelte 参考组件与独立色板模板

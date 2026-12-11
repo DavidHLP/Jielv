@@ -48,7 +48,7 @@ flowchart LR
     S2 --> S3["3. Apply AvoidWhen<br/>7 Negative Criteria"]
     S3 --> S4["4. Controls & Box Model<br/>6 States / Safe Box / Motion"]
     S4 --> S5["5. Engineering & i18n<br/>DOM / a11y / Security"]
-    S5 --> S6["6. Subtract & Verify<br/>42 Gates + Probe + Linter"]
+    S5 --> S6["6. Subtract & Verify<br/>48 Gates + Probe + Linter"]
 ```
 
 ---
@@ -78,7 +78,7 @@ Encoded in [`references/06-component-priority-and-anti-patterns.md`](./skills/ji
 | :--- | :--- | :--- |
 | **1. Volume Mismatch** | 2–4 options stuffed into a `Select`; multi-screen forms jammed into a `Modal` | Use inline `Radio` for `< 5` options; move long forms to a `Drawer` or dedicated Form Page |
 | **2. Frequency Mismatch** | Full-screen blocking `Modal` for high-frequency inline row actions | Use lightweight `Popconfirm` to preserve pointer flow |
-| **3. Duration Thresholds** | Skeleton flash for `< 1s` loads; endless spinner for `> 10s` jobs | Render directly `< 1s`; button spinner for `1–3s`; percentage progress + cancel/background exit for `> 10s` |
+| **3. Duration Thresholds** | Skeleton flash for `< 1s` loads; endless spinner for `> 10s` jobs | Render directly `< 1s`; button spinner for `1–3s`; measured progress or the current stage + cancel/background exit for `> 10s` |
 | **4. Importance Mismatch** | Hiding critical errors inside a `Tooltip`; popping a modal for inline field errors | Keep critical states visible; place field errors directly beneath inputs; require `ConfirmDialog` for destructive actions |
 | **5. Semantic Mismatch** | In-place state mutations built as `<a>`; deferred form flags built as `Switch` | Use `Button` for actions and links for navigation; `Switch` for immediate toggles, `Checkbox` for form submission |
 | **6. Broken Structure Assumptions** | Splitting side-by-side comparison data into `Tabs`; putting skeletons on dynamic-height feeds | Lay comparable data out vertically; use localized spinners for variable-height blocks |
@@ -274,7 +274,7 @@ Following [`SKILL.md`](./skills/jielv/SKILL.md#自动化校验脚本-lint-script
 python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 42-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md).
+> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 48-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md).
 
 **Exit Codes**:
 
@@ -345,7 +345,7 @@ jielv/
     │   ├── 04-composite-components.md            # DataGrid alignment & scroll isolation, FilterPanel, 5 states
     │   ├── 05-page-templates-and-archetypes.md   # 6 business page archetypes, query/dashboard loop & Web 10-piece anatomy
     │   ├── 06-component-priority-and-anti-patterns.md # 7 negative criteria, anti-patterns & i18n/RTL redlines
-    │   ├── 07-design-system-audit-checklist.md   # 42-item visual, box-model, mode, motion, i18n, a11y & engineering checklist
+    │   ├── 07-design-system-audit-checklist.md   # 48-item visual, box-model, mode, AI UI, topology, i18n, a11y & engineering checklist
     │   ├── 08-cross-platform-ui-terminology.md   # Chat/mini-program/feed & mobile UI parts, touch targets & Web 10-piece glossary
     │   └── 09-frontend-engineering-essentials.md # Semantic DOM, overflow/sticky/stacking/min-w-0, async, CLS, WCAG, security & AX
     ├── templates/                                # React, Vue, Angular, Svelte templates & standalone palette spec
