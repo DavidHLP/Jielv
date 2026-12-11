@@ -10,8 +10,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](./LICENSE)
 [![AI Clients](https://img.shields.io/badge/Clients-Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Antigravity%20%7C%20Codex-059669?style=flat-square)](#快速开始与客户端安装)
-[![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-六大经典业务页面骨架)
-[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-36%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#自动化设计规则校验)
+[![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-9-4f46e5?style=flat-square)](#1-六大经典业务页面骨架)
+[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-42%20Checklist%20%2B%2013%20Lint%20Rules-d97706?style=flat-square)](#自动化设计规则校验)
 
 [为什么需要](#为什么需要这个-skill) · [执行闭环](#执行闭环) · [核心能力](#核心能力) · [快速安装](#快速开始与客户端安装) · [自动化校验](#自动化设计规则校验) · [仓库结构](#仓库结构与使用前提)
 
@@ -44,11 +44,11 @@ AI 从来不缺写代码的能力，它真正缺少的是成体系的 **「设�
 
 ```mermaid
 flowchart LR
-    S1["1. 术语与需求对齐<br/>端侧 / 零件词典"] --> S2["2. 结构与骨架匹配<br/>10 区块 / 6 原型 / 容器"]
+    S1["1. 模态判定与术语<br/>Mode A-E / 零件词典"] --> S2["2. 线框重力与骨架<br/>频次权重 / 业务与转化原型"]
     S2 --> S3["3. 否定判据<br/>7 大 avoidWhen"]
-    S3 --> S4["4. 原子与视觉<br/>6 态 / 深色 / 光学"]
+    S3 --> S4["4. 原子与盒模型<br/>6 态 / 安全盒 / 动效"]
     S4 --> S5["5. 工程与 i18n<br/>语义 DOM / a11y / 安全"]
-    S5 --> S6["6. 闭环验收<br/>36 项走查 + 脚本审计"]
+    S5 --> S6["6. 减法与闭环验收<br/>42 项走查 + 探针 + 脚本"]
 ```
 
 ---
@@ -112,10 +112,11 @@ flowchart LR
 - **深色模式四铁律与阴影四参数（EP28/29）**：使用深灰而不是纯黑，越靠前的层级越亮，语义色单独配置暗色版本且对比度 $\ge 4.5:1$，白底图片在暗色模式下降亮度；浮层阴影统一采用顶部单光源（X=0, Y>0）、Blur > Y、Spread $\le 0$、单层纯黑不透明度 $\le 20\%$ 或用底色降明度。
 - **标准区块术语与加载/空态边界（EP30/32）**：对齐网页与产品页的 10 大标准区块和 HTML 语义标签，整页加载用骨架屏、局部加载用转圈，`< 1s` 不显示加载态，`> 10s` 使用进度条和取消出口，空状态禁止纯白留空。
 
-### 7. 跨端界面零件术语库与通用前端工程底线
+### 7. 跨端界面零件术语库、表面模态路由与通用前端工程底线
 
-- **跨端界面零件词典（`glossary.manifest.json` + `references/08`）**：沉淀口语描述到专业零件名的机器可读映射与平台硬规则——覆盖聊天**输入状态提示**（双向推送、空闲隐藏）、**上下文菜单**（长按/右键仅放当前项操作，且所有操作须在显性界面可达）、通讯录**字母索引条**（有索引时行尾严禁再放小箭头防误触）、小程序右上角**胶囊按钮**（不可改内容、仅切深浅色、必须预留占位并防邻近按钮抢点），以及信息流/移动端高频零件（**骨架屏 `Skeleton`**、优先自动更新的**下拉刷新 `Pull to Refresh`**、同层切换的**标签页 `Tabs`**、底部常驻不可隐藏的**标签栏 `Tab Bar`**、$\le 10$ 点上限的**页面指示器 `Page Control`**、一句话说明+第一步按钮的**空状态 `Empty State`** 与视觉小热区大/消灭死区/防手势打架的**触控热区 `Touch Target`**）。
-- **通用前端工程、无障碍、安全与 AX 排障（`references/09`）**：覆盖动作 `<button>` 与跳转 `<a>` 分离、`overflow` 防裁投影与破坏 `sticky`、层叠上下文陷阱与 Flex `min-w-0` 防撑爆、异步提交幂等防重与 `AbortController` 竞态清理、Core Web Vitals 防 CLS 抖动、WCAG 2.1 AA 焦点与对比度、防 XSS 注入与零前端密钥硬编码，以及 AI 协作防上下文退化三把刀排障协议。
+- **表面模态分级与吐槽编译器（`design-dna.manifest.json`）**：先将界面判定为 `Mode A（后台作业台）`、`Mode B（Fogg 高转化入口）`、`Mode C（内容/控端首页）`、`Mode D（AI 对话工作台）` 或 `Mode E（品牌叙事/票券）`，解耦恒定结构不变量与可变美学基因，防止“AI 味”和跨模态装饰污染，并支持将口语审美吐槽双向编译为可执行工程动作。
+- **跨端界面零件词典（`glossary.manifest.json` + `references/08`）**：沉淀口语描述到专业零件名的机器可读映射与平台硬规则——覆盖聊天**输入状态提示**、**上下文菜单**、通讯录**字母索引条**、小程序**胶囊按钮**、信息流/移动端高频零件（**骨架屏**、**下拉刷新**、**标签页 `Tabs`**、**标签栏 `Tab Bar`**、**页面指示器 `Page Control`**、**空状态**、**触控热区**），以及 AI 原生与动效新零件（**快捷指令标签 `Prompt Chips`**、**共享元素转场 `Shared Element Transition`**、**结构化状态卡 `Structured Insight Card`**、**紧凑榜单 `Compact Ranking List`**）。
+- **盒模型容量、减法预算与双模态探针（`references/01` / `02` / `05` / `09`）**：文本盒高按 `line-height` 计、输入框按最大字符数算宽、图标置于三档安全盒并禁系统 Emoji 图标、初稿后执行减法降噪轮（首屏焦点 $\le 2$、强调色 $\le 10\%$）；并涵盖动作 `<button>` 与跳转 `<a>` 分离、`overflow`/`sticky`/层叠上下文/`min-w-0`、幂等防重、防 CLS、WCAG 2.1 AA、安全红线与截图“3 秒眯眼测试”等双模态验收探针。
 
 ---
 
@@ -271,7 +272,7 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
 python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 36 项完整人工走查。
+> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 42 项完整人工走查。
 
 **退出码语义**：
 
@@ -282,7 +283,7 @@ python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/
 | `2` | 目标路径不存在、文件类型不受支持，或目录中未找到受支持的源码文件 |
 
 <details>
-<summary>查看内置的 11 条自动化校验规则（DS-001 ~ DS-011）</summary>
+<summary>查看内置的 13 条自动化校验规则（DS-001 ~ DS-013）</summary>
 
 | 规则 ID | 级别 | 检查项 |
 | :---: | :---: | :--- |
@@ -297,6 +298,8 @@ python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/
 | `DS-009` | `WARNING` | 裸写 `outline-none` 且缺失 `focus-visible:ring` 键盘聚焦环 |
 | `DS-010` | `WARNING` | CSS、React `boxShadow` 或 Tailwind 任意值中单层纯黑 RGB 阴影的不透明度超过 20% |
 | `DS-011` | `WARNING` | 深色模式裸用纯黑背景，破坏层级与阴影可见度 |
+| `DS-012` | `WARNING` | 按钮、导航链接或标签控件内混入系统彩色 Emoji 充当功能图标 |
+| `DS-013` | `WARNING` | 单行文本输入框写死极窄固定像素宽度（如 `w-16`），忽略字符容量框律 |
 
 </details>
 
@@ -331,6 +334,7 @@ jielv/
     ├── SKILL.md                                  # 按需检索路由表、6 步工作流与全端底层红线
     ├── LICENSE
     ├── components.manifest.json                  # 机器可读组件清单、否定判据与页面原型契约
+    ├── design-dna.manifest.json                  # 表面模态（Mode A-E）、Theme DNA 契约与吐槽编译器
     ├── glossary.manifest.json                    # 机器可读跨端界面零件与口语别名词典
     ├── references/                               # 模块化深度规范库（按需检索）
     │   ├── 01-design-tokens-and-foundations.md   # 色彩、深色模式、0.5px 微边框、连续曲率圆角、光学居中、动效物理与排版
@@ -339,7 +343,7 @@ jielv/
     │   ├── 04-composite-components.md            # DataGrid 对齐与横滚隔离、FilterPanel、五态与加载边界
     │   ├── 05-page-templates-and-archetypes.md   # 六大业务页面骨架、查询与看板闭环、跨端断点与 Web 10 区块
     │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据、高频反模式与出海 i18n/RTL 红线
-    │   ├── 07-design-system-audit-checklist.md   # 36 项跨端视觉、触控、动效、看板、i18n、无障碍与前端工程交付硬门禁
+    │   ├── 07-design-system-audit-checklist.md   # 42 项跨端视觉、盒模型、模态、动效、i18n、无障碍与前端工程硬门禁
     │   ├── 08-cross-platform-ui-terminology.md   # 即时通讯/小程序/信息流与移动端高频零件、触控热区与 Web 10 区块词典
     │   └── 09-frontend-engineering-essentials.md # 语义 DOM、溢出/sticky/层叠上下文/min-w-0、异步防重、CLS、WCAG、安全与 AX 排障
     ├── templates/                                # React、Vue、Angular、Svelte 参考组件与独立色板模板

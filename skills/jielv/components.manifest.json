@@ -193,6 +193,38 @@
         "严禁堆砌超过约 10 个圆点（Apple HIG）",
         "严禁缺少当前页实心高亮区分，导致无法分辨正在浏览哪一页"
       ]
+    },
+    {
+      "name": "PromptChips",
+      "category": "composite",
+      "layoutRole": "ai-composer-quick-triggers",
+      "useWhen": ["AI 助手或对话工作台输入框紧上方，以带图标胶囊标签提供高频快捷指令，降低冷启动输入门槛"],
+      "avoidWhen": ["常规 B 端确定性表单页", "将长段说明书塞进胶囊标签"],
+      "doNot": [
+        "严禁在 AI 助手冷启动时只放空输入框不给快捷指令引导",
+        "严禁用系统彩色 Emoji 替代统一的线性图标"
+      ]
+    },
+    {
+      "name": "StructuredInsightCard",
+      "category": "composite",
+      "layoutRole": "ai-structured-state-surface",
+      "useWhen": ["AI 对话界面中需要独立呈现或持续跟踪的每日摘要、提醒、参数确认与任务快照"],
+      "avoidWhen": ["普通闲聊问答句子（应使用对话气泡）", "与纯文本 Markdown 气泡混杂在一起难以扫读"],
+      "doNot": [
+        "严禁把需要用户直接确认、勾选或高频复查的结构化状态埋进长段对话气泡中"
+      ]
+    },
+    {
+      "name": "CompactRankingList",
+      "category": "composite",
+      "layoutRole": "compact-top-ranking-feed",
+      "useWhen": ["内容消费或媒体产品首页需要同时呈现 Top 1-3 强视觉高亮与后续榜单列表"],
+      "avoidWhen": ["后台精确多列财务数据对账（用 DataGrid）"],
+      "doNot": [
+        "严禁将 Top 1-3 纵向厚重堆叠挤占大半个首屏，应横向或阶梯紧凑排布放大封面",
+        "严禁把下方榜单正文字号压小到不可读（保持 >= 12px-14px）"
+      ]
     }
   ],
   "pageArchetypes": [
@@ -201,6 +233,9 @@
     "StandardDetailPage",
     "MetricDashboardWorkbench",
     "SystemSettingsPage",
-    "ExceptionResultPage"
+    "ExceptionResultPage",
+    "ConversionTaskHomePage",
+    "ContentControlHomePage",
+    "AIAssistantWorkspacePage"
   ]
 }

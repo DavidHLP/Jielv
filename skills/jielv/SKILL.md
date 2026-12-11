@@ -1,13 +1,35 @@
 ---
 name: jielv
-description: "Jielv（界律）：全局通用前端专业知识与跨端 UI/UX 设计系统底座（Web、移动端、小程序、落地页、聊天协作与管理后台全端通用）。汇聚跨端界面零件标准术语与口语映射（输入状态提示、上下文菜单、字母索引条、小程序胶囊、骨架屏、下拉刷新、标签页/标签栏、页面指示器、空状态、触控热区与网页 10 大区块）、组件选型否定判据(avoidWhen/doNot)、弹窗抽屉模态解耦、深色模式/光学精微/连续曲率与弹簧动效、看板分析闭环、国际化/无障碍与通用前端工程及 AX 排障底线，并内置多框架参考模板与静态审计脚本。用于任意前端页面设计、组件搭建、代码审查、原型还原，或供其他 Skill 共享获取前端专业知识。"
-version: 1.0.0
-tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, components, a11y, i18n, web-engineering]
+description: "Jielv（界律）：全局通用前端专业知识与跨端 UI/UX 设计系统底座（Web、移动端、小程序、落地页、AI 助手与管理后台全端通用）。提供产品表面模态分级（Mode A-E）与结构不变量/Theme DNA 解耦、跨端界面零件术语映射（输入状态提示、上下文菜单、字母索引条、小程序胶囊、骨架屏、下拉刷新、Tabs/Tab Bar、Page Control、Empty State、Prompt Chips、共享元素转场与网页 10 大区块）、组件选型否定判据(avoidWhen/doNot)、盒模型容量与光学/深色/弹簧动效、Fogg 转化与看板闭环、减法视觉熵预算、出海 i18n/a11y/AX 多模态排障底线，并内置多框架参考模板与静态审计脚本。用于任意前端页面设计、组件搭建、代码审查、原型还原，或供其他 Skill 共享获取前端专业知识。"
+version: 2.0.0
+tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, components, ai-ui, a11y, i18n, web-engineering]
 ---
 
 # Jielv（界律）· 全局通用前端专业知识与 UI/UX 设计系统底座
 
-本 Skill 是面向所有 AI 编程助手（Agent、Claude Code、Cursor、Windsurf、Codex 等）以及**其他任意 Skill 共享调用**的通用前端专业知识底座，覆盖 Web 官网、移动 App、微信小程序、即时通讯、SaaS 与企业后台等全端场景。一切向 **Linear 与 Apple Notes 的极致简洁**看齐：简单目的、简单架构、简单设计、简单实现；每个决策必须同时提升 **UX（用户体验）、DX（开发者体验）与 AX（智能体体验）**。
+本 Skill 是面向所有 AI 编程助手（Agent、Claude Code、Cursor、Windsurf、Codex 等）以及**其他任意 Skill 共享调用**的通用前端专业知识底座，覆盖 Web 官网、移动 App、微信小程序、AI 助手、即时通讯、SaaS 与企业后台等全端场景。设计底层坚持**“结构不变量恒定，表面美学按业务模态生长”**：每个决策必须同时提升 **UX（用户体验）、DX（开发者体验）与 AX（智能体体验）**。
+
+---
+
+## 高阶元协议与产品表面模态路由 (Meta-Protocol & Surface Mode Router)
+
+### 0. 先定模态与基因，再写一行代码（禁止跨模态污染）
+
+每次启动界面生成或重构任务前，先对照 [`design-dna.manifest.json`](./design-dna.manifest.json) 判定当前表面属于哪一模态，**严格隔离表现力预算**：
+
+| 表面模态 | 典型场景 | 表面美学与动效预算 | 严格禁令 |
+| :--- | :--- | :--- | :--- |
+| **Mode A · 作业台与后台型** | 列表、表单、审批、权限、财务、监控看板 | 纯平微边框 + 单强调色 + 字号 $\le 4$ 档 + 轻量过渡（$\le 120\text{ms}$） | 严禁卡片套卡片、装饰插画、异形容器、渐变卡片与阻塞式转场 |
+| **Mode B · 转化与任务入口型** | 下单首页、配送/预约入口、SaaS 试用/定价页 | **Fogg 模型**：优惠与最快时效承诺前置在输入框上方 + 细分能力与微提示 + 压缩 Header | 严禁长导航栏与营销横幅把核心下单表单挤出首屏 |
+| **Mode C · 内容消费与数字控制中心** | 读书/活动首页、车控/IoT 控制中心、榜单页 | 频次四层重力场 + 视觉主体突出 + 首页紧凑摘要（详情下沉二级页）+ 榜单 Top 1–3 横向省高 | 严禁全字段瀑布流平铺；顶部渐变须留足文字对比隔离高度 |
+| **Mode D · AI 原生对话与助手工作台** | AI Copilot、智能助手、Agent 对话台 | 零空白冷启动（情感欢迎 + 独立结构化状态卡 + 输入框上方带图标 `Prompt Chips`）+ 流式防抖 | 严禁把结构化提醒/确认塞进纯文本气泡；严禁冷启动只有空白输入框 |
+| **Mode E · 品牌叙事与强语义活动卡** | 官网首屏 Hero、活动专题、电子票券/凭证 | 允许大字叠压（配 Scrim $\ge 4.5:1$）、超近景边缘裁切、Halftone 网点、语义异形容器与焦点跳色（$\le 2$ 张） | **严禁渗入 Mode A 的数据表格与常规业务表单** |
+
+### 1. 四步元执行纪律
+1. **线框先行定重力**：先确定首屏 1–4 区面积分配与高频入口位置，再写样式；禁止低频图表压过高频核心动作。
+2. **参考图组件级拆解 $\rightarrow$ Token 契约先行**：若提供参考图或“高级感”等模糊形容词，先拆解为容器边角、版式比例、字体/`tabular-nums`、色值角色映射（`Theme DNA`）再编码；人类口语吐槽直接查 `feedbackCompiler` 编译为工程动作。
+3. **减法降噪轮 (Subtraction Pass)**：初稿完成后执行一轮“只删不加”——删掉不增加信息量的底色、边框、副标题与装饰图标；首屏竞争焦点 $\le 2$、强调色面积 $\le 10\%$。
+4. **双模态自检闭环**：代码静态校验之外，结合渲染截图“3 秒眯眼测试”与 DOM 盒模型/对比度/极值字符探针验收。
 
 ---
 
@@ -17,15 +39,16 @@ tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, compo
 
 | 任务分支 / 触发信号 | 优先读取 | 解决什么问题 |
 | --- | --- | --- |
-| 口语界面描述映射为专业零件名；聊天、通讯录、信息流、移动端、微信小程序或落地页区块 | [`glossary.manifest.json`](./glossary.manifest.json) + [`references/08-cross-platform-ui-terminology.md`](./references/08-cross-platform-ui-terminology.md) | 消除 AX 指代歧义；落实输入状态提示、上下文菜单、字母索引条、小程序胶囊、骨架屏/下拉刷新/Tabs/Tab Bar/Page Control/空状态/触控热区与 Web 10 区块红线 |
-| 色彩、深色模式、0.5px 微边框、同心/连续曲率圆角、光学居中、阴影四参数、动效物理与去 AI 味 | [`references/01-design-tokens-and-foundations.md`](./references/01-design-tokens-and-foundations.md) | 视觉物理法则、深色模式四铁律、光学居中 3 处修正、连续曲率圆角、弹簧动效与字体样式克制 |
-| 按钮、Switch/Checkbox/Radio/Select、Badge/红点与移动端触控热区 | [`references/02-primitive-components.md`](./references/02-primitive-components.md) | Button 五层级与 6 态、Switch/Checkbox/Radio 三分法、Badge 浅底深字与 99+ 点进即消红点、触控热区/防死区/触觉反馈 |
+| 判定产品模态 Mode A–E、反推 Theme DNA 契约或把口语吐槽编译为改版指令 | [`design-dna.manifest.json`](./design-dna.manifest.json) | 防止跨模态污染、先契约后编码、把“AI 味/太乱/太生硬”翻译成精确工程动作 |
+| 口语界面描述映射为专业零件名；聊天、通讯录、信息流、AI 零件、移动端或小程序 | [`glossary.manifest.json`](./glossary.manifest.json) + [`references/08-cross-platform-ui-terminology.md`](./references/08-cross-platform-ui-terminology.md) | 消除 AX 指代歧义；落实输入态、上下文菜单、索引条、胶囊、`Prompt Chips`、共享元素转场、结构卡、紧凑榜单、触控热区与 Web 10 区块 |
+| 色彩、深色模式、微边框、盒模型、减法预算、因果转场与 Mode E 表现力 | [`references/01-design-tokens-and-foundations.md`](./references/01-design-tokens-and-foundations.md) | 不变量 vs 基因解耦、减法视觉熵预算、盒模型占位几何、因果错峰转场、弹簧动效与 Mode E 边界 |
+| 按钮、Switch/Checkbox/Radio/Select、图标安全盒、输入框容积与触控热区 | [`references/02-primitive-components.md`](./references/02-primitive-components.md) | Button 6 态、控件三分法、Badge 与红点、图标三档 Safe Box 与禁 Emoji、输入框字数算宽、触控热区 |
 | 弹窗、抽屉、底部面板、气泡确认、高危操作阻力与列表进详情 | [`references/03-overlays-dialog-drawer.md`](./references/03-overlays-dialog-drawer.md) | 模态≠阻断、浮层选型决策树、Bottom Sheet 三分屏、`maskClosable={false}` |
 | 数据表格、筛选栏、描述列表、批量浮条、导入流与五态/加载边界 | [`references/04-composite-components.md`](./references/04-composite-components.md) | 表格三向对齐与横滚隔离、五态全覆盖、`<1s`/`>10s` 加载与空态边界 |
-| 通用业务页面骨架、数据查询架构、看板联动下钻、跨端响应式断点与 Web 10 大区块 | [`references/05-page-templates-and-archetypes.md`](./references/05-page-templates-and-archetypes.md) | 6 大常见页面原型、查询分层与时间/树多选防呆、看板分析闭环、跨端断点与官网 10 区块语义 |
+| 业务页面骨架、Fogg 转化首页、内容/控端首页、AI 助手工作台、跨页连续性与 Web 10 区块 | [`references/05-page-templates-and-archetypes.md`](./references/05-page-templates-and-archetypes.md) | 6 大业务原型 + Mode B/C/D 原型、查询与看板闭环、跨页面状态连续性、跨端断点与官网 10 区块 |
 | 组件选型否定判据、高频反模式、出海 i18n 与 RTL 镜像 | [`references/06-component-priority-and-anti-patterns.md`](./references/06-component-priority-and-anti-patterns.md) + [`components.manifest.json`](./components.manifest.json) | 7 大 `avoidWhen` 退出条件、短词膨胀与伪本地化压测、音标防削顶、RTL 逻辑属性与 5 大 LTR 特例 |
-| 语义 HTML、CSS 滚动/`sticky`/层叠上下文/`min-w-0`、异步防重、CLS、无障碍、安全与 AX 排障 | [`references/09-frontend-engineering-essentials.md`](./references/09-frontend-engineering-essentials.md) | `<button>`/`<a>` 分离、层叠上下文与 Flex 防撑爆、幂等防重、XSS/零密钥底线与 AI 三把刀排障协议 |
-| 交付前系统走查与验收 | [`references/07-design-system-audit-checklist.md`](./references/07-design-system-audit-checklist.md) | 36 项跨端视觉、触控、动效、看板、i18n、无障碍与前端工程硬门禁 |
+| 语义 HTML、CSS 滚动/`sticky`/层叠上下文/`min-w-0`、异步防重、CLS、无障碍、安全与 AX 双模态排障 | [`references/09-frontend-engineering-essentials.md`](./references/09-frontend-engineering-essentials.md) | `<button>`/`<a>` 分离、层叠上下文与 Flex 防撑爆、幂等防重、XSS/零密钥底线与 AX 多模态验收探针 |
+| 交付前系统走查与验收 | [`references/07-design-system-audit-checklist.md`](./references/07-design-system-audit-checklist.md) | 42 项跨端视觉、盒模型、模态隔离、Fogg/AI UI、动效、i18n、无障碍与前端工程硬门禁 |
 
 ---
 
@@ -34,72 +57,69 @@ tags: [jielv, frontend, design-system, ui-ux, cross-platform, terminology, compo
 接收到前端页面生成、修改或代码审查需求时，按需走通以下六步：
 
 ```text
-[步骤 1: 需求解构与术语对齐] ──► 明确端侧平台、核心角色与标准零件名 (glossary + references/08)
+[步骤 1: 模态判定与术语对齐] ──► 定 Mode A-E 与 Theme DNA 契约，对齐标准零件名 (design-dna + glossary + references/08)
         │
-[步骤 2: 结构与骨架匹配]    ──► 选定页面结构：落地页 10 区块 / 6 大通用业务骨架 / 移动与小程序容器 (references/05 & 08)
+[步骤 2: 线框重力与骨架匹配] ──► 先画线框定高频优先级，选定页面骨架与跨页连续路径 (references/05 & 09)
         │
-[步骤 3: 选型否定判据]      ──► 执行 7 大 avoidWhen 与浮层决策树：Modal vs Drawer vs Sheet vs Page (references/03 & 06)
+[步骤 3: 选型否定判据]       ──► 执行 7 大 avoidWhen 与浮层决策树：Modal vs Drawer vs Sheet vs Page (references/03 & 06)
         │
-[步骤 4: 原子与视觉约束]    ──► 坚守 Button 6 态、Switch/Checkbox/Radio、深色模式、光学居中与 4px 栅格 (references/01 & 02)
+[步骤 4: 原子、盒模型与视觉] ──► 坚守 Button 6 态、图标安全盒与禁 Emoji、输入框算宽、光学/深色与动效预算 (references/01 & 02)
         │
-[步骤 5: 工程、i18n 与安全] ──► 落实语义 DOM、异步防重、滚动隔离、短词膨胀、RTL、WCAG 与 XSS 底线 (references/06 & 09)
+[步骤 5: 工程、i18n 与安全]  ──► 落实语义 DOM、异步防重、滚动隔离、短词膨胀、RTL、WCAG 与 XSS 底线 (references/06 & 09)
         │
-[步骤 6: 闭环走查]          ──► 对照 36 项硬门禁走查表并按需运行静态审计脚本 (references/07)
+[步骤 6: 减法降噪与闭环验收] ──► 执行 Subtraction Pass，对照 42 项门禁、双模态渲染探针与审计脚本 (references/07 & 09)
 ```
 
 ---
 
 ## 全端通用底层硬红线 (Non-Negotiable Redlines)
 
-1. **视觉克制、动效物理与光学精微**：
-   - **页面默认平 + 0.5px 微边框**：常规卡片默认纯平，去除按钮发光与装饰性毛玻璃，用半透明微边框切分；阴影仅留给真实浮层并守住顶部单光源四参数（`X=0, Y>0`, `Blur > Y`, `Spread ≤ 0`, 单层黑透明度 `≤ 20%`），留足防 `overflow` 裁切余量。
-   - **同心/连续曲率圆角与光学居中**：满足 $R_{outer} = R_{inner} + Padding$，支持场景渐进增强 `corner-shape: squircle` / `.continuous`（微调加大半径补偿偏方观感）；播放三角按重心居中（右移约 $w/6$）、圆/方同列圆形视觉过冲、按钮文字用 `text-box: trim-both cap alphabetic` 裁切余白、弹窗锚定视口 38.2% 黄金分割位。
-   - **深色模式四铁律与弹簧动效**：深灰背景非纯黑、越靠前越亮、语义色单独配暗版（对比度 $\ge 4.5:1$）、白底图压暗；手势拖拽与浮层优先弹簧物理动画（默认 `dampingRatio = 1`、传递松手初速度、边界回弹并适配 `prefers-reduced-motion`）。
+1. **表面模态隔离、减法预算与光学精微**：
+   - **页面默认平 + 减法降噪**：Mode A 常规卡片默认纯平、仅留 `0.5px` 微边框与单一强调色；执行减法轮去掉不增加信息量的底色/副标题，控制首屏竞争焦点 $\le 2$、字号 $\le 4$ 档；阴影仅留给真实浮层并守住顶部单光源四参数（`X=0, Y>0`, `Blur > Y`, `Spread ≤ 0`, 单层黑透明度 `≤ 20%`）。Mode E 的大字叠压、边缘裁切、Halftone 与语义异形卡严禁渗入 Mode A。
+   - **盒模型占位几何与图标安全盒**：文本盒高以 `line-height` 计算；输入框宽度由最大预期字符数推导；图标置于三档安全盒（`40–80px` / `24–36px` / `12–24px`）并**严禁使用系统彩色 Emoji 充当功能图标**；渐变背景过渡区须留足文字对比安全高度。
+   - **同心/连续曲率圆角与光学居中**：满足 $R_{outer} = R_{inner} + Padding$，支持 `corner-shape: squircle` / `.continuous`；播放三角右移约 $w/6$、圆/方同列圆形视觉过冲、按钮文字用 `text-box: trim-both cap alphabetic` 裁切余白、弹窗锚定视口 38.2% 黄金分割位；深色模式四铁律（深灰非纯黑、越靠前越亮、暗版语义色 $\ge 4.5:1$、白底图压暗）。
 
-2. **交互语义与状态严肃性**：
+2. **交互语义、状态严肃性与因果动效**：
    - **主操作唯一与中立审批**：单个独立操作区最多 1 个 Primary 主按钮；“通过 / 驳回”等责任二选一采用同等次级样式。
    - **Button 6 态与选择控件三分**：按钮覆盖含 **Loading（转圈+锁点击防重）** 与 **Focus-visible（严禁裸删 `outline`）** 在内的 6 态；拨即生效用 `Switch`（禁入保存表单、禁用问句），随表提交或多选用 `Checkbox`（绑定 `<label>`、支持 `indeterminate`），互斥项用 `Radio`（必设默认项）。
    - **Badge 80% 浅底深字与五态边界**：Badge 严禁彩虹乱配色且必带业务文案；数据区块覆盖五态——`< 1s` 不闪 loading、局部小模块用 Spinner、整页固定结构用骨架屏、`> 10s` 用进度条+取消出口、空状态严禁留白。
+   - **弹簧物理与因果转场编排**：手势拖拽与浮层优先弹簧物理（默认 `dampingRatio = 1`、传递初速度、边界回弹）；非高频切页详情下钻优先共享元素转场 + `40–60ms` 错峰（总序列 $\le 300\text{ms}$）+ 收尾 `tabular-nums` 数字滚动/路径描边，返回恢复现场并适配 `prefers-reduced-motion`。
 
 3. **浮层防丢失与破坏性阻力**：
    - **模态 ≠ 阻断**：查看详情与轻编辑优先侧边抽屉 (`Drawer`) 或同页展开，保留上下文；移动端 Bottom Sheet 遵循 30%/60%/80% 三分屏法则。
    - **防手滑与高危阻力**：含录入表单或高危确认的弹层必须 `maskClosable={false}`；删除/清空/扣费使用 `ConfirmDialog`，标题中立交代对象、描述交代不可逆后果、主危险按钮禁止默认聚焦。
 
-4. **跨端高频零件与平台红线**：
-   - **输入状态提示 (`Typing Indicator`)**：聊天等实时协同场景双向推送，**无人输入时完全隐藏、什么都不显示**。
-   - **上下文菜单 (`Context Menu`)**：长按/右键唤出且仅放当前条目相关操作；因平时隐藏，**所有操作在显性界面也必须能找到**，严禁独占入口。
-   - **字母索引条 (`Index` / `Section Index`)**：通讯录等有序长列表右侧提供字母索引；**有索引的列表行尾严禁再放小箭头或其他尾置控件**防误触。
-   - **小程序胶囊按钮 (`Capsule Button`)**：每页右上角宿主常驻、不可改内容且仅切深浅色；**自定义顶栏必须空出安全占位，邻近按钮留出间距防抢点**。
-   - **信息流与移动端高频零件 (`Skeleton` / `Pull to Refresh` / `Tabs` vs `Tab Bar` / `Page Control` / `Empty State` / `Touch Target`)**：整页加载用骨架屏占位+扫光、局部用 Spinner；内容优先自动定时更新，下拉刷新仅作辅助掌控感入口；严格区分同层切换的 `Tabs`（标签页）与顶层常驻不可隐藏的 `Tab Bar`（标签栏）；`Page Control` 实心点标当前页且超过约 10 点改用数字页码；空状态必给一句话说明与第一步按钮；移动端热区遵循“视觉小、热区大”（$\ge 40\times 40\text{px}$ / 底线 $\ge 28\text{px}$）、同目的地相邻元素合并消除中间死区、边缘留约 `20dp/px` 手势缓冲。
-   - **Web 10 大标准区块与看板闭环**：落地页对齐 `<header>`/`<nav>`/`<footer>` 与 Hero（仅放顶区、CTA $\le 2$、动词开头）；数据看板支持图表联动、带面包屑的下钻退回、数据更新时间与指标口径入口，树形多选部分取消收拢为 `20选19`。
+4. **信息架构、跨端高频零件与平台红线**：
+   - **频次重力场、Fogg 转化与 AI 原生工作台**：工具/控端首页按频次分四层并把详情下沉二级页；内容/榜单页独立搜索栏、去冗余底色、Top 1–3 横向紧凑排布；下单转化页按 Fogg 模型把优惠与最快时效承诺前置输入框上方；AI 工作台实现零空白冷启动、结构化状态卡与对话气泡分离及输入框上方带图标 `Prompt Chips`。
+   - **跨端高频零件红线**：`Typing Indicator` 空闲完全隐藏；`Context Menu` 无独占入口；`Section Index` 列表行尾禁放小箭头；小程序顶栏预留 `Capsule Button` 占位；区分 `Tabs` 与常驻 `Tab Bar`；`Page Control` 超约 10 点改数字页码；`Pull to Refresh` 仅作辅助入口；移动端触控热区遵循“视觉小、热区大”（$\ge 40\times 40\text{px}$ / 底线 $\ge 28\text{px}$）、合并同目的地热区消除死区、边缘留约 `20dp/px` 手势缓冲；Web 落地页对齐 10 大区块与语义地标，看板支持联动、面包屑下钻、更新时间与口径说明。
 
-5. **出海国际化、无障碍与前端工程底线**：
-   - **短词膨胀与音标防削顶**：按钮严禁写死固定像素宽；多语言行高 $\ge 1.5$ 且慎用单行 `overflow: hidden`；RTL 用 CSS 逻辑属性，但进度条、音量、电话、代码、纯数字强制保持 LTR；数值启用 `tabular-nums`、标题启用 `text-wrap: balance`。
-   - **工程与安全底线**：动作 `<button>` 与跳转 `<a>` 分离，表单非提交按钮显式 `type="button"`；防 `overflow` 裁阴影与破坏 `sticky`，排查层叠上下文陷阱与 Flex 子项 `min-w-0` 防撑爆；异步防重与竞态丢弃；防 CLS 抖动；严禁未清洗的 XSS 注入与前端硬编码密钥；外链带 `rel="noopener noreferrer"`。
-   - **去 AI 味与 AX 精确排障**：全页单一强调色、字号 $\le 4$ 档、4px 对称网格、禁全大写小标题/斜体正文且 `font-mono` 仅留数字与代码；3 轮不对味并行出 3 版；同一问题超 5 轮未果立即新开窗口，以 DevTools 实测坐标与计算样式替代模糊形容词并在真实页面验收。
+5. **出海国际化、无障碍、前端工程与 AX 双模态排障**：
+   - **短词膨胀与音标防削顶**：按钮严禁写死固定像素宽；多语言行高 $\ge 1.5$ 且慎用单行 `overflow: hidden`；RTL 用 CSS 逻辑属性，进度条/音量/电话/代码/纯数字强制保持 LTR；数值启用 `tabular-nums`、标题启用 `text-wrap: balance`。
+   - **工程与安全底线**：动作 `<button>` 与跳转 `<a>` 分离，表单非提交按钮显式 `type="button"`；防 `overflow` 裁阴影与破坏 `sticky`，排查层叠上下文与 Flex `min-w-0` 防撑爆；异步防重与竞态丢弃；防 CLS 抖动；严禁未清洗 XSS 注入与前端硬编码密钥；外链带 `rel="noopener noreferrer"`。
+   - **AX 防退化与双模态探针**：先线框与 Token 契约再编码；3 轮不对味并行出 3 版；超 5 轮未果另开新窗口，以 DevTools 实测坐标、计算样式、截图“3 秒眯眼测试”与极值内容压测替代模糊形容词。
 
 ---
 
 ## 深度参考规范库导航 (References Index)
 
-- **基石、视觉与动效法则**：[01-design-tokens-and-foundations.md](./references/01-design-tokens-and-foundations.md)
-  - 色彩语义四层分级、深色模式四铁律、0.5px 微边框、同心/连续曲率圆角与光学居中三处修正、浮层阴影四参数、去 AI 味样式克制与弹簧物理动效。
-- **基础原子组件与触控工学**：[02-primitive-components.md](./references/02-primitive-components.md)
-  - Button 五层视觉阶梯与 6 态规范、主操作判定五步法、Badge 业务映射与点进即消小红点、Switch/Checkbox/Radio 三分法、移动端触控热区/防死区/手势缓冲与触觉反馈。
+- **基石、模态边界与动效法则**：[01-design-tokens-and-foundations.md](./references/01-design-tokens-and-foundations.md)
+  - 色彩语义四层分级、不变量 vs Theme DNA 解耦、减法视觉熵预算、盒模型占位几何律、深色模式四铁律、0.5px 微边框、同心/连续曲率圆角与光学居中、浮层阴影四参数、弹簧物理与因果转场编排、Mode E 品牌表现力边界。
+- **基础原子组件、安全盒与触控工学**：[02-primitive-components.md](./references/02-primitive-components.md)
+  - Button 五层视觉阶梯与 6 态规范、Badge 映射与点进即消红点、Switch/Checkbox/Radio 三分法、输入框字数算宽、图标三档 Safe Box 与禁 Emoji、移动端触控热区/防死区/手势缓冲与触觉反馈。
 - **浮层与反馈系统**：[03-overlays-dialog-drawer.md](./references/03-overlays-dialog-drawer.md)
   - 模态与阻断解耦、Modal vs Drawer vs Popconfirm vs Bottom Sheet 选型决策树、尺寸规范与高危操作阻力。
 - **复合组件与数据结构**：[04-composite-components.md](./references/04-composite-components.md)
   - DataGrid 列对齐与横滚隔离、FilterPanel 三态、DescriptionGrid 四层区隔、BulkActionBar、导入状态机与五态覆盖法。
-- **页面模板与架构原型**：[05-page-templates-and-archetypes.md](./references/05-page-templates-and-archetypes.md)
-  - 6 大常见业务页面原型、数据查询与树多选/时间检索防呆、看板联动下钻闭环、跨端响应式断点、Web/SaaS 10 大标准区块与语义契约。
+- **页面模板、转化与 AI 原生原型**：[05-page-templates-and-archetypes.md](./references/05-page-templates-and-archetypes.md)
+  - 6 大业务页面原型 + Mode B（Fogg 转化首页）/ Mode C（频次控端与榜单内容页）/ Mode D（AI 助手工作台）、跨页面状态连续性、查询与看板闭环、跨端响应式断点、Web/SaaS 10 大标准区块。
 - **否定判据、反模式与出海 i18n**：[06-component-priority-and-anti-patterns.md](./references/06-component-priority-and-anti-patterns.md)
-  - 7 大 `avoidWhen` 否定判据、高频反模式红线（含触控热区/弹簧动效/红点/跨端零件）与出海 i18n/伪本地化/RTL 规约。
+  - 7 大 `avoidWhen` 否定判据、高频反模式红线（含跨端零件、AI 气泡混排、Mode E 越界污染、Emoji 图标）与出海 i18n/伪本地化/RTL 规约。
 - **交付前自查硬清单**：[07-design-system-audit-checklist.md](./references/07-design-system-audit-checklist.md)
-  - 36 项跨端视觉、触控、动效、看板、i18n、无障碍与前端工程交付硬门禁。
+  - 42 项跨端视觉、盒模型、模态隔离、Fogg/AI UI、动效、看板、i18n、无障碍与前端工程交付硬门禁。
 - **跨端界面零件词典与平台红线**：[08-cross-platform-ui-terminology.md](./references/08-cross-platform-ui-terminology.md)
-  - 输入状态提示、上下文菜单、字母索引条、小程序胶囊按钮、信息流/移动端高频零件（Skeleton/Pull to Refresh/Tabs/Tab Bar/Page Control/Empty State/Touch Target）、Web 10 大区块与持续扩展词条规范（配套 [`glossary.manifest.json`](./glossary.manifest.json)）。
+  - 输入状态提示、上下文菜单、字母索引条、小程序胶囊按钮、信息流/移动端高频零件、AI 原生与内容消费零件（`Prompt Chips` / `Shared Element Transition` / `Structured Insight Card` / `Compact Ranking List`）、Web 10 大区块与持续扩展词条规范（配套 [`glossary.manifest.json`](./glossary.manifest.json)）。
 - **通用前端工程、无障碍、安全与 AX 排障**：[09-frontend-engineering-essentials.md](./references/09-frontend-engineering-essentials.md)
-  - 语义 DOM、CSS 溢出/`sticky`/层叠上下文/`min-w-0` 避坑、异步防重与竞态、Core Web Vitals 防 CLS、WCAG 2.1 AA、前端安全红线与 AI 协作防退化三把刀协议。
+  - 语义 DOM、CSS 溢出/`sticky`/层叠上下文/`min-w-0` 避坑、异步防重与竞态、Core Web Vitals 防 CLS、WCAG 2.1 AA、前端安全红线、AX 多模态输入协议、吐槽编译表与双模态渲染验收探针。
 
 ---
 

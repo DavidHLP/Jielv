@@ -53,6 +53,7 @@ pwd
 ├── SKILL.md
 ├── LICENSE
 ├── components.manifest.json
+├── design-dna.manifest.json
 ├── glossary.manifest.json
 ├── references/
 ├── templates/

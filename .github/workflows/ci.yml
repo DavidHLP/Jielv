@@ -23,6 +23,7 @@ jobs:
       - name: Validate manifests
         run: |
           python3 -m json.tool skills/jielv/components.manifest.json >/dev/null
+          python3 -m json.tool skills/jielv/design-dna.manifest.json >/dev/null
           python3 -m json.tool skills/jielv/glossary.manifest.json >/dev/null
       - name: Audit templates
         run: python3 skills/jielv/scripts/audit-design-rules.py skills/jielv/templates

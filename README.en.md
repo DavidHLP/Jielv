@@ -10,8 +10,8 @@ Bring senior UI/UX restraint, cross-platform terminology precision, and frontend
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](./LICENSE)
 [![AI Clients](https://img.shields.io/badge/Clients-Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Antigravity%20%7C%20Codex-059669?style=flat-square)](#quick-start--client-installation)
-[![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-6-4f46e5?style=flat-square)](#1-six-core-business-page-archetypes)
-[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-36%20Checklist%20%2B%2011%20Lint%20Rules-d97706?style=flat-square)](#automated-design-rules-linter)
+[![Page Archetypes](https://img.shields.io/badge/Page%20Archetypes-9-4f46e5?style=flat-square)](#1-six-core-business-page-archetypes)
+[![Audit Gates](https://img.shields.io/badge/Audit%20Gates-42%20Checklist%20%2B%2013%20Lint%20Rules-d97706?style=flat-square)](#automated-design-rules-linter)
 
 [Why This Skill](#why-this-skill) · [Execution Loop](#execution-loop) · [Core Capabilities](#core-capabilities) · [Quick Start](#quick-start--client-installation) · [Automated Linter](#automated-design-rules-linter) · [Repository Structure](#repository-structure--prerequisites)
 
@@ -44,11 +44,11 @@ Whenever an AI agent designs, builds, or reviews any frontend interface, it uses
 
 ```mermaid
 flowchart LR
-    S1["1. Terminology & Scope<br/>Platform / Glossary"] --> S2["2. Structure & Archetype<br/>10 Sections / 6 Templates"]
+    S1["1. Mode & Glossary<br/>Mode A-E / Parts"] --> S2["2. Wireframe & Archetype<br/>Frequency / Templates"]
     S2 --> S3["3. Apply AvoidWhen<br/>7 Negative Criteria"]
-    S3 --> S4["4. Visual & Controls<br/>6 States / Dark / Optical"]
+    S3 --> S4["4. Controls & Box Model<br/>6 States / Safe Box / Motion"]
     S4 --> S5["5. Engineering & i18n<br/>DOM / a11y / Security"]
-    S5 --> S6["6. Verify & Audit<br/>36 Gates + Python Linter"]
+    S5 --> S6["6. Subtract & Verify<br/>42 Gates + Probe + Linter"]
 ```
 
 ---
@@ -112,10 +112,11 @@ Encoded in [`references/06-component-priority-and-anti-patterns.md`](./skills/ji
 - **Dark Mode & Shadow Constraints (EP28/29)**: Replace pure black backgrounds with dark gray, make nearer surfaces lighter, use separately tuned dark semantic colors with contrast $\ge 4.5:1$, and dim white-backed imagery. Overlay shadows use a single top light source: X=0, Y>0, Blur > Y, Spread $\le 0$, and no more than 20% black opacity per layer.
 - **Semantic Regions & Loading Boundaries (EP30/32)**: Align common web and product regions with their HTML semantic elements. Use page-level skeletons and local spinners, show no loader before `1s`, show progress and cancellation after `10s`, and never leave an empty state as an unexplained blank surface.
 
-### 7. Cross-Platform UI Glossary & Universal Frontend Engineering Essentials
+### 7. Cross-Platform UI Glossary, Surface Mode Routing & Engineering Essentials
 
-- **Cross-Platform UI Terminology (`glossary.manifest.json` + `references/08`)**: Maps colloquial descriptions to canonical UI parts and platform guardrails—covering real-time **Typing Indicator** (bidirectional push, completely hidden when idle), **Context Menu** (long-press/right-click item-scoped actions that must also remain discoverable elsewhere in the UI), alphabetical **Section Index** (never pair a right-edge index with trailing disclosure chevrons), mini-program top-right **Capsule Button** (immutable host chrome with light/dark themes only; custom headers must reserve safe space and keep adjacent buttons clear), and feed/mobile patterns (**Skeleton** placeholders, auto-update-first **Pull to Refresh**, in-page **Tabs**, persistently visible **Tab Bar**, $\le 10$-dot **Page Control**, actionable **Empty State**, and **Touch Target / Hit Slop** ergonomics with $\ge 40\text{px}$ hit targets, merged dead zones, ~20dp edge gesture buffers, and restrained haptics).
-- **Frontend Engineering, a11y, Security & AX Debugging (`references/09`)**: Covers semantic `<button>` vs `<a>`, preventing `overflow` from breaking shadows or `position: sticky`, CSS stacking context (`z-index`) & Flex `min-w-0` traps, idempotent async submit locking & `AbortController` race handling, Core Web Vitals CLS prevention, WCAG 2.1 AA focus/contrast, XSS/link/secret security baselines, and the AX 3-blade UI debugging protocol.
+- **Surface Mode Profiles & Feedback Compiler (`design-dna.manifest.json`)**: Classifies every interface upfront into `Mode A (Workstation)`, `Mode B (Fogg Conversion)`, `Mode C (Content/IoT Control Home)`, `Mode D (AI Assistant)`, or `Mode E (Brand Editorial/Tickets)`, decoupling invariant structural discipline from surface Theme DNA while translating colloquial critique into deterministic edits.
+- **Cross-Platform UI Terminology (`glossary.manifest.json` + `references/08`)**: Maps colloquial descriptions to canonical UI parts and platform guardrails—covering **Typing Indicator**, **Context Menu**, **Section Index**, mini-program **Capsule Button**, feed/mobile patterns (**Skeleton**, **Pull to Refresh**, **Tabs**, **Tab Bar**, **Page Control**, **Empty State**, **Touch Target**), plus AI-native & choreography patterns (**Prompt Chips**, **Shared Element Transition**, **Structured Insight Card**, **Compact Ranking List**).
+- **Box Model Capacity, Subtraction Budget & Multimodal Probe (`references/01`, `02`, `05`, `09`)**: Sizes text boxes by `line-height` and inputs by character capacity, constrains icons to 3-tier Safe Boxes without system Emoji icons, enforces a post-draft Subtraction Pass ($\le 2$ focal targets, $\le 10\%$ accent area), and adds multimodal verification probes (3-second squint check, above-the-fold placement, gradient contrast sampling, and extreme i18n stress tests) alongside semantic DOM, `overflow`/`sticky`/stacking/Flex `min-w-0`, async locking, CLS, WCAG 2.1 AA, and XSS/zero-secret security baselines.
 
 ---
 
@@ -273,7 +274,7 @@ Following [`SKILL.md`](./skills/jielv/SKILL.md#自动化校验脚本-lint-script
 python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 36-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md).
+> Recursive directory scans do not traverse symlinked directories; pass symlink targets explicitly if needed. Regex linting only checks the implemented rules below and does not replace the full 42-item manual audit checklist in [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md).
 
 **Exit Codes**:
 
@@ -284,7 +285,7 @@ python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/
 | `2` | Target path does not exist, file type is unsupported, or no supported source files were found |
 
 <details>
-<summary>View all 11 built-in lint rules (DS-001 to DS-011)</summary>
+<summary>View all 13 built-in lint rules (DS-001 to DS-013)</summary>
 
 | Rule ID | Severity | What It Catches |
 | :---: | :---: | :--- |
@@ -299,6 +300,8 @@ python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/
 | `DS-009` | `WARNING` | Bare `outline-none` on interactive controls without a replacement `focus-visible:ring` |
 | `DS-010` | `WARNING` | Pure-black RGB shadow layers above 20% opacity in CSS, React `boxShadow`, or Tailwind arbitrary values |
 | `DS-011` | `WARNING` | Pure-black backgrounds used in dark mode, reducing depth and shadow visibility |
+| `DS-012` | `WARNING` | System Emoji characters embedded as functional icons inside buttons, links, or tab controls |
+| `DS-013` | `WARNING` | Single-line text inputs hardcoded to overly narrow fixed pixel widths (e.g., `w-16`) ignoring character capacity |
 
 </details>
 
@@ -333,6 +336,7 @@ jielv/
     ├── SKILL.md                                  # Progressive-disclosure router, 6-step workflow & guardrails (ZH)
     ├── LICENSE
     ├── components.manifest.json                  # Machine-readable component contract & avoidWhen rules
+    ├── design-dna.manifest.json                  # Surface modes (Mode A-E), Theme DNA IR & feedback compiler
     ├── glossary.manifest.json                    # Machine-readable cross-platform UI parts & alias dictionary
     ├── references/                               # Modular deep-dive specifications loaded on demand (ZH)
     │   ├── 01-design-tokens-and-foundations.md   # Color, dark mode, 0.5px borders, squircle, optical, spring motion & typography
@@ -341,7 +345,7 @@ jielv/
     │   ├── 04-composite-components.md            # DataGrid alignment & scroll isolation, FilterPanel, 5 states
     │   ├── 05-page-templates-and-archetypes.md   # 6 business page archetypes, query/dashboard loop & Web 10-piece anatomy
     │   ├── 06-component-priority-and-anti-patterns.md # 7 negative criteria, anti-patterns & i18n/RTL redlines
-    │   ├── 07-design-system-audit-checklist.md   # 36-item visual, touch, motion, dashboard, i18n, a11y & engineering checklist
+    │   ├── 07-design-system-audit-checklist.md   # 42-item visual, box-model, mode, motion, i18n, a11y & engineering checklist
     │   ├── 08-cross-platform-ui-terminology.md   # Chat/mini-program/feed & mobile UI parts, touch targets & Web 10-piece glossary
     │   └── 09-frontend-engineering-essentials.md # Semantic DOM, overflow/sticky/stacking/min-w-0, async, CLS, WCAG, security & AX
     ├── templates/                                # React, Vue, Angular, Svelte templates & standalone palette spec

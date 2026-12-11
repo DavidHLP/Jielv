@@ -1,0 +1,188 @@
+{
+  "name": "jielv",
+  "version": "2.0.0",
+  "description": "产品表面模态分级（Mode A-E）、结构不变量与品牌基因解耦契约（Theme DNA IR）及口语审美反馈编译器",
+  "surfaceModes": [
+    {
+      "id": "mode-a-workstation",
+      "name": "后台作业台与数据工具 (B-End / Admin / SaaS Tool)",
+      "scenarios": ["查询列表", "分组表单", "单据详情", "指标看板", "系统设置", "高密审批流"],
+      "visualPolicy": {
+        "surfaceStyle": "strict-flat",
+        "border": "0.5px-hairline",
+        "accentBudget": "single-accent",
+        "maxFontSizes": 4,
+        "allowDecorativeIllustration": false,
+        "allowShapedContainers": false,
+        "allowGradientCards": false,
+        "motionBudget": "fast-css-only-<=120ms"
+      },
+      "coreRules": [
+        "页面默认纯平，阴影仅留给真实离屏浮层（Modal/Drawer/Popover）",
+        "全页单一强调色、暖中性灰、无意义 Eyebrow 与花哨 Emoji 全清",
+        "高频重复切页禁用阻塞式复杂转场"
+      ],
+      "reference": "references/01-design-tokens-and-foundations.md"
+    },
+    {
+      "id": "mode-b-conversion",
+      "name": "高转化与任务入口型 (Conversion / Transaction Home)",
+      "scenarios": ["下单首页", "配送/预约入口", "服务分发页", "SaaS 定价与试用入口"],
+      "visualPolicy": {
+        "surfaceStyle": "flat-with-focal-cta",
+        "border": "0.5px-hairline",
+        "accentBudget": "single-primary-cta-plus-value-badge",
+        "maxFontSizes": 4,
+        "allowDecorativeIllustration": false,
+        "allowShapedContainers": false,
+        "allowGradientCards": false,
+        "motionBudget": "subtle-feedback"
+      },
+      "coreRules": [
+        "应用 Fogg 行为模型（B = M × A × P）：优惠利益与最快接单/送达时效承诺前置在主输入框上方或焦点旁",
+        "能力显性化：清晰陈列细分业务子项证明供需覆盖能力",
+        "场景微提示：细分业务下方配 1 行具体使用场景提示，降低用户思考与决策成本",
+        "压缩冗余 Header 高度，把垂直黄金区让给核心转化表单"
+      ],
+      "reference": "references/05-page-templates-and-archetypes.md"
+    },
+    {
+      "id": "mode-c-content-control",
+      "name": "内容消费与数字控制中心型 (Feed / Media / IoT / App Home)",
+      "scenarios": ["读书/活动/社区首页", "智能硬件/车控数字中心", "排行榜与精选推荐页"],
+      "visualPolicy": {
+        "surfaceStyle": "clean-spacing-hierarchy",
+        "border": "0.5px-hairline-or-whitespace",
+        "accentBudget": "single-accent-plus-category-tags",
+        "maxFontSizes": 4,
+        "allowDecorativeIllustration": true,
+        "allowShapedContainers": false,
+        "allowGradientCards": false,
+        "motionBudget": "shared-element-and-spring-<=300ms"
+      },
+      "coreRules": [
+        "频次重力场：核心状态可视化与最高频直达操作置顶，运营营销强制沉底",
+        "摘要紧凑化：首页禁用全字段瀑布流平铺，多维度详情下沉二级页面或抽屉",
+        "顶栏减负：搜索栏独立成行，顶部渐变底色须保证足够的文字隔离安全高度",
+        "推荐区去多余灰底卡片套壳，放大封面与主标题；榜单 Top 1-3 横向紧凑排布省高"
+      ],
+      "reference": "references/05-page-templates-and-archetypes.md"
+    },
+    {
+      "id": "mode-d-ai-assistant",
+      "name": "AI 原生对话与助手工作台 (Copilot / Agentic UI)",
+      "scenarios": ["AI 健康/生活助手", "Copilot 侧栏", "Agent 任务执行对话台"],
+      "visualPolicy": {
+        "surfaceStyle": "soft-ambient-header-plus-structured-cards",
+        "border": "0.5px-hairline-plus-focus-accent",
+        "accentBudget": "theme-continuity-ring",
+        "maxFontSizes": 4,
+        "allowDecorativeIllustration": true,
+        "allowShapedContainers": false,
+        "allowGradientCards": false,
+        "motionBudget": "streaming-anti-cls-plus-spring"
+      },
+      "coreRules": [
+        "零空白冷启动：首屏呈现情感化欢迎语（可配轻量助手插画）+ 独立结构化状态卡 + 输入框上方带图标 Prompt Chips",
+        "结构化卡片与对话气泡物理分离，严禁把所有提醒/待办/确认全塞进纯文本 Markdown 气泡",
+        "顶部能力切换胶囊、输入框聚焦描边与发送按钮共享同一主题强调色闭环",
+        "流式生成期间保持输入区锚定防 CLS 抖动，提供显式停止生成与重试出口"
+      ],
+      "reference": "references/05-page-templates-and-archetypes.md"
+    },
+    {
+      "id": "mode-e-brand-editorial",
+      "name": "品牌叙事与强语义活动卡 (Brand Hero / Campaign / Ticket)",
+      "scenarios": ["产品官网首屏 Hero", "运营活动封面", "电子车票/优惠券/登机牌等强隐喻凭证"],
+      "visualPolicy": {
+        "surfaceStyle": "expressive-editorial",
+        "border": "semantic-or-hairline",
+        "accentBudget": "controlled-palette-spotlight",
+        "maxFontSizes": 4,
+        "allowDecorativeIllustration": true,
+        "allowShapedContainers": true,
+        "allowGradientCards": true,
+        "motionBudget": "choreographed-hero"
+      },
+      "coreRules": [
+        "仅限品牌 Hero、活动封面或强语义票券容器，严禁渗入 Mode A 的数据表格与常规表单",
+        "支持大字号标题叠压（须配 Scrim 遮罩保证对比度 >= 4.5:1）、超近景边缘裁切与 Halftone 半调网点肌理",
+        "焦点运营跳色卡片（可引用 gradient-palettes.css）全屏最多 1-2 张，避免焦点互相抵消"
+      ],
+      "reference": "references/01-design-tokens-and-foundations.md"
+    }
+  ],
+  "invariants": [
+    "频次决定首屏空间权重，高危操作须 ConfirmDialog 且表单弹层 maskClosable=false",
+    "盒模型占位几何：文本盒高以 line-height 计算，输入框 min-width 由最大预期字符数推导，图标置于三档 Safe Box（40-80px / 24-36px / 12-24px）且严禁使用系统 Emoji 充当功能图标",
+    "状态完备性：数据区五态全覆盖（<1s 无闪动，>10s 带进度与取消，空态有说明+行动入口），按钮 6 态完整且不裸删 outline",
+    "出海与工程底线：短词膨胀自适应、多语言行高 >= 1.5、RTL 逻辑属性与 5 大 LTR 特例、tabular-nums、语义 <button>/<a>、min-w-0 与零 XSS/硬编码密钥"
+  ],
+  "themeDnaSchema": {
+    "requiredFields": [
+      "surfaceMode",
+      "wireframeZones",
+      "colorRoles",
+      "typeScale",
+      "radiusToken",
+      "iconLibrary",
+      "motionBudget"
+    ],
+    "colorRoleKeys": [
+      "canvasBg",
+      "cardSurface",
+      "primaryAction",
+      "softTintBg",
+      "textPrimary",
+      "textMuted",
+      "hairlineBorder"
+    ]
+  },
+  "feedbackCompiler": [
+    {
+      "colloquial": "看着一股 AI 味 / 很廉价 / 太花哨",
+      "actions": [
+        "清除常规卡片重阴影与按钮外发光，改为 0.5px 微边框 + 暖灰阶",
+        "全屏收敛为 1 个强调色，删除无意义 Eyebrow 大写眉标、斜体正文与花哨 Emoji 图标",
+        "执行减法降噪轮：移除不携带信息增量的卡片底色与装饰性毛玻璃"
+      ],
+      "reference": "references/01-design-tokens-and-foundations.md"
+    },
+    {
+      "colloquial": "页面太乱没重点 / 找不到主要功能",
+      "actions": [
+        "按操作频次重排首屏重力场，将最高频入口与核心状态置于首屏顶部",
+        "拆掉卡片套卡片与多字段瀑布流，详情下沉至 Drawer 或二级页面",
+        "限制字号 <= 4 档，单个独立操作区最多保留 1 个 Primary 主按钮"
+      ],
+      "reference": "references/05-page-templates-and-archetypes.md"
+    },
+    {
+      "colloquial": "感觉哪里歪了 / 很挤 / 框和字没对齐",
+      "actions": [
+        "按文本 line-height 盒与隐式组件矩形外框重算对齐，补齐行内图标 translate-y-[0.125em]",
+        "检查 R_outer = R_inner + Padding 同心圆角与 4px 对称网格",
+        "按最大预期字符数重算输入框 min-width，顶部渐变区拉高以避开文字对比边界"
+      ],
+      "reference": "references/01-design-tokens-and-foundations.md"
+    },
+    {
+      "colloquial": "跳转太生硬 / 像凭空冒出来",
+      "actions": [
+        "在非高频切页详情下钻处启用共享元素转场保留因果主体",
+        "关联子卡片增加 40-60ms 错峰入场，收尾阶段触发 tabular-nums 数字滚动与路径描边",
+        "补充 prefers-reduced-motion: reduce 降级与返回时列表滚动位置恢复"
+      ],
+      "reference": "references/01-design-tokens-and-foundations.md"
+    },
+    {
+      "colloquial": "这页转化率不高 / 用户不敢下单或不会用",
+      "actions": [
+        "应用 Fogg 模型：优惠权益与最快接单/送达时效前置在主输入框上方",
+        "显性露出细分业务能力，并在子项下方配 1 行具体使用场景微提示",
+        "缩短冗余头部高度，将首屏垂直空间让渡给主转化区"
+      ],
+      "reference": "references/05-page-templates-and-archetypes.md"
+    }
+  ]
+}
