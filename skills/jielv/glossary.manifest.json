@@ -366,6 +366,153 @@
         "下方榜单文字保持可读字号底线（>= 12px–14px），去掉多余灰底套壳"
       ],
       "reference": "references/08-cross-platform-ui-terminology.md#211-紧凑榜单-compact-ranking-list"
+    },
+    {
+      "id": "select-vs-dropdown",
+      "term": "选择器与命令菜单",
+      "english": "Select vs Dropdown",
+      "aliases": ["下拉框", "表格筛选下拉", "行内更多操作菜单", "命令下拉"],
+      "platforms": ["web", "mobile", "mini-program", "desktop"],
+      "category": "primitive-control",
+      "useWhen": ["区分表单/筛选选值回显（Select）与触发即时命令动作（Dropdown）"],
+      "avoidWhen": ["把筛选 Select 与命令 Dropdown 混穿同一触发外观", "只有 2-4 个互斥项仍强用 Select", "出生年月日等熟知数据用百行长下拉"],
+      "rules": [
+        "Select 带边框且选中后回显值，2-4 项用 Radio 平铺，>= 5 项用 Select，> 10 项带搜索",
+        "Dropdown 由纯文字或图标触发，点完执行命令或跳转不回填按钮文字",
+        "面板按可用视口、安全区与软键盘动态决定向上/向下展开与最大可滚动高度"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#212-选择器与命令菜单-select-vs-dropdown"
+    },
+    {
+      "id": "action-sheet",
+      "term": "底部动作面板",
+      "english": "Action Sheet",
+      "aliases": ["底部选择菜单", "拍照相册底部弹窗", "底部操作列表"],
+      "platforms": ["mobile", "mini-program"],
+      "category": "overlay-menu",
+      "useWhen": ["移动端点击触发后从底部升起的一组扁平即时命令选择"],
+      "avoidWhen": ["需要拖拽分档或连续浏览复杂内容（改用 Bottom Sheet）"],
+      "rules": [
+        "底部必须独立分离一行“取消”入口",
+        "退出登录、清空等高危动作标红警告并按需接入确认对话框"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#213-底部动作面板-action-sheet"
+    },
+    {
+      "id": "snackbar",
+      "term": "底部撤销快显条",
+      "english": "Snackbar",
+      "aliases": ["底部撤销条", "带撤销的黑条提示", "后悔药提示条"],
+      "platforms": ["web", "mobile", "mini-program", "desktop"],
+      "category": "feedback-state",
+      "useWhen": ["删除草稿、归档、移出列表等可逆操作完成后提供轻提示与一键撤销恢复"],
+      "avoidWhen": ["彻底不可逆的高危删库或扣款（改用 ConfirmDialog）", "需持续停留等待修正的字段校验错误（用 Inline Alert）"],
+      "rules": [
+        "必须提供真实可恢复原状态的撤销逻辑",
+        "撤销按钮须支持键盘 Tab 聚焦且对比度达标"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#214-底部撤销快显条-snackbar"
+    },
+    {
+      "id": "inline-alert",
+      "term": "行内校验报错",
+      "english": "Inline Alert",
+      "aliases": ["输入框下面那行红字", "字段报错提示", "行内错误文本"],
+      "platforms": ["web", "mobile", "mini-program", "desktop"],
+      "category": "feedback-state",
+      "useWhen": ["在表单输入字段正下方展示与该字段直接相关的格式或业务校验报错"],
+      "avoidWhen": ["用几秒自动消失的 Toast 承载字段校验报错", "单字段错误弹出全局阻断弹窗"],
+      "rules": [
+        "通过 aria-describedby 关联输入控件，持续展示直到用户真正修正通过为止，严禁自动消失"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#215-行内校验报错-inline-alert"
+    },
+    {
+      "id": "tour",
+      "term": "漫游式引导",
+      "english": "Tour",
+      "aliases": ["新手指引聚光灯", "分步高亮气泡向导", "功能引导"],
+      "platforms": ["web", "mobile", "desktop"],
+      "category": "overlay-guidance",
+      "useWhen": ["新功能上线时按步骤高亮关键界面区域并说明用途"],
+      "avoidWhen": ["强锁全屏且不提供跳过出口", "试图用漫游向导掩盖本身混乱的布局"],
+      "rules": [
+        "每步都必须提供显式可点的跳过或结束引导入口并支持 Esc 退出"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#216-漫游式引导-tour"
+    },
+    {
+      "id": "lightbox",
+      "term": "媒体灯箱",
+      "english": "Lightbox",
+      "aliases": ["全黑大图预览", "图片缩放查看器", "全屏看图"],
+      "platforms": ["web", "mobile", "mini-program", "desktop"],
+      "category": "overlay-media",
+      "useWhen": ["点击缩略图后全黑遮罩展开大图并支持滚轮或双指缩放"],
+      "avoidWhen": ["普通表单或结构化文本详情查看（改用 Drawer）"],
+      "rules": [
+        "支持 Esc 与显式关闭按钮退出，关闭后把焦点归还原触发缩略图"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#217-媒体灯箱-lightbox"
+    },
+    {
+      "id": "split-pane",
+      "term": "可调分屏面板",
+      "english": "Split Pane",
+      "aliases": ["左右分屏拖动条", "可拖拽分割线", "对话与预览双栏分屏"],
+      "platforms": ["web", "desktop"],
+      "category": "layout-container",
+      "useWhen": ["AI 对话或编辑器与右侧实时预览并排且允许调节栏宽的桌面工作台"],
+      "avoidWhen": ["移动端窄屏强行双栏并排", "拖动时指针落入 iframe 丢失事件导致卡死"],
+      "rules": [
+        "仅在拖动期间给嵌入式预览覆盖透明命中遮罩防丢指针事件",
+        "支持键盘调整、Esc 恢复拖前比例、双击复位及收起后的重新展开入口"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#218-可调分屏面板-split-pane"
+    },
+    {
+      "id": "middle-truncation",
+      "term": "文件名中间省略",
+      "english": "Middle Truncation",
+      "aliases": ["文件名保留后缀省略", "中间加省略号", "附件后缀防截断"],
+      "platforms": ["web", "mobile", "desktop"],
+      "category": "typography-display",
+      "useWhen": ["窄容器展示带扩展名的超长文件名或上传附件名称"],
+      "avoidWhen": ["普通正文尾部截断导致 .pdf/.xlsx 等文件类型不可辨识"],
+      "rules": [
+        "中间截断保留开头识别词与完整文件扩展名后缀，并通过 title 或可访问属性保留全名"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#219-文件名中间省略-middle-truncation"
+    },
+    {
+      "id": "liquid-glass-control-layer",
+      "term": "控制层玻璃材质",
+      "english": "Liquid Glass Control Layer",
+      "aliases": ["液态玻璃底栏", "悬浮胶囊透明底栏", "控制层半透明材质"],
+      "platforms": ["mobile", "web", "desktop"],
+      "category": "surface-material",
+      "useWhen": ["需要向用户明确区分浮于滚动内容之上的可交互控制栏或拖动瞬态控件"],
+      "avoidWhen": ["铺满底层内容卡片、列表项或图文信息流导致层次混淆"],
+      "rules": [
+        "仅用于控制层，严禁渗入内容卡片层",
+        "跨亮暗背景动态适配明度，并在降低透明度偏好时回落为实体高对比表面；底栏收缩后仍保持可达"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#220-控制层玻璃材质-liquid-glass-control-layer"
+    },
+    {
+      "id": "topology-collapse-graph",
+      "term": "跨端关系拓扑降噪",
+      "english": "Topology Collapse Graph",
+      "aliases": ["系统关系网转手机列表", "链路拓扑降噪", "异常节点置顶"],
+      "platforms": ["web", "mobile", "desktop"],
+      "category": "data-visualization",
+      "useWhen": ["多节点调用链或依赖关系图在桌面降噪及移动端重组为排障列表"],
+      "avoidWhen": ["把桌面数十节点连线大图直接等比缩小塞进手机屏"],
+      "rules": [
+        "桌面端减交叉、折叠正常组、点选高亮完整上下游且异常置顶带双编码",
+        "移动端围绕哪里异常和找谁改为分组列表，点选进底部面板或详情页并在返回时恢复现场"
+      ],
+      "reference": "references/08-cross-platform-ui-terminology.md#221-跨端关系拓扑降噪-topology-collapse-graph"
     }
   ]
 }

@@ -48,7 +48,7 @@ flowchart LR
     S2 --> S3["3. 否定判据<br/>7 大 avoidWhen"]
     S3 --> S4["4. 原子与盒模型<br/>6 态 / 安全盒 / 动效"]
     S4 --> S5["5. 工程与 i18n<br/>语义 DOM / a11y / 安全"]
-    S5 --> S6["6. 减法与闭环验收<br/>42 项走查 + 探针 + 脚本"]
+    S5 --> S6["6. 减法与闭环验收<br/>48 项走查 + 探针 + 脚本"]
 ```
 
 ---
@@ -272,7 +272,7 @@ gh skill install DavidHLP/Jielv jielv --pin YOUR_COMMIT_SHA --agent codex --scop
 python3 "/absolute/path/to/jielv/scripts/audit-design-rules.py" "/absolute/path/to/your/project"
 ```
 
-> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 42 项完整人工走查。
+> 递归扫描目录时不会跟随符号链接目录；如需扫描符号链接目标，请显式传入其实际目录路径。正则扫描仅覆盖已实现规则，不能替代 [`references/07-design-system-audit-checklist.md`](./skills/jielv/references/07-design-system-audit-checklist.md) 的 48 项完整人工走查。
 
 **退出码语义**：
 
@@ -343,7 +343,7 @@ jielv/
     │   ├── 04-composite-components.md            # DataGrid 对齐与横滚隔离、FilterPanel、五态与加载边界
     │   ├── 05-page-templates-and-archetypes.md   # 六大业务页面骨架、查询与看板闭环、跨端断点与 Web 10 区块
     │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据、高频反模式与出海 i18n/RTL 红线
-    │   ├── 07-design-system-audit-checklist.md   # 42 项跨端视觉、盒模型、模态、动效、i18n、无障碍与前端工程硬门禁
+    │   ├── 07-design-system-audit-checklist.md   # 48 项跨端视觉、盒模型、模态、AI 交互、拓扑、口径、i18n、无障碍与前端工程硬门禁
     │   ├── 08-cross-platform-ui-terminology.md   # 即时通讯/小程序/信息流与移动端高频零件、触控热区与 Web 10 区块词典
     │   └── 09-frontend-engineering-essentials.md # 语义 DOM、溢出/sticky/层叠上下文/min-w-0、异步防重、CLS、WCAG、安全与 AX 排障
     ├── templates/                                # React、Vue、Angular、Svelte 参考组件与独立色板模板

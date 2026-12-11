@@ -116,11 +116,40 @@
     "频次决定首屏空间权重，高危操作须 ConfirmDialog 且表单弹层 maskClosable=false",
     "盒模型占位几何：文本盒高以 line-height 计算，输入框 min-width 由最大预期字符数推导，图标置于三档 Safe Box（40-80px / 24-36px / 12-24px）且严禁使用系统 Emoji 充当功能图标",
     "状态完备性：数据区五态全覆盖（<1s 无闪动，>10s 带进度与取消，空态有说明+行动入口），按钮 6 态完整且不裸删 outline",
+    "连续曲率与光学修正、控制层半透明材质（仅限控制栏/浮层/拖动瞬态且支持降低透明度降级）",
     "出海与工程底线：短词膨胀自适应、多语言行高 >= 1.5、RTL 逻辑属性与 5 大 LTR 特例、tabular-nums、语义 <button>/<a>、min-w-0 与零 XSS/硬编码密钥"
+  ],
+  "environmentProfiles": [
+    {
+      "id": "office-high-dpi",
+      "name": "办公高分屏与常规室内环境 (Default Office / Indoor)",
+      "defaults": [
+        "沿用 0.5px 微边框、暖中性灰阶与单强调色",
+        "保持 <= 4 档字阶与克制对比度（正文 >= 4.5:1）"
+      ]
+    },
+    {
+      "id": "outdoor-field-glare",
+      "name": "户外强光、移动颠簸或操作分心现场 (Outdoor / Field / Mobile Motion)",
+      "overrides": [
+        "主动放弃浅灰小字与极细淡边框，提高关键文案字号、字重与高对比度（目标 >= 7:1）",
+        "将核心价格、时效、位置或下一步动作置顶，优先采用受众熟悉的物理时间/距离与常用单位",
+        "触控热区取上限（>= 44–48px），减少精准小控件依赖"
+      ]
+    },
+    {
+      "id": "low-trust-first-time",
+      "name": "首访低信任或高频决策场景 (Low-Trust / Frontline Entry)",
+      "overrides": [
+        "禁止靠模糊留白和营销口号建立专业感，直接明示核心条件、规则与可验证事实",
+        "跨物料与页面共享同一事实源（价格/日期/地点），消除跨端信息打架"
+      ]
+    }
   ],
   "themeDnaSchema": {
     "requiredFields": [
       "surfaceMode",
+      "environmentProfile",
       "wireframeZones",
       "colorRoles",
       "typeScale",
@@ -183,6 +212,46 @@
         "缩短冗余头部高度，将首屏垂直空间让渡给主转化区"
       ],
       "reference": "references/05-page-templates-and-archetypes.md"
+    },
+    {
+      "colloquial": "选中文一回车就发了 / 输入法没选完就发出去了",
+      "actions": [
+        "监听 IME 组合态（isComposing / compositionstart / compositionend），候选确认期间抑制 Enter 发送",
+        "在目标浏览器（含 Safari）核验 compositionend 时序，并把按钮点击、回车与表单提交收敛到同一发送入口"
+      ],
+      "reference": "references/09-frontend-engineering-essentials.md"
+    },
+    {
+      "colloquial": "AI 回复往上翻历史总被拽回底部 / 没法看前面",
+      "actions": [
+        "区分“跟随最新”与“阅读历史”双状态：仅当视口停留在底部附近时跟随输出",
+        "用户主动上滚立即释放滚动权并浮出“跳至最新”恢复按钮"
+      ],
+      "reference": "references/09-frontend-engineering-essentials.md"
+    },
+    {
+      "colloquial": "分屏分割条拖不动 / 拖过预览区就卡住",
+      "actions": [
+        "仅在拖动分割条期间给嵌入式预览 iframe 覆盖透明命中遮罩防止丢失指针事件",
+        "补充 Esc 键取消还原拖前比例、双击复位及收起后可达的重新展开入口"
+      ],
+      "reference": "references/09-frontend-engineering-essentials.md"
+    },
+    {
+      "colloquial": "手机上关系图一团线看不清 / 出了异常不知道找谁",
+      "actions": [
+        "桌面端减少交叉并点选高亮完整链路，正常组折叠且异常置顶",
+        "移动端围绕“哪里异常、该找谁”转为按业务分组的异常置顶列表，并支撑详情下沉与返回恢复现场"
+      ],
+      "reference": "references/05-page-templates-and-archetypes.md"
+    },
+    {
+      "colloquial": "户外强光看不清 / 字太淡太小像套路",
+      "actions": [
+        "切换 environmentProfile 为 outdoor-field-glare / low-trust-first-time",
+        "放弃浅灰小字与极细边框，提升字重与对比度并将核心条件、价格与到达方式直接置顶"
+      ],
+      "reference": "references/06-component-priority-and-anti-patterns.md"
     }
   ]
 }

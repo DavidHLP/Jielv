@@ -8,4 +8,4 @@ alwaysApply: true
 其中的表面模态契约（`design-dna.manifest.json`）、术语词典（`glossary.manifest.json`）、规范手册、模板、组件清单和脚本均相对于
 `.cursor/skills/jielv/` 解析，而非应用源码目录。
 先按 `SKILL.md` 判定表面模态（Mode A–E），再按按需检索路由表读取对应参考规范，
-交付前完成减法降噪轮、双模态核验与 42 项检查清单。
+交付前完成减法降噪轮、双模态核验与 48 项检查清单。
