@@ -102,6 +102,7 @@ class SkillInstallTests(unittest.TestCase):
                 "SKILL.md",
                 "LICENSE",
                 "components.manifest.json",
+                "design-dna.manifest.json",
                 "glossary.manifest.json",
                 "references",
                 "scripts",
@@ -112,6 +113,7 @@ class SkillInstallTests(unittest.TestCase):
             self.assertFalse(entry.is_symlink(), entry)
         skill_text = (installed / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn(f"name: {SKILL}", skill_text)
+        self.assertIn("(./design-dna.manifest.json)", skill_text)
         self.assertIn("(./glossary.manifest.json)", skill_text)
         for reference in REFERENCES:
             self.assertIn(f"(./references/{reference})", skill_text)
@@ -134,6 +136,7 @@ class SkillInstallTests(unittest.TestCase):
         manifest = json.loads((installed / "components.manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], SKILL)
         self.assertTrue(manifest["components"])
+        self.assert_design_dna_manifest(installed)
         self.assert_glossary_manifest(installed)
         self.assertEqual((installed / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         clean = self.project / "clean.tsx"
@@ -150,6 +153,32 @@ class SkillInstallTests(unittest.TestCase):
         )
         output = self.run_command(sys.executable, "-B", str(audit), str(violation), expected_exit=1)
         self.assertIn("DS-001", output)
+
+    def assert_design_dna_manifest(self, installed):
+        dna = json.loads((installed / "design-dna.manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(dna["name"], SKILL)
+        modes = dna.get("surfaceModes")
+        self.assertTrue(isinstance(modes, list) and len(modes) == 5)
+        self.assertEqual(
+            {mode["id"] for mode in modes},
+            {
+                "mode-a-workstation",
+                "mode-b-conversion",
+                "mode-c-content-control",
+                "mode-d-ai-assistant",
+                "mode-e-brand-editorial",
+            },
+        )
+        for mode in modes:
+            self.assertTrue(mode.get("coreRules"), mode["id"])
+            self.assert_nonempty_file(installed / mode["reference"])
+        self.assertTrue(dna.get("invariants"))
+        self.assertTrue(dna.get("themeDnaSchema", {}).get("requiredFields"))
+        self.assertTrue(dna.get("feedbackCompiler"))
+        for item in dna["feedbackCompiler"]:
+            self.assertTrue(item.get("colloquial"))
+            self.assertTrue(item.get("actions"))
+            self.assert_nonempty_file(installed / item["reference"])
 
     def assert_glossary_manifest(self, installed):
         glossary = json.loads((installed / "glossary.manifest.json").read_text(encoding="utf-8"))
@@ -201,6 +230,10 @@ class SkillInstallTests(unittest.TestCase):
             "page-control",
             "empty-state",
             "touch-target",
+            "prompt-chips",
+            "shared-element-transition",
+            "structured-insight-card",
+            "compact-ranking-list",
         ):
             self.assertIn(expected_id, seen_ids)
 

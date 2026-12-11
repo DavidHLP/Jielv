@@ -36,7 +36,7 @@ pwd
 
 复制失败时，先检查新建目录再重试；命令同样拒绝覆盖不完整的安装。项目原有 `.cursorrules` 不会被修改。
 
-确认完整资源包可用后，也可用文件管理器在目标项目中新建 `.cursor/skills/jielv` 目录，从 `skills/jielv/` 将 `SKILL.md`、`LICENSE`、`components.manifest.json`、`glossary.manifest.json` 和完整的 `references`、`templates`、`scripts` 目录复制进去。目标已存在时停止。
+确认完整资源包可用后，也可用文件管理器在目标项目中新建 `.cursor/skills/jielv` 目录，从 `skills/jielv/` 将 `SKILL.md`、`LICENSE`、`components.manifest.json`、`design-dna.manifest.json`、`glossary.manifest.json` 和完整的 `references`、`templates`、`scripts` 目录复制进去。目标已存在时停止。
 
 如需用户级安装，将复制命令中的路径赋值替换为 `skill_dir="$HOME/.cursor/skills/jielv"`。选择一个安装范围即可，避免重复加载。下面的可选规则面向项目级安装，不能原样用于用户级路径。
 

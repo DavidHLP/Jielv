@@ -249,6 +249,28 @@ class AuditCommandTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("DS-001", result.stdout)
 
+    def test_emoji_in_action_controls_is_flagged_without_prose_false_positives(self):
+        self.assert_diagnostics(
+            '<p>🎉 欢迎使用新版工作台</p>\n'
+            '<button type="button"><Sparkles className="w-4 h-4" /> 生成</button>\n'
+            '<button type="button">\n  🚀 立即发布\n</button>\n'
+            '<NavLink to="/home">🏠 首页</NavLink>\n'
+            '<TabsTrigger value="hot">🔥 热门</TabsTrigger>\n',
+            [("4", "DS-012"), ("6", "DS-012"), ("7", "DS-012")],
+        )
+
+    def test_narrow_fixed_width_text_inputs_respect_capacity_and_exceptions(self):
+        self.assert_diagnostics(
+            '<input type="checkbox" className="w-8" />\n'
+            '<input type="radio" className="w-8" />\n'
+            '<input type="text" maxLength={4} className="w-16" />\n'
+            '<input type="text" className="w-full px-3" />\n'
+            '<input type="text" className="min-w-[160px] px-3" />\n'
+            '<input type="text" className="w-16 px-2" />\n'
+            '<Input className="w-[64px] px-2" />\n',
+            [("6", "DS-013"), ("7", "DS-013")],
+        )
+
     def test_read_failure_is_reported_without_a_traceback(self):
         target = self.root / "invalid.tsx"
         target.write_bytes(b"\xff")
@@ -259,7 +281,7 @@ class AuditCommandTests(unittest.TestCase):
 
 
 FIXTURES = Path(__file__).with_name("fixtures").resolve()
-RULE_IDS = tuple(f"DS-{number:03}" for number in range(1, 12))
+RULE_IDS = tuple(f"DS-{number:03}" for number in range(1, 14))
 
 
 class RuleFixtureRegressionTests(unittest.TestCase):

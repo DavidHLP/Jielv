@@ -5,9 +5,10 @@ Jielv（界律）规则自动化审计脚本 (Design Rules Linter)
 扫描 .tsx、.jsx、.vue、.html 和 .svelte 源文件。Angular 仅扫描
 .component.ts 中未取别名的 @Component 装饰器里的静态反引号 template。
 
-DS-001 至 DS-011 检查粗黑边框、危险按钮样式、字面量 maskClosable、
+DS-001 至 DS-013 检查粗黑边框、危险按钮样式、字面量 maskClosable、
 占位说明、简单表格数值对齐与等宽、固定按钮宽度、紧缩行高、常规卡片大阴影、
-缺少可见聚焦环、高不透明度纯黑 RGB/RGBA 阴影和深色模式纯黑背景。
+缺少可见聚焦环、高不透明度纯黑 RGB/RGBA 阴影、深色模式纯黑背景、
+操作/导航控件内混入 Emoji 图标，以及单行文本输入框写死过窄固定宽度。
 规则匹配源码文本和有限的标签结构。动态表达式、外部样式和完整业务语义需人工检查。
 """
 
@@ -76,6 +77,17 @@ BLACK_ALPHA = re.compile(
     r"(?:\s*[,/]\s*(\d+(?:\.\d+)?|\.\d+)(%?))?\s*\)",
     re.IGNORECASE,
 )
+ACTION_CONTROL_TAG = re.compile(
+    rf"<(?P<tag>button|Button|a|NavLink|TabsTrigger|Tab|MenuItem)(?=[\s>])"
+    rf"(?P<attrs>{TAG_ATTRIBUTES})>"
+    r"(?P<body>(?:(?!</?(?:button|Button|a|NavLink|TabsTrigger|Tab|MenuItem)[\s>])[\s\S])*)</(?P=tag)\s*>"
+)
+EMOJI_ICON = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+INPUT_TAG = re.compile(rf"<(?:input|Input)(?=[\s/>])(?P<attrs>{TAG_ATTRIBUTES})/?>")
+NARROW_INPUT_WIDTH = re.compile(
+    r"(?<![\w-])(?:w-8|w-10|w-12|w-14|w-16|w-20|w-\[(?:[1-7]\d|\d)px\])(?![\w-])"
+)
+NON_TEXT_INPUT_TYPES = {"checkbox", "radio", "hidden", "color", "range", "file", "image"}
 ANGULAR_TOKEN = re.compile(
     rf"""//[^\n]*|/\*[\s\S]*?\*/"""
     rf"""|(?P<angular_import>\bimport\s*\{{(?:[^}},]*,)*\s*Component\s*(?:,[^}}]*)?\}}\s*from\s*['"]@angular/core['"])"""
@@ -215,6 +227,33 @@ def opaque_black_shadow_offsets(content):
             yield shadow.start()
 
 
+def emoji_in_action_control_offsets(content):
+    for match in ACTION_CONTROL_TAG.finditer(content):
+        emoji = EMOJI_ICON.search(match["body"])
+        if emoji:
+            yield match.start("body") + emoji.start()
+
+
+def narrow_fixed_input_offsets(content):
+    for tag in INPUT_TAG.finditer(content):
+        attrs = {
+            attr["name"].lower(): attr["value"].strip("\"'{} ")
+            for attr in ATTRIBUTE.finditer(tag["attrs"])
+            if attr["name"] and attr["value"]
+        }
+        input_type = attrs.get("type", "text").lower()
+        if input_type in NON_TEXT_INPUT_TYPES:
+            continue
+        maxlength = attrs.get("maxlength", "")
+        if maxlength.isdigit() and int(maxlength) <= 4:
+            continue
+        classes = attrs.get("class", attrs.get("classname", ""))
+        if re.search(r"(?<![\w-])(?:w-full|flex-1|min-w-)", classes):
+            continue
+        if NARROW_INPUT_WIDTH.search(classes):
+            yield tag.start()
+
+
 # 违规规则定义
 RULES = [
     {
@@ -300,6 +339,20 @@ RULES = [
         "severity": "WARNING",
         "pattern": r'(?<![\w-])dark:bg-(?:black(?![\w-])|\[#000(?:000)?\])',
         "message": "检测到深色模式使用了纯黑背景(#000000)。深色底色应采用深灰而非纯黑，以保留阴影可见度、降低浅色字眩光，并按“越靠前越亮”拉开层级。",
+    },
+    {
+        "id": "DS-012",
+        "name": "交互或导航控件内混入 Emoji 充当图标",
+        "severity": "WARNING",
+        "find_offsets": emoji_in_action_control_offsets,
+        "message": "检测到按钮、链接或标签控件内使用了系统彩色 Emoji。功能与导航区应统一使用同源单色矢量图标库（如 Lucide / Phosphor），保持视觉秩序。",
+    },
+    {
+        "id": "DS-013",
+        "name": "单行文本输入框写死过窄固定宽度（违反容量框律）",
+        "severity": "WARNING",
+        "find_offsets": narrow_fixed_input_offsets,
+        "message": "检测到单行输入框写死极窄固定像素宽度。输入框应按最大预期字符数推算 min-width（或使用 w-full / flex-1），防止输入文本截断。",
     },
 ]
 
